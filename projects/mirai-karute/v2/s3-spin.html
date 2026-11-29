@@ -41,11 +41,11 @@ header{padding:12px 16px 9px;display:grid;gap:7px}
 .prog .num{font-variant-numeric:tabular-nums;font-weight:700;font-size:.8rem;color:var(--gold);min-width:52px}
 .bar{height:3px;flex:1;background:rgba(255,255,255,0.08);border-radius:99px;overflow:hidden}
 .bar>i{display:block;height:100%;width:0;border-radius:99px;
-  background:var(--gold);transition:width .6s ease}
+  background:var(--gold);transition:width .4s ease-out}
 .tag{color:var(--teal);font-weight:700;font-size:.78rem;letter-spacing:.06em}
 
 /* screen */
-#screen{padding:18px 16px;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;
+#screen{position:relative;padding:18px 16px;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;
   opacity:1;transition:opacity 1.25s ease}
 #screen h1{font-size:clamp(1.22rem,5.4vw,1.5rem);line-height:1.4;color:var(--ink)}
 #screen h2{font-size:1.06rem;line-height:1.5;margin-top:2px}
@@ -86,7 +86,9 @@ ul.dots{padding-left:1.2em;margin-top:10px;display:grid;gap:7px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
 .opt{min-height:44px;display:flex;gap:7px;align-items:center;border:1px solid var(--line);
-  border-radius:12px;padding:7px 13px;cursor:pointer;font-size:.88rem;background:var(--field);color:var(--ink)}
+  border-radius:12px;padding:7px 13px;cursor:pointer;font-size:.88rem;background:var(--field);color:var(--ink);
+  transition:transform .15s ease,background .2s ease,border-color .2s ease}
+.opt:active{transform:scale(.96)}
 .opt:has(:checked){background:rgba(139,189,185,.14);border-color:var(--teal)}
 .opt input{accent-color:var(--teal);margin:0}
 .note{font-size:.82rem;color:var(--muted);margin-top:14px;line-height:1.6}
@@ -109,7 +111,7 @@ details .body{padding:0 16px 14px}
 
 /* video placeholder */
 .video{margin-top:12px;border-radius:var(--radius);border:1px solid var(--line);
-  background:linear-gradient(160deg,rgba(139,189,185,.10),rgba(255,255,255,0.03));color:var(--ink);padding:16px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+  background:linear-gradient(160deg,rgba(139,189,185,.10),rgba(255,255,255,.03));color:var(--ink);padding:16px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
 .video .play{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
   background:rgba(139,189,185,.16);border:1px solid rgba(139,189,185,.45);color:var(--teal);font-size:1.4rem;margin-bottom:14px}
 .video .t{font-family:"Noto Serif JP",serif;font-weight:700;line-height:1.55}
@@ -125,7 +127,7 @@ footer{padding:8px 16px 14px;background:rgba(255,255,255,0.03);
 .nav{display:grid;grid-template-columns:auto 1fr;gap:10px;min-width:0}
 .btn{border:1px solid #455269;border-radius:12px;background:#202c42;color:#eac77e;font-weight:700;
   padding:12px 14px;min-height:48px;font-size:.9rem;transition:transform .15s ease,background .2s ease,border-color .2s ease}
-.btn:active{transform:scale(.97)}
+.btn:active{transform:scale(.96)}
 .btn.primary{background:var(--gold);color:#070d19;border-color:transparent;width:100%;
   box-shadow:0 10px 26px rgba(234,199,126,.28)}
 .btn.yes{background:var(--gold);color:#070d19;border-color:transparent;font-size:1.05rem;letter-spacing:.2em}
@@ -133,6 +135,23 @@ footer{padding:8px 16px 14px;background:rgba(255,255,255,0.03);
 @media (max-width:480px){#screen p{margin-top:10px}.sub{font-size:1.04rem}.fine{font-size:.8rem}.note{margin-top:10px}}
 @media (max-width:360px){.row2{grid-template-columns:1fr}.brand small{display:none}}
 @keyframes glowPulse{0%,100%{text-shadow:0 0 8px rgba(234,199,126,.30)}50%{text-shadow:0 0 20px rgba(234,199,126,.65)}}
+/* ===== micro-interactions (静かに・上品に) ===== */
+.skel{position:absolute;inset:0;z-index:5;background:var(--bg);padding:18px 16px;
+  display:grid;gap:14px;align-content:start;opacity:1;transition:opacity .25s ease}
+.skel.hide{opacity:0}
+.skel-line,.skel-box{display:block;border-radius:10px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.10),rgba(255,255,255,.04));background-size:200% 100%;animation:shimmer 1.2s ease-in-out infinite}
+.skel-line{height:18px}
+.skel-line.w90{width:90%}.skel-line.w80{width:80%}.skel-line.w70{width:70%}.skel-line.w60{width:60%}
+.skel-box{height:96px;border-radius:15px}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+#toast{position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-150%);
+  max-width:440px;width:calc(100% - 32px);background:linear-gradient(140deg,#202b3c,#121e30);
+  border:1px solid var(--teal);color:var(--ink);border-radius:12px;padding:11px 16px;
+  font-size:.86rem;font-weight:700;letter-spacing:.02em;box-shadow:0 12px 32px rgba(0,0,0,.35);
+  opacity:0;transition:transform .35s ease,opacity .35s ease;z-index:50;pointer-events:none;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+@keyframes shake{0%,100%{transform:translateX(0)}15%{transform:translateX(-8px)}30%{transform:translateX(8px)}45%{transform:translateX(-6px)}60%{transform:translateX(6px)}75%{transform:translateX(-3px)}90%{transform:translateX(3px)}}
+.shake{animation:shake .3s ease}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div class="stage"><main class="app" id="app">
@@ -150,6 +169,7 @@ footer{padding:8px 16px 14px;background:rgba(255,255,255,0.03);
     </nav>
   </footer>
 </main></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <script>
 'use strict';
 /* ===== fictional data (ユウさんの例) ===== */
@@ -227,7 +247,7 @@ S.assets={prog:5,tag:'Problem 1,000万円への現在地',cta:'1,000万円をつ
    <div class="box"><h3>金融資産の合計（自動計算）</h3><strong id="sum" class="gold">${wan(total())}</strong></div>
    <div class="field"><label>毎月、無理なく積み立てられる額</label><div class="unit"><input data-key="save" inputmode="decimal" maxlength="9" value="${es(state.save)}"><span>万円</span></div></div>
  </div>`,
- oninput:()=>{const el=document.getElementById('sum');if(el)el.textContent=wan(total());}};
+ oninput:()=>{const el=document.getElementById('sum');if(el)el.textContent=wan(total());scheduleCalcToast();}};
 
 S.r61={prog:6,tag:'Problem 現在の条件から考える課題',cta:'同じ積立額の比較を確認する',
  body:()=>`<h1>${es(state.name)}さん。次は、金融DXを選べる力を育てる段階です。</h1>
@@ -299,12 +319,10 @@ S.gap={prog:11,tag:'Implication 目標との差を確認',cta:'目標と未来�
 S.learn={prog:12,tag:'Need-payoff 未来に必要な学びをつくる',cta:'金融知識とDeFiの基礎理解を確認する',
  body:()=>{const io=['金融基礎','暗号資産 DeFi','実物資産のトークン化','AIによる情報収集','その他'];
    return `<h1>これからの金融で、何を深く知りたいですか？</h1>
- <div class="field"><label>深く知りたいテーマを選んでください。</label>
-   <div class="opts">${io.map(v=>`<label class="opt"><input type="checkbox" data-multi="interests" value="${v}"${state.interests.includes(v)?' checked':''}>${v}</label>`).join('')}</div>
- </div>
- <div class="field"><label>現在、AIを情報収集や学習に使っていますか？</label>
-   <div class="opts">${['まだ使っていない','時々使う','日常的に使う','わからない'].map(v=>`<label class="opt"><input type="radio" data-key="ai" name="ai"${v===state.ai?' checked':''}>${v}</label>`).join('')}</div>
- </div>`}};
+   <div class="field"><label>深く知りたいテーマを選んでください。</label>
+     <div class="opts">${io.map(v=>`<label class="opt"><input type="checkbox" data-multi="interests" value="${v}"${state.interests.includes(v)?' checked':''}>${v}</label>`).join('')}</div></div>
+   <div class="field"><label>現在、AIを情報収集や学習に使っていますか？</label>
+     <div class="opts">${['まだ使っていない','時々使う','日常的に使う','わからない'].map(v=>`<label class="opt"><input type="radio" data-key="ai" name="ai"${v===state.ai?' checked':''}>${v}</label>`).join('')}</div></div>`}};
 
 S.quiz={prog:13,tag:'Need-payoff 基礎理解から教材を選ぶ',cta:'あなた専用のミライカルテと学びを確認する',
  body:()=>{const q=[
@@ -374,6 +392,10 @@ let flow=buildFlow(),cursor=0;
 /* ===== engine ===== */
 const $=s=>document.querySelector(s);
 const screen=$('#screen'),next=$('#next'),back=$('#back'),msg=$('#msg'),app=$('#app');
+let renderToken=0,toastTimer=null,calcToastTimer=null;
+function showToast(text){const t=document.getElementById('toast');if(!t)return;t.textContent=text;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),1500);}
+function scheduleCalcToast(){clearTimeout(calcToastTimer);calcToastTimer=setTimeout(()=>showToast('金融資産の合計を更新しました。'),600);}
+function shakeField(sel){const el=screen.querySelector(sel);if(!el)return;const tg=el.closest('.field')||el;tg.classList.remove('shake');void tg.offsetWidth;tg.classList.add('shake');setTimeout(()=>tg.classList.remove('shake'),320);}
 function render(focus=true){
   flow=buildFlow(); if(cursor>=flow.length)cursor=flow.length-1;
   const key=flow[cursor],sc=S[key];
@@ -386,14 +408,22 @@ function render(focus=true){
   back.disabled=cursor===0;
   next.textContent=sc.cta;
   next.classList.toggle('yes',key==='commit');
-  /* 1.25s opacity fade between screens */
-  screen.style.opacity='0';
-  requestAnimationFrame(()=>{
-    screen.innerHTML=sc.body();
-    screen.scrollTop=0;
-    if(focus)screen.focus({preventScroll:true});
-    requestAnimationFrame(()=>{screen.style.opacity='1';});
-  });
+  /* 骨組み → フェードイン（マイクロインタラクション） */
+  const token=++renderToken;
+  screen.innerHTML=sc.body();
+  screen.scrollTop=0;
+  if(focus)screen.focus({preventScroll:true});
+  if(key==='carte')showToast('あなた専用のミライカルテが完成しました。');
+  const ov=document.createElement('div');
+  ov.className='skel';
+  ov.setAttribute('aria-hidden','true');
+  ov.innerHTML='<span class="skel-line w80"></span><span class="skel-line w60"></span><span class="skel-box"></span><span class="skel-line w90"></span><span class="skel-line w70"></span>';
+  screen.appendChild(ov);
+  setTimeout(()=>{
+    if(token!==renderToken)return;
+    ov.classList.add('hide');
+    setTimeout(()=>{if(ov.parentNode)ov.parentNode.removeChild(ov);},260);
+  },420);
 }
 function move(n){
   const key=flow[cursor],sc=S[key];
@@ -402,8 +432,8 @@ function move(n){
   const t=cursor+n; if(t<0||t>=flow.length)return; cursor=t; render();
 }
 function validate(sc){
-  if(sc===S.assets){for(const k of assetKeys.concat(['save']))if(state[k]===''||state[k]==null||isNaN(+state[k]))return '金額を入力してください。不明な場合は0を入力できます。';}
-  if(sc===S.learn&&!state.interests.length)return '深く知りたいテーマを1つ以上選んでください。';
+  if(sc===S.assets){for(const k of assetKeys.concat(['save']))if(state[k]===''||state[k]==null||isNaN(+state[k])){shakeField('[data-key="'+k+'"]');return '金額を入力してください。不明な場合は0を入力できます。';}}
+  if(sc===S.learn&&!state.interests.length){shakeField('.opts');return '深く知りたいテーマを1つ以上選んでください。';}
   return '';
 }
 screen.addEventListener('input',e=>{
