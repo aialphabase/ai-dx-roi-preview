@@ -174,7 +174,7 @@ footer{padding:8px 16px 14px;background:rgba(255,255,255,0.03);
 'use strict';
 /* ===== fictional data (ユウさんの例) ===== */
 const state={
-  name:'ユウ',age:36,gender:'回答を控える',region:'大阪府',home:'家族と同居',work:'個人事業主',
+  name:'ユウ',age:36,gender:'男性',region:'大阪府',home:'家族と同居',work:'個人事業主',
   personal:35,household:50,living:30,loan:5,
   cash:250,stock:150,crypto:0,other:0,save:8,
   goal:1000,purpose:'家族と仕事の時間を選べる余裕',years:'5年後',
@@ -204,14 +204,14 @@ S.personal={prog:2,tag:'Situation 状況を知る',cta:'資産形成を始める
  body:()=>`<h1>まずは、あなたのことを教えてください。</h1>
  <div class="row2">
    <div class="field"><label>現在の年齢</label><div class="unit"><input data-key="age" inputmode="numeric" maxlength="3" value="${es(state.age)}"><span>歳</span></div></div>
-   <div class="field"><label>性別</label><select data-key="gender">${['男性','女性','回答を控える'].map(v=>`<option${v===state.gender?' selected':''}>${v}</option>`).join('')}</select></div>
+   <div class="field"><label>性別</label><select data-key="gender">${['男性','女性'].map(v=>`<option${v===state.gender?' selected':''}>${v}</option>`).join('')}</select></div>
  </div>
  <div class="row2">
    <div class="field"><label>お住まいの地域</label><input data-key="region" value="${es(state.region)}"></div>
-   <div class="field"><label>世帯構成</label><select data-key="home">${['家族と同居','一人暮らし','その他'].map(v=>`<option${v===state.home?' selected':''}>${v}</option>`).join('')}</select></div>
+   <div class="field"><label>世帯構成</label><select data-key="home">${['家族と同居','一人暮らし'].map(v=>`<option${v===state.home?' selected':''}>${v}</option>`).join('')}</select></div>
  </div>
  <div class="row2">
-   <div class="field"><label>現在の働き方</label><select data-key="work">${['個人事業主','会社員','フリーター','学生','その他'].map(v=>`<option${v===state.work?' selected':''}>${v}</option>`).join('')}</select></div>
+   <div class="field"><label>現在の働き方</label><select data-key="work">${['個人事業主','会社員','フリーター','学生'].map(v=>`<option${v===state.work?' selected':''}>${v}</option>`).join('')}</select></div>
    <div class="field"><label>ニックネーム</label><input data-key="name" maxlength="24" value="${es(state.name)}"></div>
  </div>`};
 
@@ -254,8 +254,7 @@ S.r61={prog:6,tag:'Problem 現在の条件から考える課題',cta:'同じ積�
  <p class="date">${today}現在 ／ 入力日の表示例</p>
  <p class="sub">金融資産<span class="gold">${wan(total())}</span>。毎月の積立可能額は${wan(save())}。</p>
  <div class="box"><h3>これから確認する、三つの課題</h3>
-   <ol class="tasks"><li>原資づくりと収入機会</li><li>資産配分の考え方</li><li>暗号資産・DeFiを、自分の計画に取り入れる条件</li></ol>
- </div>`};
+   <ol class="tasks"><li>原資づくりと収入機会</li><li>資産配分の考え方</li><li>暗号資産・DeFiを、自分の計画に取り入れる条件</li></ol></div>`};
 
 S.cmp61={prog:7,tag:'Problem 過去の積立比較',cta:'将来の仮定条件を確認する',
  body:()=>`<h1>毎月${wan(save())}を、過去に積み立てていた場合。</h1>
@@ -283,8 +282,7 @@ S.r62={prog:6,tag:'Problem 異なる資産を比較する課題',cta:'目標資�
  <p class="date">${today}現在 ／ 入力日の表示例</p>
  <p class="sub">現預金${wan(state.cash)}、暗号資産<span class="gold">${wan(state.crypto)}</span>、他資産${wan(+state.stock+ +state.other)}。<br>現預金以外は暗号資産に集中しています。</p>
  <div class="box"><h3>これから学ぶこと</h3>
-   <ul class="dots"><li>原資づくり・収入機会と、資産配分を見直す学び。</li><li>株式・不動産・金などのトークン化の理解と備え。</li></ul>
- </div>`};
+   <ul class="dots"><li>原資づくり・収入機会と、資産配分を見直す学び。</li><li>株式・不動産・金などのトークン化の理解と備え。</li></ul></div>`};
 
 S.future={prog:9,tag:'Implication 未来の姿を具体化',cta:'目標資産額と未来の姿をカルテに同期',
  body:()=>`<h1>目標の資産で、どんな未来を選びたいですか？</h1>
@@ -315,7 +313,7 @@ S.gap={prog:11,tag:'Implication 目標との差を確認',cta:'目標と未来�
    <p>原資と収入機会、資産配分の考え方、金融DXを見極める力。この課題を整理し、${es(state.purpose)}未来へ進みましょう。</p>`}};
 
 S.learn={prog:12,tag:'Need-payoff 未来に必要な学びをつくる',cta:'金融知識とDeFiの基礎理解を確認する',
- body:()=>{const io=['金融基礎','暗号資産 DeFi','実物資産のトークン化','AIによる情報収集','その他'];
+ body:()=>{const io=['金融基礎','暗号資産 DeFi','実物資産のトークン化','AIによる情報収集'];
    return `<h1>これからの金融で、何を深く知りたいですか？</h1>
    <div class="field"><label>深く知りたいテーマを選んでください。</label>
      <div class="opts">${io.map(v=>`<label class="opt"><input type="checkbox" data-multi="interests" value="${v}"${state.interests.includes(v)?' checked':''}>${v}</label>`).join('')}</div></div>
@@ -353,14 +351,14 @@ S.tutorial={prog:15,tag:'Need-payoff 活用動画とマインドセット',cta:'
    <tr><th scope="row">0:45〜2:00</th><td>ニックネーム・目標・叶えたい未来</td><td>資産1,000万円と、自分が望む暮らしへ</td></tr>
    <tr><th scope="row">2:00〜3:30</th><td>暗号資産・ステーブルコイン・DeFi・トークン化</td><td>仕組みを理解すれば、自分に合うかを比較できる</td></tr>
    <tr><th scope="row">3:30〜4:30</th><td>本人の収支・保有と、現在地からの課題</td><td>まず何を整え、何を学ぶ必要があるのか</td></tr>
-   </tbody></table></div></details>
+ </tbody></table></div></details>
  <details><summary>後半構成（4:30〜10:00）</summary><div class="body">
    <table><thead><tr><th scope="col">時間</th><th scope="col">映像・表示</th><th scope="col">主な気づき</th></tr></thead><tbody>
    <tr><th scope="row">4:30〜6:30</th><td>With・オンデマンド・M式セミナー・コミュニティー</td><td>教材で知り、事例で深め、問いを共有し、実践する</td></tr>
    <tr><th scope="row">6:30〜8:00</th><td>3か月の学びと、学習した後の行動例</td><td>新しい機会を自分で比較する準備をつくる</td></tr>
    <tr><th scope="row">8:00〜9:30</th><td>今日の最初の教材と、始め方の実画面</td><td>何を開き、何を学ぶかが、もうわかっている</td></tr>
    <tr><th scope="row">9:30〜10:00</th><td>本人の目標と未来、YES画面への案内</td><td>その未来のために、今日の学びを始めよう</td></tr>
-   </tbody></table></div></details>`};
+ </tbody></table></div></details>`};
 
 S.commit={prog:16,tag:'COMMITMENT',cta:'YES',
  body:()=>`<h1>未来を実現するために、今日から学び始めますか？</h1>
