@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-visual"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>ミライカルテ S3 スマホ版｜Sentia検証版</title>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-visual"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>ミライカルテ S3 スマホ版｜Sentia検証版</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
@@ -32,6 +32,11 @@ h1,h2,.sub{font-family:"Noto Serif JP",serif;font-weight:700}
   radial-gradient(130% 95% at 50% 112%,rgba(234,199,126,.10),transparent 60%),
   #070d19}
 
+#sceneimg{position:absolute;inset:0;z-index:0;pointer-events:none;background-size:cover;background-position:center;opacity:0;transition:opacity .8s ease}
+#scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(7,13,25,.30) 0%,rgba(7,13,25,.55) 48%,rgba(7,13,25,.86) 100%)}
+header,footer{position:relative;z-index:2}
+#screen{z-index:2}
+.scenetext{opacity:1;transition:opacity 1.25s ease}
 /* header */
 header{padding:12px 16px 9px;display:grid;gap:7px}
 .brand{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -136,7 +141,7 @@ footer{padding:8px 16px 14px;background:rgba(255,255,255,0.03);
 @media (max-width:360px){.row2{grid-template-columns:1fr}.brand small{display:none}}
 @keyframes glowPulse{0%,100%{text-shadow:0 0 8px rgba(234,199,126,.30)}50%{text-shadow:0 0 20px rgba(234,199,126,.65)}}
 /* ===== micro-interactions (静かに・上品に) ===== */
-.skel{position:absolute;inset:0;z-index:5;background:var(--bg);padding:18px 16px;
+.skel{position:absolute;inset:0;z-index:6;background:transparent;padding:18px 16px;
   display:grid;gap:14px;align-content:start;opacity:1;transition:opacity .25s ease}
 .skel.hide{opacity:0}
 .skel-line,.skel-box{display:block;border-radius:10px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.10),rgba(255,255,255,.04));background-size:200% 100%;animation:shimmer 1.2s ease-in-out infinite}
@@ -155,6 +160,8 @@ footer{padding:8px 16px 14px;background:rgba(255,255,255,0.03);
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div class="stage"><main class="app" id="app">
+  <div id="sceneimg" aria-hidden="true"></div>
+  <div id="scrim" aria-hidden="true"></div>
   <header>
     <div class="brand"><b>ミライカルテ S3 スマホ版</b><small>Sentia検証版 ／ SPIN要件版</small></div>
     <div class="prog"><span class="num" id="pnum">01 / 17</span><span class="bar"><i id="pbar"></i></span></div>
@@ -193,6 +200,7 @@ const total=()=>assetKeys.reduce((a,k)=>a+(+state[k]||0),0);
 const save=()=>+state.save||0;
 const route=()=>(+state.crypto>0 && +state.stock===0 && +state.other===0)?'62':'61';
 
+const SCENE_IMG={"top": "images/scene1.jpg", "personal": "images/scene2.jpg", "newmoney": "images/scene3.jpg", "income": "images/scene4.jpg", "assets": "images/scene5.jpg", "r61": "images/scene6.jpg", "cmp61": "images/scene7.jpg", "fut61": "images/scene8.jpg", "r62": "images/scene9.jpg", "future": "images/scene10.jpg", "why": "images/scene11.jpg", "gap": "images/scene12.jpg", "learn": "images/scene13.jpg", "quiz": "images/scene14.jpg", "carte": "images/scene15.jpg", "tutorial": "images/scene16.jpg", "commit": "images/scene17.jpg", "start": "images/scene18.jpg"};
 /* ===== screens ===== */
 const S={};
 S.top={prog:1,tag:'カルテ作成開始',hero:'cosmic',cta:'自分に合う1,000万円への学びをつくる',
@@ -315,9 +323,9 @@ S.gap={prog:11,tag:'Implication 目標との差を確認',cta:'目標と未来�
 S.learn={prog:12,tag:'Need-payoff 未来に必要な学びをつくる',cta:'金融知識とDeFiの基礎理解を確認する',
  body:()=>{const io=['金融基礎','暗号資産 DeFi','実物資産のトークン化','AIによる情報収集'];
    return `<h1>これからの金融で、何を深く知りたいですか？</h1>
- <div class="field"><label>深く知りたいテーマを選んでください。</label>
+   <div class="field"><label>深く知りたいテーマを選んでください。</label>
      <div class="opts">${io.map(v=>`<label class="opt"><input type="checkbox" data-multi="interests" value="${v}"${state.interests.includes(v)?' checked':''}>${v}</label>`).join('')}</div></div>
- <div class="field"><label>現在、AIを情報収集や学習に使っていますか？</label>
+   <div class="field"><label>現在、AIを情報収集や学習に使っていますか？</label>
      <div class="opts">${['まだ使っていない','時々使う','日常的に使う','わからない'].map(v=>`<label class="opt"><input type="radio" data-key="ai" name="ai"${v===state.ai?' checked':''}>${v}</label>`).join('')}</div></div>`}};
 
 S.quiz={prog:13,tag:'Need-payoff 基礎理解から教材を選ぶ',cta:'あなた専用のミライカルテと学びを確認する',
@@ -351,16 +359,14 @@ S.tutorial={prog:15,tag:'Need-payoff 活用動画とマインドセット',cta:'
    <tr><th scope="row">0:45〜2:00</th><td>ニックネーム・目標・叶えたい未来</td><td>資産1,000万円と、自分が望む暮らしへ</td></tr>
    <tr><th scope="row">2:00〜3:30</th><td>暗号資産・ステーブルコイン・DeFi・トークン化</td><td>仕組みを理解すれば、自分に合うかを比較できる</td></tr>
    <tr><th scope="row">3:30〜4:30</th><td>本人の収支・保有と、現在地からの課題</td><td>まず何を整え、何を学ぶ必要があるのか</td></tr>
- </tbody></table>
- </div></details>
+ </tbody></table></div></details>
  <details><summary>後半構成（4:30〜10:00）</summary><div class="body">
  <table><thead><tr><th scope="col">時間</th><th scope="col">映像・表示</th><th scope="col">主な気づき</th></tr></thead><tbody>
    <tr><th scope="row">4:30〜6:30</th><td>With・オンデマンド・M式セミナー・コミュニティー</td><td>教材で知り、事例で深め、問いを共有し、実践する</td></tr>
    <tr><th scope="row">6:30〜8:00</th><td>3か月の学びと、学習した後の行動例</td><td>新しい機会を自分で比較する準備をつくる</td></tr>
    <tr><th scope="row">8:00〜9:30</th><td>今日の最初の教材と、始め方の実画面</td><td>何を開き、何を学ぶかが、もうわかっている</td></tr>
    <tr><th scope="row">9:30〜10:00</th><td>本人の目標と未来、YES画面への案内</td><td>その未来のために、今日の学びを始めよう</td></tr>
- </tbody></table>
- </div></details>`};
+ </tbody></table></div></details>`};
 
 S.commit={prog:16,tag:'COMMITMENT',cta:'YES',
  body:()=>`<h1>未来を実現するために、今日から学び始めますか？</h1>
@@ -383,7 +389,7 @@ let flow=buildFlow(),cursor=0;
 
 /* ===== engine ===== */
 const $=s=>document.querySelector(s);
-const screen=$('#screen'),next=$('#next'),back=$('#back'),msg=$('#msg'),app=$('#app');
+const screen=$('#screen'),next=$('#next'),back=$('#back'),msg=$('#msg'),app=$('#app'),sceneimg=$('#sceneimg');
 let renderToken=0,toastTimer=null,calcToastTimer=null;
 function showToast(text){const t=document.getElementById('toast');if(!t)return;t.textContent=text;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),1500);}
 function scheduleCalcToast(){clearTimeout(calcToastTimer);calcToastTimer=setTimeout(()=>showToast('金融資産の合計を更新しました。'),600);}
@@ -400,22 +406,38 @@ function render(focus=true){
   back.disabled=cursor===0;
   next.textContent=sc.cta;
   next.classList.toggle('yes',key==='commit');
-  /* 骨組み → フェードイン（マイクロインタラクション） */
+  /* 画像→テキスト 2段階フェード演出 */
   const token=++renderToken;
-  screen.innerHTML=sc.body();
+  screen.innerHTML='<div class="scenetext">'+sc.body()+'</div>';
+  const txt=screen.querySelector('.scenetext');
   screen.scrollTop=0;
   if(focus)screen.focus({preventScroll:true});
   if(key==='carte')showToast('あなた専用のミライカルテが完成しました。');
+  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const img=SCENE_IMG[key]||'';
+  const bg=img?('url("'+img+'")'):'none';
+  if(reduce){
+    sceneimg.style.transition='none';sceneimg.style.backgroundImage=bg;sceneimg.style.opacity=img?'0.22':'0';
+    txt.style.transition='none';txt.style.opacity='1';return;
+  }
+  /* (a) 画像レイヤー: opacity 0→0.22 フェードイン(0.8s) */
+  sceneimg.style.transition='none';sceneimg.style.backgroundImage=bg;sceneimg.style.opacity='0';
+  void sceneimg.offsetWidth;
+  sceneimg.style.transition='opacity .8s ease';sceneimg.style.opacity=img?'0.22':'0';
+  /* テキストは画像フェードイン完了まで非表示 + スケルトン（マイクロインタラクション） */
+  txt.style.transition='none';txt.style.opacity='0';void txt.offsetWidth;
   const ov=document.createElement('div');
   ov.className='skel';
   ov.setAttribute('aria-hidden','true');
   ov.innerHTML='<span class="skel-line w80"></span><span class="skel-line w60"></span><span class="skel-box"></span><span class="skel-line w90"></span><span class="skel-line w70"></span>';
   screen.appendChild(ov);
+  /* (b) 画像フェードイン完了後 → テキスト opacity 0→1(1.25s) */
   setTimeout(()=>{
     if(token!==renderToken)return;
     ov.classList.add('hide');
     setTimeout(()=>{if(ov.parentNode)ov.parentNode.removeChild(ov);},260);
-  },420);
+    txt.style.transition='opacity 1.25s ease';txt.style.opacity='1';
+  },800);
 }
 function move(n){
   const key=flow[cursor],sc=S[key];
@@ -431,7 +453,7 @@ function validate(sc){
 screen.addEventListener('input',e=>{
   const t=e.target; msg.textContent='';
   if(t.dataset.multi==='interests'){
-    const set=new Set(screen.querySelectorAll('input[data-multi=interests]:checked').map(x=>x.value));
+    const set=new Set(screen.querySelectorAll('input[data-multi=interests]:checked')).map(x=>x.value);
     state.interests=[...set];return;}
   if(t.dataset.key){const k=t.dataset.key;
     state[k]=(t.tagName==='SELECT'||t.type==='radio'||t.type==='text'||t.tagName==='TEXTAREA')?t.value:t.value;
