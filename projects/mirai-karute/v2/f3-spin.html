@@ -1,0 +1,212 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-visual"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>ミライカルテ F3｜SPIN要件版</title>
+<style>
+:root{background:#edf2f5;color:#172a38;}html{font:16px system-ui,"Hiragino Sans",sans-serif}*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}p,h1,h2,ol{margin:0}p,li{line-height:1.65}button{cursor:pointer}button:disabled{cursor:default;opacity:.45}a{color:#11534c}:focus-visible{outline:3px solid #a66213;outline-offset:2px}main{max-width:840px;margin:auto;height:100vh;height:100svh;padding:clamp(5px,2.5vh,24px) clamp(5px,3vw,24px);display:grid;grid-template-rows:minmax(0,1fr)}
+article{background:#fff;border:1px solid #cbd7df;border-radius:15px;box-shadow:0 12px 34px #23405412;min-height:0;display:grid;grid-template-rows:75px minmax(0,1fr) 82px;overflow:hidden}
+header,footer{padding:8px clamp(11px,4vw,32px);display:grid;gap:6px}header{border-bottom:1px solid #cbd7df;padding-top:11px}header div{display:flex;align-items:center;justify-content:space-between;gap:6px}small,.fine,#where{color:#465969;font-size:.85rem}header small{font-size:.73rem}progress{height:9px;width:clamp(66px,22vw,190px);accent-color:#11534c}
+#screen{min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:clamp(14px,4vh,32px) clamp(11px,4vw,32px) 22px}
+footer{padding-top:5px;background:#f8fafc;border-top:1px solid #cbd7df;grid-template-rows:26px 42px;gap:1px}
+#msg{height:26px;overflow:auto;line-height:13px;color:#8b2d27;font-size:.78rem}.nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}.btn{border:1px solid #a5b7be;border-radius:8px;background:white;color:#174940;font-weight:700;padding:6px 9px;font-size:.88rem;min-height:38px}.primary{background:#11534c;color:white;border-color:#11534c}.story{display:grid;gap:13px}.story h1{font-size:clamp(1.45rem,4vw,2.3rem);line-height:1.4}.story h2{font-size:1.08rem}.tag{color:#11534c;font-weight:750;font-size:.85rem;letter-spacing:.035em}.guide-tag{height:26px}
+.question{display:grid;grid-template-rows:67px 67px auto;align-content:start}.question h1{font-size:clamp(1.2rem,3.8vw,1.85rem);line-height:1.35}.guide{font-size:.93rem;color:#445664;line-height:1.5}
+.control{display:grid;gap:9px}.control input:not([type=radio]):not([type=checkbox]), select{width:100%;min-width:0;border:1px solid #a6b6c3;border-radius:7px;height:44px;padding:7px 10px;background:#fff;color:#172a38}.control textarea{width:100%;min-height:76px;max-height:120px;padding:9px;border:1px solid #a6b6c3;border-radius:7px;resize:vertical}.control input:disabled{opacity:.55}.choice{display:flex;gap:6px;flex-wrap:wrap;border:0;padding:0;margin:0}.opt{min-height:42px;display:flex;gap:5px;align-items:center;border:1px solid #cbd7df;border-radius:8px;padding:5px 9px;cursor:pointer;font-size:.84rem}.opt:has(:checked){background:#e5f3ed;border-color:#11534c}.opt input{margin:0;accent-color:#11534c}.money-slot{height:61px}.unit{position:relative;min-width:0}.unit input{padding-right:52px!important}.unit span{position:absolute;right:9px;top:11px;font-size:.83rem;color:#465969;pointer-events:none}.range{display:grid;grid-template-columns:minmax(0,1fr) 15px minmax(0,1fr);align-items:center}
+.box{display:grid;gap:4px;border:1px solid #d2dde4;background:#f8fafb;padding:11px;border-radius:8px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.grid strong{font-size:clamp(1rem,3.8vw,1.2rem);overflow-wrap:anywhere}.chips{display:flex;gap:6px;flex-wrap:wrap}.chips [aria-pressed=true]{background:#e5f3ed;border-color:#11534c}ol{padding-left:24px}
+table{border-collapse:collapse;table-layout:fixed;width:100%;font-variant-numeric:tabular-nums}td,th{font-size:clamp(.71rem,2.7vw,.9rem);padding:8px 1px;border-bottom:1px solid #cbd7df;text-align:right;overflow-wrap:anywhere}td:first-child,th:first-child{text-align:left}.bars{display:grid;gap:4px}.bars div{display:grid;grid-template-columns:30px 1fr 1fr;gap:6px;align-items:center;font-size:.77rem}.bars progress{width:100%}.bars progress:first-of-type{accent-color:#6b8191}
+@media(max-width:430px){.question{grid-template-rows:62px 72px auto}.guide{font-size:.87rem}.opt{padding-inline:6px}.choice{gap:4px}header small{font-size:.66rem}}
+@media(max-height:570px){article{grid-template-rows:62px minmax(0,1fr) 81px}header{padding-top:6px}#screen{padding-top:10px}}
+</style></head><body><main><article><header><div><strong>ミライカルテ F3</strong><small>SPIN要件版｜動作確認用</small></div><div><span id="where"></span><progress id="progress" max="13" value="1" aria-label="13段階中の進捗"></progress></div></header><div id="screen" tabindex="0"></div><footer><div id="msg" aria-live="polite"></div><nav class="nav" aria-label="画面の移動"><button class="btn" id="back">戻る</button><button class="btn primary" id="next">次へ</button></nav></footer></article></main>
+<script>
+'use strict';
+const group=[
+[],
+[
+['age','現在の年齢を教えてください','年齢を数字で入力してください。回答を控えることもできます。','age'],
+['gender','性別を教えてください','該当する項目を選んでください。回答を控えることもできます。',['女性','男性','その他','回答を控える']],
+['region','お住まいの地域はどこですか？','都道府県を選んでください。',('北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県 海外 回答を控える').split(' ')],
+['home','どのような世帯で暮らしていますか？','今の状況に近い項目を選んでください。',['一人暮らし','夫婦・パートナーと同居','家族と同居','その他','回答を控える']],
+['work','現在の働き方を教えてください','いちばん当てはまる項目を選んでください。',['会社員・公務員','個人事業主・フリーランス','経営者','パート・アルバイト','学生','家事・育児','退職・無職','その他','回答を控える']],
+['name','ニックネームを入力してください','簡易結果で表示する名前です。本名でなくて構いません。','text']
+],
+[],
+[
+['personal','ご本人の手取り月収は？','税金や社会保険料を引いた実際の受取額です。月により変わる場合は概算で構いません。'],
+['family','世帯全体の手取り月収は？','ご本人分を含む世帯全体の手取りです。一人暮らしの場合はご本人分を入力してください。'],
+['costs','毎月の生活費はどのくらいですか？','家賃や食費など、普段の支出です。借入の返済や積立は含めません。'],
+['loan','借入の毎月の返済額は？','住宅ローンやその他の借入の、月々の返済額です。返済がなければ0を入力してください。']
+],
+[
+['cash','現金・預金はいくらありますか？','手元の現金と預金の合計です。持っていなければ0を入力してください。'],
+['stock','株式・投資信託はいくらありますか？','買った金額ではなく、いまの評価額です。持っていなければ0を入力してください。'],
+['crypto','暗号資産はいくらありますか？','ビットコインなどの、いまの円換算額です。持っていなければ0を入力してください。'],
+['other','その他の金融資産はいくらありますか？','債券など、ここまでに含めていない金融資産です。同じ資産は二重に数えないでください。'],
+['save','毎月、無理なく積み立てられる額は？','生活費や返済、急な出費への備えを引いたうえで、続けられそうな額を入力してください。']
+]];
+const more={
+ 7:[
+ ['goal','目標の資産額を教えてください','1,000万円〜1億円の範囲で、今回の学びの目標を決めてください。','goal'],
+ ['purpose','いちばん大切にしたい目的は？','目標の金額があったら、何を大事にしたいかを選んでください。',['生活や老後に備えたい','家族と仕事の時間を選びたい','住まいや教育の選択肢を広げたい','独立や事業に備えたい','まだ決まっていない','その他']],
+ ['years','まず1,000万円を目指す期限は？','おおよその目標で構いません。達成時期を予測する質問ではありません。',['1年後','3年後','5年後','7年後','10年後','まだ決めていない']],
+ ['future','そのとき、どんな暮らしをしたいですか？','一文で構いません。決まっていなければ「まだ考え中」と入力できます。','long']
+ ],
+ 8:[
+ ['why','この目標を大切にしたい理由は？','たとえば、収入に波があっても家族が安心して暮らせるようにしたい、など。','long'],
+ ['worry','今の状況が続くと、何が気になりますか？','判断を先送りしそう、学ぶ順番が分からないなど、自分の言葉で書いてください。','long'],
+ ['action','実現に向けて、いま何が必要だと思いますか？','できる・できないは問いません。まず思い浮かぶことを書いてください。','long']
+ ],
+ 9:[
+ ['interests','これからの金融で、何を深く知りたいですか？','気になるテーマは複数選べます。「まだ決まっていない」は単独で選べます。','multi'],
+ ['ai','AIを情報収集や学習に使っていますか？','今の使い方に近い項目を選んでください。',['まだ使っていない','時々使う','日常的に使う','わからない']],
+ ['quiz1','手取り収入を、そのまま全額投資に回せますか？','金融の基礎 1 / 2。分からない場合も、無理に当てなくて構いません。',['生活費・返済などを先に考える','全額を使える','わからない']],
+ ['quiz2','資産を分けて持てば、元本割れはなくなりますか？','金融の基礎 2 / 2。自分の理解に近いものを選んでください。',['なくなる','なくなるとは限らない','わからない']],
+ ['quiz3','DeFiの貸し借りなどで使う自動実行プログラムの名前は？','DeFiの基礎 1 / 2。用語を知っているかを確認する質問です。',['スマートコントラクト','定期預金','わからない']],
+ ['quiz4','DeFiの利回りを見るとき、先に確かめることは？','DeFiの基礎 2 / 2。数字の大きさだけで決めないための質問です。',['収益の出どころ・損失の条件・費用','利回りの数字だけ','わからない']]
+ ]};
+const interestOptions=['金融の基礎','暗号資産','DeFi','実物資産のトークン化','AIによる情報収集','その他','まだ決まっていない'];
+const quizKeys=['quiz1','quiz2','quiz3','quiz4'];
+const answers=[0,1,0,0];
+const quizState=(k)=>{
+ const i=quizKeys.indexOf(k), values=more[9][i+2][3], v=state[k];
+ return v===values[answers[i]]?'理解あり':v==='わからない'||!v?'未確認':'復習したい';
+};
+const stages=[
+ ['金融はどう変わっている？','ステーブルコインやデジタル証券には、いままでと異なる仕組みがあります。名前だけで判断せず、誰が発行し、何の権利を持つかを比べます。'],
+ ['あなたの目標に引き寄せる','目標から逆算すると、収支を整えること・資産の違いを知ること・条件を比較することのどれを先に学ぶかが見えてきます。'],
+ ['WiZでどう学ぶ？','WiZで基本を学び、オンデマンドで見直し、M式セミナーやコミュニティで事例と疑問を深める、という使い方を想定しています。'],
+ ['今日の一歩','診断で選んだ最初のテーマに進みます。最初は一つの違いを、自分の言葉で説明できれば十分です。']
+];
+const lessons={
+ basics:['家計と資産形成の土台','続けられる資産形成は、手取りから生活費・返済・急な支出への備えを分けて考えるところから始まります。','投資に回すお金を考えるとき、最初に確かめるのは？',['生活費や返済、緊急時の備え','一番高い利回り'],'毎月の余裕と、必要な現金を先に確認します。'],
+ crypto:['新しいお金と金融DXの全体像','暗号資産・ステーブルコイン・DeFi・トークン化では、役割や持つ権利が違います。名前や価格だけで同じものと決めません。','新しい金融の仕組みを比べるなら？',['何ができ、誰が責任を持ち、どんなリスクがあるか','新しい順に並べる'],'権利、仕組み、リスクを分けると、自分に合うか考えやすくなります。'],
+ defi:['DeFiの仕組みとリスク','DeFiには、決められた条件で取引を実行するプログラムが使われます。表示される利回りのほか、収益の出どころやプログラムの障害なども確かめます。','利回りのほかに見るものは？',['収益の源泉・損失が起きる条件・費用','運営のSNSのフォロワー数だけ'],'高い数字だけでは安全性は分かりません。何が起きると損をするかを比べます。'],
+ rwa:['トークン化された資産の見分け方','トークン化は権利などをデジタル記録にする方法です。株式そのものの権利と、株価に連動するだけの商品は同じとは限りません。','同じ名前のデジタル証券を比べるなら？',['持つ権利・売買できる条件・費用','画面の見た目だけ'],'投資先だけでなく、実際に持つ権利と売却条件を確かめます。'],
+ ai:['AIで金融情報を確認する','AIの回答を出発点にして、発行元や金融機関の一次資料で日付と前提を確かめます。','AIが利回りを答えたら最初に？',['出典・対象期間・通貨を確かめる','その数字で将来も増えると考える'],'数字の出典と前提を確かめて、試算と実績を区別します。']
+};
+function plan(){
+ const a=quizKeys.map(quizState), selected=state.interests||[];
+ if(a.slice(0,2).some(x=>x!=='理解あり'))return ['basics','家計と金融の土台から','金融の基礎2問のうち、復習または確認したい項目があったため。'];
+ if(selected.includes('DeFi'))return ['defi','DeFiを知って選べるように','関心テーマにDeFiを選んだため。理解度に合わせ、仕組みとリスクから始めます。'];
+ if(selected.includes('実物資産のトークン化'))return ['rwa','トークン化を事例で学ぶ','実物資産のトークン化を関心テーマに選んだため。'];
+ if(selected.includes('AIによる情報収集'))return ['ai','AIを使って情報を確かめる','関心テーマにAIを選んだため。'+(state.ai==='まだ使っていない'?'まず出典を確かめる練習から始めます。':'AIの答えと原資料を比べます。')];
+ if(selected.includes('金融の基礎'))return ['basics','金融の土台を整理する','金融の基礎を関心テーマに選んだため。'];
+ return ['crypto','新しい金融の基本から','理解度と関心テーマをもとに、まず仕組みの違いを整理するため。'];
+}
+function goalGap(){
+ const y=parseInt(state.years,10), s=state.save, g=state.goal;
+ if(!Number.isFinite(y)||!isMoney(s)||!knownKeys.every(k=>isMoney(state[k])))return box('目標までの試算は保留','期限、資産の内訳、毎月の積立額がそろっている場合だけ、運用損益を0とした目安を表示します。不明な回答は0円とみなしません。');
+ const lo=knownKeys.reduce((a,k)=>a+state[k].lo,0)+s.lo*y*12,hi=knownKeys.reduce((a,k)=>a+state[k].hi,0)+s.hi*y*12, milestones=1000;
+ const gap=(target)=>lo>=target?'試算上は目安額以上':fmt(Math.max(0,target-hi),Math.max(0,target-lo))+'万円';
+ return '<div class="grid">'+tile(y+'年後の単純合計',fmt(lo,hi)+'万円')+tile('まず1,000万円までの差',gap(milestones))+'</div>'+((Number.isFinite(g)&&g!==milestones)?'<div class="grid">'+tile('最終目標 '+amount.format(g)+'万円までの差',gap(g))+'</div>':'')+'<p class="fine">いまの金融資産＋月の積立額×'+(y*12)+'か月。運用損益・税・費用を含めない計算です。達成の保証ではありません。</p>';
+}
+function later(p){
+ if(p.phase===8)return story(h('目標と、いまの条件を結びつける')+box('あなたが選んだ目標',amount.format(state.goal)+'万円 ／ '+es(state.purpose)) + box('叶えたい暮らし',es(state.future))+goalGap()+box('いま気になっていること',es(state.worry))+box('自分で考えた最初の一歩',es(state.action)));
+ if(p.phase===10){
+ const [id,type,reason]=plan();
+ return story(h(es(state.name)+'さんの、3か月の学び方')+box('学びのタイプ：'+type,reason)+box('目標と行動理由',amount.format(state.goal)+'万円を目標に。'+es(state.why)+'<br>'+es(state.future))+box('1か月目｜最初に学ぶこと',lessons[id][0])+box('2か月目｜仕組みを比べる','DeFi・トークン化などを具体例で見て、費用・権利・リスクの違いを整理します。')+box('3か月目｜自分の行動計画へ','使うか、使わないかも含め、自分で条件を比較して次の行動を決めます。')+'<p class="fine">理解度：'+quizKeys.map((k,i)=>(i<2?'金融':'DeFi')+(i%2+1)+' '+quizState(k)).join(' ／ ')+'。学習テーマを選ぶための目安で、商品の推奨ではありません。</p>');
+ }
+ if(p.phase===11)return story(h('最初の3か月で、何を学べる？')+box('10分チュートリアルの確認版','完成動画は未収録です。会議では、先にこの短いガイドで紹介順と次の画面へのつながりを確認できます。')+'<p class="tag">ガイド '+(p.guide+1)+' / '+stages.length+'</p>'+box(stages[p.guide][0],stages[p.guide][1])+(p.guide===1?box('あなたが叶えたい暮らし',es(state.future)):''));
+ if(p.phase===12)return story(h('今日から学びを始めますか？')+box(es(state.name)+'さんが選んだ未来',es(state.future))+box('最初の学び',lessons[plan()[0]][0])+'<p>準備ができたら「YES」を押してください。新たな契約や申込みは発生しません。</p>');
+ const l=lessons[plan()[0]];
+ if(!p.lesson)return story(h('ミライテラシー WiZ｜最初の一歩')+box(es(state.name)+'さんが選んだ未来',amount.format(state.goal)+'万円を目標に。'+es(state.future))+box('最初の学び',l[0])+'<p class="fine">会議用の初回教材サンプルです。本番のWiZ・会員データには接続していません。</p>');
+ return story(h(l[0])+'<p>'+l[1]+'</p>'+box('1問だけ試す',l[2])+'<div class="chips">'+l[3].map((v,i)=>'<button class="btn" data-learning="'+i+'" aria-pressed="'+(state.lessonAnswer===i)+'">'+v+'</button>').join('')+'</div><div class="box" id="feedback" aria-live="polite">'+(state.lessonAnswer===undefined?'選ぶと、ここに解説が出ます。':(state.lessonAnswer===0?'その通りです。 ':'ここがポイントです。 ')+l[4])+'</div><p class="fine">初回教材の操作確認はここまでです。</p>');
+}
+
+const q=(phase)=>{const items=more[phase]||group[phase-1];return items.map((item,i)=>({phase,item,i:i+1,n:items.length}));};
+const pages=[{phase:1},...q(2),{phase:3},...q(4),...q(5),{phase:5,summary:true},{phase:6},...q(7),...q(8),{phase:8},...q(9),{phase:10},...stages.map((_,guide)=>({phase:11,guide})),{phase:12},{phase:13},{phase:13,lesson:true}];
+const names=['TOP','個人情報','金融DX','毎月の収支','金融資産','簡易結果','目標と暮らし','行動の理由','関心・理解度','専用カルテ','WiZガイド','今日から学ぶ','WiZ初回'];
+const $=s=>document.querySelector(s),screen=$('#screen'),next=$('#next'),back=$('#back'),msg=$('#msg');
+let cursor=0,tab='now';const state={};const date=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',dateStyle:'long'}).format(new Date());
+const es=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isMoney=v=>v&&Number.isFinite(v.lo)&&Number.isFinite(v.hi);
+const zero=v=>isMoney(v)&&v.hi===0, pos=v=>isMoney(v)&&v.lo>0;
+const amount=new Intl.NumberFormat('ja-JP',{maximumFractionDigits:2}), tableAmount=new Intl.NumberFormat('ja-JP',{maximumFractionDigits:1});
+const fmt=(a,b,n=amount)=>n.format(a)+(Math.abs(a-b)>1e-8?'〜'+n.format(b):'');
+const readVal=v=>isMoney(v)?fmt(v.lo,v.hi)+'万円':'不明';
+const knownKeys=['cash','stock','crypto','other'];
+function route(s){if(pos(s.stock)||pos(s.other)||zero(s.crypto))return '61';if(pos(s.crypto)&&zero(s.stock)&&zero(s.other))return '62';return 'review'}
+function total(s){const t=knownKeys.map(k=>s[k]).filter(isMoney);return t.length?(t.length<4?'確認済み ': '')+fmt(t.reduce((a,b)=>a+b.lo,0),t.reduce((a,b)=>a+b.hi,0))+'万円':'未確定'}
+function balance(s){const {family,costs,loan}=s;return [family,costs,loan].every(isMoney)?fmt(family.lo-costs.hi-loan.hi,family.hi-costs.lo-loan.lo)+'万円':'算出なし'}
+const calc=(y,r)=>r===0?y*12:Math.expm1(y*Math.log1p(r))/Math.expm1(Math.log1p(r)/12);
+const parse=s=>/^\d{1,8}(?:\.\d{1,2})?$/.test(s.normalize('NFKC').trim())?Number(s.normalize('NFKC').trim()):null;
+const box=(title,html)=>'<section class="box"><h2>'+title+'</h2><p>'+html+'</p></section>';
+const tile=(label,v)=>'<div class="box"><p class="fine">'+label+'</p><strong>'+v+'</strong></div>';
+const h=(title)=>'<h1 id="title" tabindex="-1">'+title+'</h1>';
+const story=x=>'<section class="story">'+x+'</section>';
+function finance(qv){
+ const modes=[['exact','金額を入力'],['range','範囲で入力'],['unknown','不明']];
+ return '<fieldset class="choice" aria-label="金額の入力方法">'+modes.map(([k,v])=>'<label class="opt"><input name="mode" type="radio" value="'+k+'" '+(k===(qv?.mode||'exact')?'checked':'')+'>'+v+'</label>').join('')+'</fieldset><div id="money" class="money-slot"></div><p class="fine">単位：万円。例：3万5千円は 3.5 と入力。</p>';
+}
+function updateFinance(mode,draft){
+ const field=(id,label,value)=>'<label class="unit"><input inputmode="decimal" maxlength="12" id="'+id+'" placeholder="'+label+'" aria-label="'+label+'" value="'+(Number.isFinite(value)?value:'')+'"><span>万円</span></label>';
+ $('#money').innerHTML=mode==='unknown'?'<p class="fine">「不明」は0円とは区別します。</p>':mode==='range'?'<div class="range">'+field('lo','下限',draft.lo)+'<span>〜</span>'+field('hi','上限',draft.hi)+'</div>':field('lo','金額',draft.lo);
+}
+function drawQuestion(p){
+ const [key,title,guide,kind]=p.item, saved=state[key]; let inner='';
+ if(!kind)inner=finance(saved);
+ else if(kind==='long')inner='<textarea id="answer" rows="3" maxlength="180" aria-labelledby="title" placeholder="あなたの言葉で入力">'+es(saved||'')+'</textarea>';
+ else if(kind==='goal')inner='<label class="unit"><input id="answer" inputmode="decimal" maxlength="8" aria-labelledby="title" placeholder="例：1000" value="'+(saved??'')+'"><span>万円</span></label>';
+ else if(kind==='multi')inner='<fieldset class="choice" aria-label="関心テーマ">'+interestOptions.map((v,i)=>'<label class="opt"><input type="checkbox" name="interest" value="'+i+'" '+((saved||[]).includes(v)?'checked':'')+'>'+v+'</label>').join('')+'</fieldset>';
+ else if(Array.isArray(kind))inner='<select id="answer" aria-labelledby="title"><option value="">選んでください</option>'+kind.map(v=>'<option'+(saved===v?' selected':'')+'>'+es(v)+'</option>').join('')+'</select>';
+ else if(kind==='age')inner='<label class="unit"><input id="answer" aria-labelledby="title" inputmode="numeric" maxlength="3" value="'+(typeof saved==='number'?saved:'')+'" '+(saved==='回答を控える'?'disabled':'')+'><span>歳</span></label><label class="opt"><input type="checkbox" id="age-private" '+(saved==='回答を控える'?'checked':'')+'>回答を控える</label>';
+ else inner='<input id="answer" aria-labelledby="title" maxlength="24" autocomplete="off" placeholder="例：ユウ" value="'+es(saved||'')+'">';
+ screen.innerHTML='<p class="tag guide-tag">質問 '+p.i+' / '+p.n+'</p><section class="question">'+h(title)+'<p class="guide">'+guide+'</p><div class="control">'+inner+'</div></section>';
+ if(!kind){const draft={...saved};updateFinance(saved?.mode||'exact',draft);screen.querySelectorAll('input[name=mode]').forEach(e=>e.onchange=()=>{if($('#lo'))draft.lo=parse($('#lo').value);if($('#hi'))draft.hi=parse($('#hi').value);updateFinance(e.value,draft);msg.textContent=''});}
+ if(kind==='multi')screen.querySelectorAll('input[name=interest]').forEach(el=>el.onchange=()=>{if(!el.checked)return;const last=interestOptions.length-1;screen.querySelectorAll('input[name=interest]').forEach(x=>{if(x!==el&&(+el.value===last||+x.value===last))x.checked=false;});});
+ if(kind==='age')$('#age-private').onchange=e=>{$('#answer').disabled=e.target.checked;msg.textContent=''};
+}
+function getAnswer(p){
+ const [, , ,kind]=p.item;
+ if(!kind){const mode=$('input[name=mode]:checked').value;if(mode==='unknown')return {ok:true,v:{mode}};const lo=parse($('#lo').value),hi=mode==='range'?parse($('#hi').value):lo;if(lo===null||hi===null)return {e:'金額を入力するか、「不明」を選んでください。'};if(hi<lo)return {e:'上限は下限以上にしてください。'};return {ok:true,v:{mode,lo,hi}};}
+ if(kind==='multi'){const chosen=[...screen.querySelectorAll('input[name=interest]:checked')].map(x=>interestOptions[+x.value]);return chosen.length?{ok:true,v:chosen}:{e:'関心のあるテーマを選んでください。'};}
+ const v=$('#answer').value.trim();
+ if(kind==='goal'){const a=parse(v);return a!==null&&a>=1000&&a<=10000?{ok:true,v:a}:{e:'1,000〜10,000万円の範囲で入力してください。カンマは不要です。'};}
+ if(kind==='age'){if($('#age-private').checked)return {ok:true,v:'回答を控える'};const a=v.normalize('NFKC');return /^\d{1,3}$/.test(a)&&+a<=120?{ok:true,v:+a}:{e:'0〜120の年齢を入力してください。'};}
+ return v?{ok:true,v}:{e:Array.isArray(kind)?'選択肢を選んでください。':'ニックネームを入力してください。'};
+}
+function comparison(){
+ const s=state.save;const f=a=>fmt(s.lo*a,s.hi*a,tableAmount);const history=[[3,317.1/8],[5,958.6/8],[7,2430.9/8]];
+ const table=(headers,rows)=>'<table aria-label="積立比較、金額は万円"><thead><tr>'+headers.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([y,...values])=>'<tr><th scope="row">'+y+'年</th>'+values.map(x=>'<td>'+f(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ const unknown='<p class="box">毎月の積立額が不明のため、比較額は表示しません。</p>';
+ if(tab==='past'){
+ const max=history.at(-1)[1];
+ return '<h2>過去に同じ額を積み立てた場合</h2><p class="fine">PDFの掲載値（毎月8万円）を入力額に比例換算した概算です。原データからの再検算は未実施です。</p>'+(isMoney(s)?table(['期間','円積立（利息0）','BTC評価額（概算）'],history.map(([y,b])=>[y,y*12,b]))+(s.hi>0?'<div class="bars" aria-hidden="true">'+history.map(([y,b])=>'<div><span>'+y+'年</span><progress max="'+max+'" value="'+(y*12)+'"></progress><progress max="'+max+'" value="'+b+'"></progress></div>').join('')+'</div><p class="fine">棒グラフの左：円積立 ／ 右：BTC評価額</p>':''):unknown)+'<p class="fine">単位：万円。評価日：2026年10月30日。開始月：2023・2021・2019年の各11月。BTCドル価格×ドル円、各月の最終共通日。税・費用なし。過去の結果は将来の成果を示しません。</p><p class="fine">資料の記載出典：<a href="https://fred.stlouisfed.org/series/CBBTCUSD" target="_blank" rel="noopener noreferrer">FRED・BTC価格</a> ／ <a href="https://fred.stlouisfed.org/series/DEXJPUS" target="_blank" rel="noopener noreferrer">FRED・ドル円</a></p>';
+ }
+ return '<h2>将来は条件を変えて比べる</h2><p class="fine">初期元本0円、毎月末に積立。仮定年率を実効月率に換算して計算するため、PDFの例示値とは一部異なります。</p>'+(isMoney(s)?table(['期間','−10%仮定','0%仮定','+5%仮定'],[3,5,7].map(y=>[y,...[-.1,0,.05].map(r=>calc(y,r))])):unknown)+'<p class="fine">単位：万円。税・費用なし。BTCの価格予測ではなく、損失の下限を示すものでもありません。</p>';
+}
+function result(){
+ const key=route(state);
+ const title={'61':'金融DXを選べる力を育てる段階です。','62':'暗号資産の経験を、さらに広い判断力へ。',review:'分かる範囲で、資産を整理しました。'}[key];
+ const expl={'61':'<h2>⑥1｜これから確認する三つの課題</h2><ol><li>積立の原資づくりと収入機会</li><li>資産配分の考え方</li><li>暗号資産・DeFiが自分の計画に合う条件</li></ol>','62':box('⑥2｜現預金以外は暗号資産のみ','資産が偏っていないかを見直し、株式・不動産・金などの仕組みやトークン化も学びます。現金・預金：'+readVal(state.cash)+' ／ 暗号資産：'+readVal(state.crypto)),review:box('内訳の確認が必要です','不明な項目や、0円を含む金額の範囲があるため、資産の持ち方は判定しません。')}[key];
+ return story(h(es(state.name||'')+'さん。'+title)+'<p class="fine">'+date+'時点の入力内容</p><div class="grid">'+tile('金融資産の合計',total(state))+tile('毎月の積立可能額',readVal(state.save))+'</div>'+(key==='61'?'<div class="chips" role="group" aria-label="結果の表示切替">'+[['now','現在地'],['past','過去の比較'],['future','将来の仮定']].map(([k,t])=>'<button class="btn" data-tab="'+k+'" aria-pressed="'+(tab===k)+'">'+t+'</button>').join('')+'</div>':'')+(tab==='now'?'<div class="grid">'+tile('世帯の月間収支（積立前）',balance(state))+tile('ご本人の手取り月収',readVal(state.personal))+'</div><p class="fine">月間収支は、世帯の手取りから生活費と返済額を引いた概算です。</p>'+expl:comparison())+'<div><button class="btn" data-edit>金融資産の質問に戻る</button></div>');
+}
+function render(focus=true){
+ const p=pages[cursor];$('#where').textContent=String(p.phase).padStart(2,'0')+' / 13　'+names[p.phase-1]+(p.item?'　'+p.i+'/'+p.n:'');$('#progress').value=p.phase;
+ msg.textContent='';back.disabled=cursor===0;next.disabled=!!p.lesson;next.textContent=p.phase===1?'カルテを作る':p.phase===3?'毎月の収支を確認':p.summary?'簡易結果を見る':p.phase===6?'目標と暮らしを考える':p.phase===10?'WiZの使い方を見る':p.phase===11&&p.guide===3?'学習の確認に進む':p.phase===12?'YES':p.lesson?'初回体験の終わり':p.phase===13?'最初の教材を開く':'次へ';
+ if(p.item)drawQuestion(p);
+ else if(p.phase===1)screen.innerHTML=story('<p class="tag">資産形成の現在地を知る</p>'+h('資産1,000万円を目指す学びを、今日から。')+'<p>収入と資産を整理して、自分に必要な学びを考えます。</p>'+box('この版で試せること','個人情報、金融DXの紹介、毎月の収支、金融資産、回答に応じた診断、3か月の学習計画、WiZの初回体験まで。')+'<p class="fine">回答はこのタブだけに保持し、保存・送信しません。実際の金額を入れずに試せます。</p><div class="chips"><button class="btn" data-sample="61">入力例：株式あり</button><button class="btn" data-sample="62">入力例：暗号資産のみ</button></div>');
+ else if(p.phase===3)screen.innerHTML=story('<p class="tag">金融DXを学ぶ意味</p>'+h('金融が変わる今、選択肢も変わります。')+'<p>デジタルなお金や金融サービスの仕組みを知り、自分に合うか判断するための学びを、このカルテでは「金融DX」と呼びます。</p>'+box('実例：大阪堂島浜タワー','この建物を投資対象とし、投資家の権利をデジタル証券にした事例があります（募集終了）。<br><a href="https://www.nomura.co.jp/sto/archive/" target="_blank" rel="noopener noreferrer">出典：野村證券の取扱実績</a>')+box('このカルテで扱うこと','暗号資産、米ドルなどと連動するよう設計されたステーブルコイン、プログラムで貸し借りなどを行うDeFi。特定の商品の購入を前提にせず、まず自分の収支を確かめます。'));
+ else if(p.phase>=7)screen.innerHTML=later(p);
+ else if(p.summary)screen.innerHTML=story(h('入力した金融資産を確認します')+'<div class="grid">'+tile('金融資産の合計',total(state))+tile('毎月の積立可能額',readVal(state.save))+['現金・預金','株式・投資信託','暗号資産','その他の金融資産'].map((label,i)=>tile(label,readVal(state[knownKeys[i]]))).join('')+'</div><p class="fine">'+(knownKeys.every(k=>isMoney(state[k]))?'入力額を合計しました。':'不明の項目は0円とみなさず、確認済みの資産だけを集計しています。')+'</p>');
+ else screen.innerHTML=result();
+ screen.scrollTop=0;if(focus)$('#title').focus({preventScroll:true});
+}
+function move(n){
+ if(!pages[cursor+n])return;
+ const p=pages[cursor];
+ if(p.item){const a=getAnswer(p);if(!a.ok&&n>0){msg.textContent=a.e;return;}if(a.ok){if(p.phase>=7 && JSON.stringify(state[p.item[0]])!==JSON.stringify(a.v))delete state.lessonAnswer;state[p.item[0]]=a.v;}}
+ cursor+=n;tab='now';render();
+}
+function sample(key){
+ const e=x=>({mode:'exact',lo:x,hi:x});
+ Object.assign(state,{age:36,gender:'回答を控える',region:'大阪府',home:'家族と同居',work:'個人事業主・フリーランス',name:'ユウ',personal:e(35),family:e(50),costs:e(30),loan:e(5),cash:e(250),stock:e(key==='61'?150:0),crypto:e(key==='62'?150:0),other:e(0),save:e(8)});
+ Object.assign(state,{goal:1000,purpose:'家族と仕事の時間を選びたい',years:'5年後',future:'収入の波に備え、家族との時間を増やす',why:'家族が安心して暮らせるようにしたい',worry:'新しい金融の判断を先送りしそう',action:'今日から学び、比較する基準を持つ',interests:[key==='62'?'実物資産のトークン化':'DeFi'],ai:'まだ使っていない',quiz1:more[9][2][3][0],quiz2:more[9][3][3][1],quiz3:'わからない',quiz4:'わからない'});
+ delete state.lessonAnswer;cursor=1;render();
+}
+next.onclick=()=>move(1);back.onclick=()=>move(-1);
+screen.addEventListener('input',()=>msg.textContent='');
+screen.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.tagName==='INPUT'&&!['radio','checkbox'].includes(e.target.type)){e.preventDefault();move(1);}});
+screen.addEventListener('click',e=>{
+ if(e.target.hasAttribute('data-learning')){state.lessonAnswer=+e.target.dataset.learning;render(false);$('[data-learning="'+state.lessonAnswer+'"]').focus({preventScroll:true});return;}
+ if(e.target.dataset.sample){sample(e.target.dataset.sample);return;}
+ if(e.target.hasAttribute('data-edit')){cursor=pages.findIndex(p=>p.item?.[0]==='cash');tab='now';render();return;}
+ if(e.target.dataset.tab){tab=e.target.dataset.tab;render(false);$('[data-tab="'+tab+'"]').focus({preventScroll:true});}
+});
+render(false);
+</script></body></html>
