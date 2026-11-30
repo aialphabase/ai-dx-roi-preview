@@ -287,7 +287,7 @@ S.cmp61={prog:7,tag:'Problem 過去の積立比較',cta:'将来の仮定条件�
  <p class="fine">開始月：3年2023/11、5年2021/11、7年2019/11。評価日2026-10-30。FREDのBTCドル価格×ドル円、各月の最終共通日。税・費用・利息なし。過去の結果であり、将来の成果を示すものではありません。</p>`};
 
 S.fut61={prog:8,tag:'Problem 将来条件の感度を確認',cta:'目標資産と、未来の姿を考える',
- body:()=>`<h1>これからの未来は、条件を変えて確かめます。</h1>
+ body:()=>`<h1>これからの未来は、<br>条件を変えて確かめます。</h1>
  <p class="lead">毎月${wan(save())}、初期元本0円、月末積立の条件比較</p>
  <table aria-label="将来の仮定条件"><thead><tr><th scope="col">期間</th><th scope="col">仮定年率−10％</th><th scope="col">0％</th><th scope="col">＋5％</th></tr></thead>
  <tbody>
@@ -386,9 +386,9 @@ S.commit={prog:16,tag:'COMMITMENT',cta:'YES',
  <p>これから3か月。ミライテラシーを活用し、必要な学びと実践を始めましょう。</p>`};
 
 S.start={prog:17,tag:'START ミライテラシーWith',hero:'hope',cta:'ミライテラシーを今始める',last:true,
- body:()=>`<h1>資産1,000万円を目指す、<br>今日を最初の一日に。</h1>
+ body:()=>`<h1>資産1,000万円を目指す、今日を最初の一日に。</h1>
  <p class="sub">${es(state.name)}さん。<br>目標資産<span class="gold">${wan(state.goal)}</span>と、<br>${es(state.purpose)}へ。</p>
- <div class="box"><h3>最初の学び</h3><p>新しいお金と金融DXの全体像。<br>暗号資産・ステーブルコイン・<br>DeFi・トークン化の違いを知る。</p></div>
+ <div class="box"><h3>最初の学び</h3><p>新しいお金と金融DXの全体像。暗号資産・ステーブルコイン・DeFi・トークン化の違いを知る。</p></div>
  <p class="fine">ミライテラシーWithで、今日、最初の教材へ進みましょう。</p>`};
 
 /* ===== flow with ⑥1/⑥2 branch ===== */
