@@ -350,7 +350,7 @@ S.quiz={prog:13,cls:'s1213',tag:'Need-payoff 基礎理解から教材を選ぶ',
    q.map(([k,t,os])=>`<div class="field"><label>${t}</label><div class="opts">${os.map(v=>`<label class="opt"><input type="radio" data-key="${k}" name="${k}"${v===state[k]?' checked':''}>${v}</label>`).join('')}</div></div>`).join('')}};
 
 S.carte={prog:14,tag:'Need-payoff 解決の具体像',hero:'result',cta:'今日から3か月、ミライテラシーを活用する方法を見る',
- body:()=>`<h1>${es(state.name)}さん専用のミライカルテと、3か月の学びが完成しました。</h1>
+ body:()=>`<h1>${es(state.name)}さん専用のカルテと、<br>3か月の学びが完成しました。</h1>
  <div class="box"><h3>タイプ</h3><p class="sub">金融DX・実践準備タイプ</p>
    <p>金融の基礎を土台に、DeFiとトークン化の仕組みを学び、自分の資産形成へ取り入れる条件を比較していきましょう。</p></div>
  <div class="box"><h3>目標</h3><p class="sub">資産<span class="gold">${wan(state.goal)}</span> ／ ${es(state.purpose)}</p></div>
