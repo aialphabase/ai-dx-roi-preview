@@ -326,7 +326,7 @@ S.gap={prog:11,tag:'Implication 目標との差を確認',cta:'目標と未来�
  body:()=>{
    const months={'1年後':12,'3年後':36,'5年後':60,'7年後':84,'10年後':120}[state.years]||60;
    const proj=total()+save()*months, gap=Math.max(0,(+state.goal||0)-proj);
-   return `<h1>${es(state.name)}さんの未来に向けて、いま整理すべきことがあります。</h1>
+   return `<h1>${es(state.name)}さんの未来に向けて、<br>いま整理すべきことがあります。</h1>
    <div class="box"><h3>まず${wan(state.goal)}を、${es(state.years)}に目指す場合</h3>
      <p>運用損益0の仮定では、${wan(total())}＋月${wan(save())}×${months}か月＝${wan(proj)}。</p>
      <p class="sub">目標との差は<span class="gold">${wan(gap)}</span>。</p></div>
