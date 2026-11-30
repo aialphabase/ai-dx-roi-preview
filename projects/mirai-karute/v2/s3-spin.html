@@ -54,6 +54,8 @@ header{padding:12px 16px 9px;display:grid;gap:7px}
   opacity:1;transition:opacity 1.25s ease}
 #screen h1{font-size:clamp(1.22rem,5.4vw,1.5rem);line-height:1.4;color:var(--ink)}
 #screen h1.hfit{font-size:clamp(1.05rem,5.0vw,1.5rem)}
+/* P6 見出し専用: 2文字名(最長ケース)で1行目が375pxのコンテンツ幅343pxに収まるよう縮小（19全角換算×4.6vw≒328px） */
+#screen h1.h6{font-size:clamp(1.0rem,4.6vw,1.2rem)}
 #screen h2{font-size:1.06rem;line-height:1.5;margin-top:2px}
 #screen p{margin-top:12px;color:var(--ink)}
 .lead{color:var(--muted)!important}
@@ -273,7 +275,7 @@ S.assets={prog:5,tag:'Problem 1,000万円への現在地',cta:'1,000万円をつ
  oninput:()=>{const el=document.getElementById('sum');if(el)el.textContent=wan(total());scheduleCalcToast();}};
 
 S.r61={prog:6,tag:'Problem 現在の条件から考える課題',cta:'同じ積立額の比較を確認する',
- body:()=>`<h1>${es(state.name)}さん。次は、金融DXを取り入れる力を<br>育てていきましょう。</h1>
+ body:()=>`<h1 class="h6">${es(state.name)}さん。次は、金融DXを取り入れる力を<br>育てていきましょう。</h1>
  <p class="date">${today}現在 ／ 入力日の表示例</p>
  <p class="sub">金融資産<span class="gold">${wan(total())}</span>。毎月の積立可能額は${wan(save())}。</p>
  <div class="box"><h3>これから確認する、三つの課題</h3>
