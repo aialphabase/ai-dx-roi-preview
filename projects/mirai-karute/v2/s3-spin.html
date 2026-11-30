@@ -102,6 +102,11 @@ ul.dots{padding-left:1.2em;margin-top:10px;display:grid;gap:7px}
 .scenetext.s1213 .field{gap:5px;margin-top:10px}
 .scenetext.s1213 .opts{gap:7px;margin-top:8px}
 @media (max-width:480px){.scenetext.s1213 .field>label{font-size:.78rem}.scenetext.s1213 .opt{font-size:.78rem}}
+/* 改行を自然に（375px対策・ステップ12/13のみ） */
+.scenetext.s1213 h1{text-wrap:pretty;line-break:normal;word-break:normal;font-size:clamp(1.12rem,4.9vw,1.4rem);line-height:1.5}
+.scenetext.s1213 .field>label{text-wrap:pretty;line-break:normal;word-break:normal;line-height:1.6}
+.scenetext.s1213 .opt{white-space:nowrap}
+@media (max-width:380px){.scenetext.s1213 .opt{padding:6px 10px;font-size:.76rem;gap:5px}}
 .note{font-size:.82rem;color:var(--muted);margin-top:14px;line-height:1.6}
 
 /* tables */
