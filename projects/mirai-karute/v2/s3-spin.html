@@ -255,7 +255,7 @@ S.income={prog:4,tag:'Problem 課題を把握するための現在地',cta:'現�
  <p class="note">世帯の手取りは本人分を含みます。<br>概算・範囲・不明でも入力できます。</p>`};
 
 S.assets={prog:5,tag:'Problem 1,000万円への現在地',cta:'1,000万円をつくるための現在地を確認',
- body:()=>`<h1>資産1,000万円に向けた現在地を確認します。</h1>
+ body:()=>`<h1>資産1,000万円に向けた<br>現在地を確認します。</h1>
  <div class="row2">
    <div class="field"><label>現預金</label><div class="unit"><input data-key="cash" inputmode="decimal" maxlength="9" value="${es(state.cash)}"><span>万円</span></div></div>
    <div class="field"><label>株式・投信</label><div class="unit"><input data-key="stock" inputmode="decimal" maxlength="9" value="${es(state.stock)}"><span>万円</span></div></div>
@@ -265,7 +265,7 @@ S.assets={prog:5,tag:'Problem 1,000万円への現在地',cta:'1,000万円をつ
    <div class="field"><label>その他の資産</label><div class="unit"><input data-key="other" inputmode="decimal" maxlength="9" value="${es(state.other)}"><span>万円</span></div></div>
  </div>
  <div class="grid">
-   <div class="box"><h3>金融資産の合計（自動計算）</h3><strong id="sum" class="gold">${wan(total())}</strong></div>
+   <div class="box"><h3>金融資産の合計<br>（自動計算）</h3><strong id="sum" class="gold">${wan(total())}</strong></div>
    <div class="field"><label>毎月積み立てられる額</label><div class="unit"><input data-key="save" inputmode="decimal" maxlength="9" value="${es(state.save)}"><span>万円</span></div></div>
  </div>`,
  oninput:()=>{const el=document.getElementById('sum');if(el)el.textContent=wan(total());scheduleCalcToast();}};
