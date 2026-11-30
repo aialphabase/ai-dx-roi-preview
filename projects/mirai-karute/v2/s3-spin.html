@@ -78,6 +78,7 @@ ul.dots{padding-left:1.2em;margin-top:10px;display:grid;gap:7px}
 /* forms */
 .field{display:grid;gap:6px;margin-top:12px}
 .field>label{font-size:.86rem;font-weight:700;color:var(--muted)}
+.field .hint{font-size:.74rem;color:var(--muted);line-height:1.5}
 .field input,.field select,.field textarea{width:100%;min-width:0;border:1px solid var(--line);
   border-radius:12px;height:48px;padding:9px 12px;background:var(--field);color:var(--ink);
   font:inherit;font-size:.96rem}
@@ -247,7 +248,7 @@ S.income={prog:4,tag:'Problem 課題を把握するための現在地',cta:'現�
    <div class="field"><label>世帯の手取り月収</label><div class="unit"><input data-key="household" inputmode="decimal" maxlength="9" value="${es(state.household)}"><span>万円</span></div></div>
  </div>
  <div class="row2">
-   <div class="field"><label>月間生活費（返済・積立を除く）</label><div class="unit"><input data-key="living" inputmode="decimal" maxlength="9" value="${es(state.living)}"><span>万円</span></div></div>
+   <div class="field"><label>月間生活費</label><div class="unit"><input data-key="living" inputmode="decimal" maxlength="9" value="${es(state.living)}"><span>万円</span></div><div class="hint">返済・積立を除く</div></div>
    <div class="field"><label>借入の毎月返済額</label><div class="unit"><input data-key="loan" inputmode="decimal" maxlength="9" value="${es(state.loan)}"><span>万円</span></div></div>
  </div>
  <p class="note">世帯の手取りは本人分を含みます。概算・範囲・不明でも入力できます。</p>`};
