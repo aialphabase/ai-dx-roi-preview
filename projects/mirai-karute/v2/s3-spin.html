@@ -221,7 +221,7 @@ S.top={prog:1,tag:'カルテ作成開始',hero:'cosmic',cta:'自分に合う1,00
  <p class="fine">ミライテラシーが、資産1,000万円を目指すための<br>最初の3か月の学びと実行を組み立てます。</p>`};
 
 S.personal={prog:2,tag:'Situation 状況を知る',cta:'資産形成を始めるためのカルテを作成する',
- body:()=>`<h1>まずは、あなたのことを教えてください。</h1>
+ body:()=>`<h1>まずは、あなたのことを<br>教えてください。</h1>
  <div class="row2">
    <div class="field"><label>現在の年齢</label><select data-key="age">${Array.from({length:82},(_,i)=>18+i).map(v=>`<option${v===state.age?' selected':''}>${v}歳</option>`).join('')}</select></div>
    <div class="field"><label>性別</label><select data-key="gender">${['男性','女性'].map(v=>`<option${v===state.gender?' selected':''}>${v}</option>`).join('')}</select></div>
