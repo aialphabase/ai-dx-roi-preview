@@ -96,6 +96,12 @@ ul.dots{padding-left:1.2em;margin-top:10px;display:grid;gap:7px}
 .opt:active{transform:scale(.96)}
 .opt:has(:checked){background:rgba(139,189,185,.14);border-color:var(--teal)}
 .opt input{accent-color:var(--teal);margin:0}
+/* ===== step 12/13 (TOP付近) 一回り小さく・スペースを有効活用 ===== */
+.scenetext.s1213 .opt{min-height:40px;padding:6px 11px;font-size:.8rem;gap:6px}
+.scenetext.s1213 .field>label{font-size:.8rem}
+.scenetext.s1213 .field{gap:5px;margin-top:10px}
+.scenetext.s1213 .opts{gap:7px;margin-top:8px}
+@media (max-width:480px){.scenetext.s1213 .field>label{font-size:.78rem}.scenetext.s1213 .opt{font-size:.78rem}}
 .note{font-size:.82rem;color:var(--muted);margin-top:14px;line-height:1.6}
 
 /* tables */
@@ -320,7 +326,7 @@ S.gap={prog:11,tag:'Implication 目標との差を確認',cta:'目標と未来�
      <p class="sub">目標との差は<span class="gold">${wan(gap)}</span>。</p></div>
    <p>原資と収入機会、資産配分の考え方、金融DXを見極める力。この課題を整理し、${es(state.purpose)}未来へ進みましょう。</p>`}};
 
-S.learn={prog:12,tag:'Need-payoff 未来に必要な学びをつくる',cta:'金融知識とDeFiの基礎理解を確認する',
+S.learn={prog:12,cls:'s1213',tag:'Need-payoff 未来に必要な学びをつくる',cta:'金融知識とDeFiの基礎理解を確認する',
  body:()=>{const io=['金融基礎','暗号資産 DeFi','実物資産のトークン化','AIによる情報収集'];
    return `<h1>これからの金融で、何を深く知りたいですか？</h1>
    <div class="field"><label>深く知りたいテーマを選んでください。</label>
@@ -328,7 +334,7 @@ S.learn={prog:12,tag:'Need-payoff 未来に必要な学びをつくる',cta:'金
    <div class="field"><label>現在、AIを情報収集や学習に使っていますか？</label>
      <div class="opts">${['まだ使っていない','時々使う','日常的に使う','わからない'].map(v=>`<label class="opt"><input type="radio" data-key="ai" name="ai"${v===state.ai?' checked':''}>${v}</label>`).join('')}</div></div>`}};
 
-S.quiz={prog:13,tag:'Need-payoff 基礎理解から教材を選ぶ',cta:'あなた専用のミライカルテと学びを確認する',
+S.quiz={prog:13,cls:'s1213',tag:'Need-payoff 基礎理解から教材を選ぶ',cta:'あなた専用のミライカルテと学びを確認する',
  body:()=>{const q=[
    ['quiz1','金融① 手取り収入を、そのまま全額投資に回せますか？',['生活費・返済等を先に考える','全額を使える','不明']],
    ['quiz2','金融② 複数の資産を持てば、元本割れはなくなりますか？',['なくなる','なくなるとは限らない','不明']],
@@ -408,7 +414,7 @@ function render(focus=true){
   next.classList.toggle('yes',key==='commit');
   /* 画像→テキスト 2段階フェード演出 */
   const token=++renderToken;
-  screen.innerHTML='<div class="scenetext">'+sc.body()+'</div>';
+  screen.innerHTML='<div class="scenetext'+(sc.cls?' '+sc.cls:'')+'">'+sc.body()+'</div>';
   const txt=screen.querySelector('.scenetext');
   screen.scrollTop=0;
   if(focus)screen.focus({preventScroll:true});
