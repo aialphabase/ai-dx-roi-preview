@@ -265,7 +265,7 @@ S.assets={prog:5,tag:'Problem 1,000万円への現在地',cta:'1,000万円をつ
  </div>
  <div class="grid">
    <div class="box"><h3>金融資産の合計（自動計算）</h3><strong id="sum" class="gold">${wan(total())}</strong></div>
-   <div class="field"><label>毎月、無理なく積み立てられる額</label><div class="unit"><input data-key="save" inputmode="decimal" maxlength="9" value="${es(state.save)}"><span>万円</span></div></div>
+   <div class="field"><label>毎月積み立てられる額</label><div class="unit"><input data-key="save" inputmode="decimal" maxlength="9" value="${es(state.save)}"><span>万円</span></div></div>
  </div>`,
  oninput:()=>{const el=document.getElementById('sum');if(el)el.textContent=wan(total());scheduleCalcToast();}};
 
