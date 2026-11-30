@@ -305,13 +305,13 @@ S.r62={prog:6,tag:'Problem 異なる資産を比較する課題',cta:'目標資�
    <ul class="dots"><li>原資づくり・収入機会と、資産配分を見直す学び。</li><li>株式・不動産・金などのトークン化の理解と備え。</li></ul></div>`};
 
 S.future={prog:9,tag:'Implication 未来の姿を具体化',cta:'目標資産額と未来の姿をカルテに同期',
- body:()=>`<h1>目標の資産で、どんな未来を選びたいですか？</h1>
+ body:()=>`<h1>目標の資産で、<br>どんな未来を選びたいですか？</h1>
  <div class="row2">
    <div class="field"><label>目標とする資産額</label><div class="unit"><input data-key="goal" inputmode="numeric" maxlength="6" value="${es(state.goal)}"><span>万円</span></div></div>
    <div class="field"><label>最も大切にしたい目的</label><select data-key="purpose">${['家族と仕事の時間を選べる余裕','事業の収入の安定','自己の成長と学習','資産の自由な運用'].map(v=>`<option${v===state.purpose?' selected':''}>${v}</option>`).join('')}</select></div>
  </div>
  <div class="row2">
-   <div class="field"><label>まず1,000万円を目指す期限</label><select data-key="years">${['1年後','3年後','5年後','7年後','10年後'].map(v=>`<option${v===state.years?' selected':''}>${v}</option>`).join('')}</select></div>
+   <div class="field"><label>1,000万円を目指す期限</label><select data-key="years">${['1年後','3年後','5年後','7年後','10年後'].map(v=>`<option${v===state.years?' selected':''}>${v}</option>`).join('')}</select></div>
    <div class="field"><label>そのとき、どんな暮らしをしたいですか？</label><input data-key="life" value="${es(state.life)}"></div>
  </div>
  <p class="note">資産額：1,000万円〜1億円。期限：1年後・3年後・5年後等から選択。</p>`};
