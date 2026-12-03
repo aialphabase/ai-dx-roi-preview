@@ -102,10 +102,14 @@
 
   /* ===== Tree ===== */
   .tree-stage{position:relative;display:flex;justify-content:center;align-items:center;}
-  .tree-svg{width:min(78vw,360px);height:auto;filter:drop-shadow(0 0 26px rgba(57,255,138,.45));animation:treeGlow 4s ease-in-out infinite;}
-  @keyframes treeGlow{0%,100%{filter:drop-shadow(0 0 18px rgba(57,255,138,.35));}50%{filter:drop-shadow(0 0 34px rgba(57,255,138,.6));}}
-  .star-top{transform-origin:center;animation:twinkle 2.4s ease-in-out infinite;filter:drop-shadow(0 0 10px rgba(57,255,138,.9));}
-  @keyframes twinkle{0%,100%{opacity:.7;transform:scale(.92);}50%{opacity:1;transform:scale(1.08);}}
+  .tree-svg{width:min(78vw,360px);height:auto;filter:drop-shadow(0 0 30px rgba(43,217,255,.42)) drop-shadow(0 0 16px rgba(255,61,138,.28));animation:treeGlow 4s ease-in-out infinite;}
+  @keyframes treeGlow{0%,100%{filter:drop-shadow(0 0 20px rgba(43,217,255,.32)) drop-shadow(0 0 10px rgba(255,61,138,.2));}50%{filter:drop-shadow(0 0 38px rgba(43,217,255,.6)) drop-shadow(0 0 18px rgba(255,61,138,.4));}}
+  .star-top{transform-origin:center;animation:twinkle 2.4s ease-in-out infinite;filter:drop-shadow(0 0 12px rgba(57,255,138,.95));}
+  @keyframes twinkle{0%,100%{opacity:.7;transform:scale(.92);}50%{opacity:1;transform:scale(1.1);}}
+  .lights circle{animation:lightBlink 2.2s ease-in-out infinite;}
+  .lights circle:nth-child(3n){animation-delay:.55s;}
+  .lights circle:nth-child(3n+1){animation-delay:1.1s;}
+  @keyframes lightBlink{0%,100%{opacity:.5;}50%{opacity:1;}}
 
   /* ===== Section heading ===== */
   .sec{padding:74px 0;}
@@ -179,6 +183,7 @@
   <div class="beam white"></div>
 </div>
 <canvas id="snow"></canvas>
+<audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
 
 <!-- Top bar -->
 <header class="topbar">
@@ -208,38 +213,66 @@
       </div>
       <div class="tree-stage">
         <!-- Neon voxel Christmas tree -->
-        <svg class="tree-svg" viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg" aria-label="ネオンのクリスマスツリー">
+        <svg class="tree-svg" viewBox="0 0 240 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="立体イルミネーション・クリスマスツリー">
           <defs>
-            <linearGradient id="block" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="rgba(57,255,138,.28)"/>
-              <stop offset="1" stop-color="rgba(20,80,45,.35)"/>
+            <radialGradient id="tier" cx="50%" cy="36%" r="78%">
+              <stop offset="0" stop-color="#238a52"/>
+              <stop offset="55%" stop-color="#0d4a2c"/>
+              <stop offset="100%" stop-color="#062018"/>
+            </radialGradient>
+            <linearGradient id="trunk" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#3a2410"/><stop offset="1" stop-color="#1c1208"/>
             </linearGradient>
-            <filter id="glow"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <radialGradient id="ground" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="rgba(43,217,255,.55)"/>
+              <stop offset="60%" stop-color="rgba(43,127,255,.18)"/>
+              <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+            </radialGradient>
+            <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6"/></filter>
           </defs>
-          <!-- star topper -->
-          <g class="star-top" filter="url(#glow)">
-            <path d="M120 14 L128 40 L154 40 L132 55 L140 80 L120 64 L100 80 L108 55 L86 40 L112 40 Z"
-                  fill="#0a2a18" stroke="#39ff8a" stroke-width="2.4" stroke-linejoin="round"/>
+          <!-- ground glow -->
+          <ellipse cx="120" cy="292" rx="96" ry="22" fill="url(#ground)" filter="url(#soft)"/>
+          <!-- tree tiers (gradient-filled for volume) -->
+          <g filter="url(#glow)" stroke="#4dff7a" stroke-width="2" stroke-linejoin="round">
+            <path d="M120 44 L150 104 Q120 116 90 104 Z" fill="url(#tier)"/>
+            <path d="M120 84 L166 158 Q120 172 74 158 Z" fill="url(#tier)"/>
+            <path d="M120 128 L184 214 Q120 230 56 214 Z" fill="url(#tier)"/>
+            <path d="M120 176 L202 268 Q120 286 38 268 Z" fill="url(#tier)"/>
           </g>
-          <!-- voxel blocks (decreasing width upward) -->
-          <g filter="url(#glow)" stroke="#4dff7a" stroke-width="2.2" fill="url(#block)" stroke-linejoin="round">
-            <rect x="104" y="86" width="32" height="26" rx="3"/>
-            <rect x="92" y="116" width="56" height="28" rx="3"/>
-            <rect x="78" y="148" width="84" height="30" rx="3"/>
-            <rect x="62" y="182" width="116" height="32" rx="3"/>
-            <rect x="46" y="218" width="148" height="34" rx="3"/>
+          <!-- trunk -->
+          <rect x="108" y="270" width="24" height="26" rx="4" fill="url(#trunk)" stroke="#d9a441" stroke-width="1.6"/>
+          <!-- garland light strings -->
+          <g class="lights" filter="url(#glow)">
+            <circle cx="120" cy="70" r="3" fill="#2bd9ff"/>
+            <circle cx="104" cy="96" r="3" fill="#ff3d8a"/>
+            <circle cx="136" cy="96" r="3" fill="#f5d442"/>
+            <circle cx="92" cy="140" r="3.2" fill="#2bd9ff"/>
+            <circle cx="120" cy="132" r="3.2" fill="#f5d442"/>
+            <circle cx="148" cy="140" r="3.2" fill="#ff3d8a"/>
+            <circle cx="78" cy="196" r="3.4" fill="#ff3d8a"/>
+            <circle cx="108" cy="188" r="3.4" fill="#2bd9ff"/>
+            <circle cx="138" cy="190" r="3.4" fill="#f5d442"/>
+            <circle cx="162" cy="200" r="3.4" fill="#2bd9ff"/>
+            <circle cx="60" cy="252" r="3.6" fill="#f5d442"/>
+            <circle cx="96" cy="244" r="3.6" fill="#ff3d8a"/>
+            <circle cx="128" cy="246" r="3.6" fill="#2bd9ff"/>
+            <circle cx="160" cy="250" r="3.6" fill="#f5d442"/>
+            <circle cx="184" cy="258" r="3.6" fill="#ff3d8a"/>
           </g>
           <!-- gold gifts -->
           <g filter="url(#glow)">
-            <rect x="100" y="150" width="18" height="16" rx="2" fill="#3a2c00" stroke="#f5d442" stroke-width="1.8"/>
-            <line x1="109" y1="150" x2="109" y2="166" stroke="#f5d442" stroke-width="1.6"/>
-            <rect x="128" y="186" width="20" height="18" rx="2" fill="#3a2c00" stroke="#d9a441" stroke-width="1.8"/>
-            <line x1="138" y1="186" x2="138" y2="204" stroke="#d9a441" stroke-width="1.6"/>
-            <rect x="74" y="222" width="22" height="20" rx="2" fill="#3a2c00" stroke="#f5d442" stroke-width="1.8"/>
-            <line x1="85" y1="222" x2="85" y2="242" stroke="#f5d442" stroke-width="1.6"/>
+            <rect x="58" y="256" width="22" height="20" rx="3" fill="#3a2c00" stroke="#f5d442" stroke-width="1.8"/>
+            <line x1="69" y1="256" x2="69" y2="276" stroke="#f5d442" stroke-width="1.6"/>
+            <rect x="160" y="258" width="24" height="22" rx="3" fill="#3a2c00" stroke="#d9a441" stroke-width="1.8"/>
+            <line x1="172" y1="258" x2="172" y2="280" stroke="#d9a441" stroke-width="1.6"/>
           </g>
-          <!-- trunk -->
-          <rect x="108" y="252" width="24" height="22" rx="3" fill="#2a1a08" stroke="#d9a441" stroke-width="2"/>
+          <!-- star topper -->
+          <g class="star-top" filter="url(#glow)">
+            <path d="M120 14 L127 38 L152 38 L132 52 L139 76 L120 61 L101 76 L108 52 L88 38 L113 38 Z"
+                  fill="#0a2a18" stroke="#39ff8a" stroke-width="2.4" stroke-linejoin="round"/>
+            <circle cx="120" cy="46" r="4" fill="#fff"/>
+          </g>
         </svg>
       </div>
     </div>
@@ -288,7 +321,7 @@
     <div class="pr">
       <span class="badge">THIS PAGE IS THE DEMO</span>
       <h2>Sentiaで、こんなサイトも作れます</h2>
-      <p>いま見ているこのページも、AIが作った1枚もののクリスマスLPです。BGMも、降る雪も、ネオンのツリーも、スマホ表示も、すべてこのHTMLひとつ。外部の素材やサーバーなしで動きます。</p>
+      <p>いま見ているこのページも、AIが作った1枚もののクリスマスLPです。BGMも、降る雪も、ネオンのツリーも、スマホ表示も、HTMLと軽量な素材だけで完結。サーバーやアプリは不要です。</p>
       <div class="feat-row">
         <span class="feat"><span class="ic">♪</span> クリスマスBGM（ON/OFF）</span>
         <span class="feat"><span class="ic">❄</span> 雪のアニメーション</span>
@@ -317,6 +350,7 @@
     <div class="made">Merry Christmas & Happy New AI 🎄</div>
     <div>AI実践会 Christmas Study Session 2026 ・ 12/4（金）20:00</div>
     <div style="margin-top:8px;">Made with Sentia — このページはAIが作成しました</div>
+    <div style="margin-top:6px;font-size:.72rem;color:#5f6b82;">BGM: "Jingle Bells" Kevin MacLeod (incompetech.com) / CC BY 4.0</div>
   </div>
 </footer>
 
@@ -342,63 +376,24 @@
   draw();
 })();
 
-/* ================= BGM: Web Audio Christmas jingle (Jingle Bells chorus) ================= */
+/* ================= BGM: HTML5 audio — Jingle Bells (Kevin MacLeod / incompetech.com, CC BY 4.0) ================= */
 (function(){
   var btn=document.getElementById('bgmBtn');
-  var ctx=null,master=null,playing=false,timer=null;
-  // note -> frequency
-  var F={C3:130.81,G3:196.00,A3:220.00,B3:246.94,C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392.00,A4:440.00,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99};
-  // Jingle Bells (chorus) — [note, beats]
-  var seq=[
-    ['E4',1],['E4',1],['E4',2], ['E4',1],['E4',1],['E4',2],
-    ['E4',1],['G4',1],['C4',1.5],['D4',.5],['E4',4],
-    ['F4',1],['F4',1],['F4',1.5],['F4',.5], ['F4',1],['E4',1],['E4',1],['E4',1],
-    ['E4',1],['D4',1],['D4',1],['E4',1], ['D4',2],['G4',2],
-    // repeat with harmony tail
-    ['E4',1],['E4',1],['E4',2], ['E4',1],['E4',1],['E4',2],
-    ['E4',1],['G4',1],['C4',1.5],['D4',.5],['E4',4],
-    ['F4',1],['F4',1],['F4',1.5],['F4',.5], ['F4',1],['E4',1],['E4',1],['E4',1],
-    ['C5',1],['C5',1],['C5',1],['G4',1], ['D4',4]
-  ];
-  var bpm=150, beat=60/bpm;
-
-  function bell(freq,t,dur){
-    // a soft bell: sine + a couple of harmonics with fast decay
-    var partials=[[1,1],[2,.4],[3,.18]];
-    partials.forEach(function(p){
-      var o=ctx.createOscillator(),g=ctx.createGain();
-      o.type='sine';o.frequency.value=freq*p[0];
-      var v=0.22*p[1];
-      g.gain.setValueAtTime(0,t);
-      g.gain.linearRampToValueAtTime(v,t+0.012);
-      g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
-      o.connect(g);g.connect(master);
-      o.start(t);o.stop(t+dur+0.05);
-    });
-  }
-  function schedule(){
-    var t=ctx.currentTime+0.08;
-    for(var i=0;i<seq.length;i++){
-      var n=seq[i],dur=n[1]*beat;
-      bell(F[n[0]],t,dur*0.95);
-      t+=dur;
-    }
-    var total=(t-ctx.currentTime)*1000;
-    timer=setTimeout(schedule,total-200);
-  }
-  function start(){
-    if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();
-      master=ctx.createGain();master.gain.value=0.9;
-      var comp=ctx.createDynamicsCompressor();master.connect(comp);comp.connect(ctx.destination);}
-    if(ctx.state==='suspended')ctx.resume();
-    playing=true;schedule();
-    btn.classList.add('on');btn.textContent='🔊';
-  }
-  function stop(){
-    playing=false;if(timer)clearTimeout(timer);timer=null;
-    btn.classList.remove('on');btn.textContent='🔇';
-  }
-  btn.addEventListener('click',function(){playing?stop():start();});
+  var audio=document.getElementById('bgm');
+  var playing=false;
+  audio.loop=true;
+  audio.volume=1.0;
+  function on(){btn.classList.add('on');btn.textContent='🔊';btn.setAttribute('aria-pressed','true');playing=true;}
+  function off(){btn.classList.remove('on');btn.textContent='🔇';btn.setAttribute('aria-pressed','false');playing=false;}
+  btn.addEventListener('click',function(){
+    if(playing){audio.pause();off();return;}
+    // play() must run inside the user gesture for mobile Safari / iOS autoplay policy
+    var p=audio.play();
+    if(p&&p.then){p.then(function(){on();}).catch(function(e){console.log('BGM play blocked:',e&&e.name);off();});}
+    else{on();}
+  });
+  audio.addEventListener('pause',off);
+  audio.addEventListener('play',on);
 })();
 </script>
 </body>
