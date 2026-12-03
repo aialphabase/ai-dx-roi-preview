@@ -4,194 +4,88 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Antari Platform 不具合報告</title>
+<title>Antari 不具合報告</title>
 <style>
   :root{
-    --bg:#0d1117; --card:#161b22; --card2:#1c2230; --border:#30363d;
-    --text:#e6edf3; --muted:#9da7b3; --accent:#58a6ff; --ok:#3fb950; --warn:#d29922; --bad:#f85149;
+    --bg:#0d1117; --card:#161b22; --border:#30363d;
+    --text:#e6edf3; --muted:#9da7b3; --accent:#58a6ff; --ok:#3fb950; --bad:#f85149;
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
   body{
     background:var(--bg); color:var(--text);
     font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;
-    line-height:1.7; -webkit-text-size-adjust:100%;
+    line-height:1.6; -webkit-text-size-adjust:100%;
     word-break:break-word; overflow-wrap:anywhere;
   }
-  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 64px;}
-  header{padding:28px 0 8px;border-bottom:1px solid var(--border);margin-bottom:24px;}
-  .eyebrow{color:var(--accent);font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px;}
-  h1{font-size:1.55rem;line-height:1.35;margin:0 0 14px;font-weight:800;}
-  .meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:.9rem;margin:0;}
-  .meta b{color:var(--text);font-weight:600;}
-  .card{
-    background:var(--card);border:1px solid var(--border);border-radius:14px;
-    padding:22px 20px;margin:0 0 22px;
-  }
-  .badge{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.04em;
-    padding:3px 11px;border-radius:999px;margin:0 0 12px;}
+  .wrap{max-width:680px;margin:0 auto;padding:24px 16px 56px;}
+  h1{font-size:1.5rem;line-height:1.35;margin:0 0 6px;font-weight:800;}
+  .date{color:var(--muted);font-size:.9rem;margin:0 0 24px;}
+  .date b{color:var(--text);font-weight:600;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 16px;margin:0 0 16px;}
+  .badge{display:inline-block;font-size:.74rem;font-weight:700;padding:2px 10px;border-radius:999px;margin:0 0 10px;}
   .badge.bad{background:rgba(248,81,73,.15);color:var(--bad);border:1px solid rgba(248,81,73,.4);}
   .badge.ok{background:rgba(63,185,80,.15);color:var(--ok);border:1px solid rgba(63,185,80,.4);}
-  .badge.info{background:rgba(88,166,255,.15);color:var(--accent);border:1px solid rgba(88,166,255,.4);}
-  h2{font-size:1.18rem;margin:0 0 12px;font-weight:800;line-height:1.4;}
-  h3{font-size:.98rem;margin:22px 0 8px;font-weight:700;color:var(--text);}
+  h2{font-size:1.1rem;margin:0 0 8px;font-weight:800;line-height:1.4;}
   p{margin:0 0 12px;}
-  ul{margin:0 0 12px;padding-left:1.25em;}
-  li{margin:0 0 6px;}
-  .lead{color:var(--text);}
-  .muted{color:var(--muted);}
-  .shots{display:flex;flex-direction:column;gap:18px;margin:14px 0 4px;}
-  figure{margin:0;}
+  .desc{color:var(--text);}
+  figure{margin:10px 0 0;}
   figure img{display:block;width:100%;max-width:100%;height:auto;border-radius:8px;border:1px solid var(--border);background:#000;}
-  figcaption{color:var(--muted);font-size:.84rem;margin-top:8px;line-height:1.55;}
-  .note{background:var(--card2);border:1px solid var(--border);border-left:3px solid var(--accent);
-    border-radius:8px;padding:12px 14px;font-size:.86rem;color:var(--muted);margin:14px 0 0;}
-  .summary dl{margin:0;}
-  .summary .row{display:flex;flex-direction:column;gap:2px;padding:12px 0;border-bottom:1px solid var(--border);}
-  .summary .row:last-child{border-bottom:none;}
-  .summary dt{color:var(--accent);font-weight:700;font-size:.86rem;}
-  .summary dd{margin:0;font-size:.96rem;}
-  footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:32px;padding-top:18px;border-top:1px solid var(--border);}
+  .shots{display:flex;flex-direction:column;gap:12px;margin-top:10px;}
+  .concl{border-left:3px solid var(--accent);}
+  .concl p{margin:0;}
   @media (min-width:560px){
     .shots{flex-direction:row;flex-wrap:wrap;}
-    .shots figure{flex:1 1 calc(50% - 9px);min-width:240px;}
-    h1{font-size:1.9rem;}
-  }
-  @media print{
-    :root{--bg:#fff;--card:#fff;--card2:#f4f5f7;--border:#c9ccd1;--text:#111;--muted:#444;--accent:#0a5bc4;--ok:#1a7f37;--warn:#9a6700;--bad:#b42318;}
-    body{background:#fff;color:#111;}
-    .card,.note{break-inside:avoid;}
-    figure img{border:1px solid #999;}
-    .badge.bad,.badge.ok,.badge.info{background:#fff;}
+    .shots figure{flex:1 1 calc(50% - 6px);min-width:240px;margin-top:0;}
+    h1{font-size:1.8rem;}
   }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <header>
-    <p class="eyebrow">Bug Report</p>
-    <h1>Antari Platform 不具合報告</h1>
-    <div class="meta">
-      <span>日付：<b>2026-12-03（木）</b></span>
-      <span>報告者：<b>Business Partner</b></span>
-      <span>アカウントステータス：<b>Pro+ アクティブ</b></span>
-    </div>
-  </header>
+  <h1>Antari 不具合報告</h1>
+  <p class="date">2026-12-03（木）／ アカウントステータス：<b>Pro+ アクティブ</b></p>
 
   <!-- 不具合① -->
   <section class="card">
     <span class="badge bad">不具合 ①</span>
     <h2>クラスター交換ページが表示されない</h2>
-    <p class="lead">Pod Stacks 購入フロー（Step 3 of 5）で止まり、クラスター交換ページが現れません。ダッシュボードから「Pod Stacks」購入ボタンを押しましたが、交換画面に進めない状態です。</p>
-    <div class="shots">
-      <figure>
-        <img src="img/bug1-dashboard.jpg" alt="Antariダッシュボード（Pro+アクティブ、Pod Stacks購入ボタン表示）" loading="lazy">
-        <figcaption>①-1：Antari ダッシュボード。Pro+ がアクティブで、「Purchase Pod Stacks」購入ボタンが表示されている状態。</figcaption>
-      </figure>
-      <figure>
-        <img src="img/bug1-stuck.jpg" alt="購入ボタンを押してもダッシュボード概要画面のまま、交換画面に進めない" loading="lazy">
-        <figcaption>①-2：購入ボタン操作後も、ダッシュボード概要画面から進まない状態（クラスター交換／Step 3 の画面が読み込まれない）。</figcaption>
-      </figure>
-    </div>
-    <p class="note">補足：①-2 は、購入ボタンを押した後に留まっている画面です。本来表示されるはずの「Step 3 of 5」のクラスター交換画面は、このとき読み込まれていません。</p>
+    <p class="desc">Pod Stacks 購入フロー（Step 3 of 5）で止まり、交換画面に進めない。</p>
+    <figure>
+      <img src="img/bug1-stuck.jpg" alt="購入ボタンを押してもダッシュボード概要画面のまま、交換画面に進めない" loading="lazy">
+    </figure>
   </section>
 
   <!-- 不具合② -->
   <section class="card">
     <span class="badge bad">不具合 ②</span>
     <h2>認証メールが届かない</h2>
-    <p class="lead">認証コードのリクエスト後、メールが届きません。スマホ（iOS Mail）と PC の両方で確認しましたが、本日（12/3 木）の認証メールは受信されていません。「Check your email」画面で待機中です。<b>なお、同じ日・同じタイミングで、Shin がサポートしていた別アカウントには認証コードが正常に届いていました（下記「正常事例」参照）。プラットフォーム全体の障害ではなく、アカウント固有の問題と考えられます。</b></p>
-    <div class="shots">
-      <figure>
-        <img src="img/bug2-verify.jpg" alt="Check your email の Verify 画面（コード入力待ち）" loading="lazy">
-        <figcaption>②-1：「Check your email」Verify 画面。6桁のコード入力欄が空で、受信を待機している状態。</figcaption>
-      </figure>
-      <figure>
-        <img src="img/bug2-inbox.jpg" alt="iOS Mail受信トレイ：火曜日の認証メールは受信済み、本日のメールは未受信" loading="lazy">
-        <figcaption>②-2：iOS Mail 受信トレイ。火曜日（12/2）の「Your Antari Verification Code」メールは受信済みだが、本日（12/3）の認証メールは届いていない。</figcaption>
-      </figure>
-    </div>
+    <p class="desc">認証コードをリクエストしても、スマホ・PC どちらにも本日（12/3）のメールが届かない。</p>
+    <figure>
+      <img src="img/bug2-verify.jpg" alt="Check your email の Verify 画面（コード入力待ち）" loading="lazy">
+    </figure>
   </section>
 
   <!-- 正常事例 -->
   <section class="card">
     <span class="badge ok">正常事例</span>
-    <h2>別アカウントでの正常登録事例（Shin がサポート）</h2>
-    <p class="lead">この事例は Shin のアカウントではなく、<b>別のユーザーのアカウント</b>での登録です。Shin がその方の登録をサポートした際に撮影したスクショで、その時点では認証コードは正常に届いていました。しかし同じ日の同じタイミングで、Shin 自身のアカウントの認証コードは届かなくなりました。<br>→ <b>届くアカウントと届かないアカウントがある＝アカウント固有の問題（プラットフォーム全体停止ではない）</b>。</p>
-    <p>12/2（火）に、その方のアカウントでは全ステップ（メール入力 → コード確認 → GPU → アカウント → メンバーシップ → 名前入力 → ダッシュボード → プラン → Telegram 接続 → 完了）を問題なく進められました。</p>
-    <p><b>要するに：</b>同じプラットフォーム・同じタイミングでも、<b>届くアカウントと届かないアカウントがある</b>。プラットフォーム全体の停止ではなく、アカウント固有の問題です。</p>
-    <p class="muted">証拠：上記「不具合②」の受信トレイ画像（②-2）は Shin 本人の受信トレイで、火曜日（12/2）の「Your Antari Verification Code」メールが 2 件受信済み、本日（12/3）は未受信の状態が確認できます。</p>
-    <h3>正常フローの全ステップ（12/2・別アカウントの登録時／順番どおり）</h3>
+    <h2>別アカウントでは同時期に認証コードが届いた</h2>
+    <p class="desc">同じ日・同じタイミングで、サポートしていた別アカウントには認証コードが正常に届き、登録も完了した。</p>
     <div class="shots">
       <figure>
-        <img src="img/ok-01.jpg" alt="メール入力画面" loading="lazy">
-        <figcaption>① メール入力：登録メールアドレスを入力する画面。</figcaption>
+        <img src="img/ok-02.jpg" alt="コード確認画面（認証コードが受信できている）" loading="lazy">
       </figure>
       <figure>
-        <img src="img/ok-02.jpg" alt="コード確認画面" loading="lazy">
-        <figcaption>② コード確認：受信した認証コードを入力する画面。</figcaption>
-      </figure>
-      <figure>
-        <img src="img/ok-03.jpg" alt="GPU 概要画面" loading="lazy">
-        <figcaption>③ GPU 概要：最初の GPU 特典の概要画面。</figcaption>
-      </figure>
-      <figure>
-        <img src="img/ok-04.jpg" alt="アカウント画面" loading="lazy">
-        <figcaption>④ アカウント：アカウント情報（氏名・住所など）を入力する画面。</figcaption>
-      </figure>
-      <figure>
-        <img src="img/ok-05.jpg" alt="メンバーシップ画面" loading="lazy">
-        <figcaption>⑤ メンバーシップ：メンバーシップ選択の画面。</figcaption>
-      </figure>
-      <figure>
-        <img src="img/ok-06.jpg" alt="名前入力画面" loading="lazy">
-        <figcaption>⑥ 名前入力：表示名を入力する画面。</figcaption>
-      </figure>
-      <figure>
-        <img src="img/ok-07.jpg" alt="ダッシュボード" loading="lazy">
-        <figcaption>⑦ ダッシュボード：登録後のダッシュボード画面。</figcaption>
-      </figure>
-      <figure>
-        <img src="img/ok-08.jpg" alt="プラン画面" loading="lazy">
-        <figcaption>⑧ プラン：プラン／請求まわりの画面。</figcaption>
-      </figure>
-      <figure>
-        <img src="img/ok-09.jpg" alt="Telegram 接続 手順1" loading="lazy">
-        <figcaption>⑨ Telegram 接続①：接続手順の案内画面。</figcaption>
-      </figure>
-      <figure>
-        <img src="img/ok-10.jpg" alt="Telegram 接続 手順2（リンクトークン）" loading="lazy">
-        <figcaption>⑩ Telegram 接続②：リンク用トークンの画面（トークンは個人情報のため黒塗り）。</figcaption>
-      </figure>
-      <figure>
-        <img src="img/ok-11.jpg" alt="Telegram 接続 手順3" loading="lazy">
-        <figcaption>⑪ Telegram 接続③：接続完了直後の画面。</figcaption>
-      </figure>
-      <figure>
-        <img src="img/ok-12.jpg" alt="完了画面" loading="lazy">
-        <figcaption>⑫ 完了：登録フロー完了の画面。</figcaption>
-      </figure>
-      <figure>
-        <img src="img/ok-13.jpg" alt="最終ダッシュボード" loading="lazy">
-        <figcaption>⑬ ダッシュボード（最終）：Telegram 接続後の最終ダッシュボード画面。</figcaption>
+        <img src="img/ok-12.jpg" alt="登録フロー完了画面" loading="lazy">
       </figure>
     </div>
   </section>
 
-  <!-- サマリー -->
-  <section class="card summary">
-    <span class="badge info">サマリー</span>
-    <h2>まとめ</h2>
-    <dl>
-      <div class="row"><dt>影響</dt><dd>Business Partner のクラスター交換フローがブロックされている。</dd></div>
-      <div class="row"><dt>発生条件</dt><dd>スマホ / PC 両方で発生（デバイス非依存）。</dd></div>
-      <div class="row"><dt>アカウント固有性</dt><dd>同じ日・同じタイミングで、別アカウントには認証コードが届き、Shin のアカウントには届かない → アカウント固有の問題（プラットフォーム全体停止ではない）。</dd></div>
-      <div class="row"><dt>要望</dt><dd>調査・修正のお願い。</dd></div>
-    </dl>
+  <!-- 結論 -->
+  <section class="card concl">
+    <p><b>結論：アカウント固有の問題。</b>同じプラットフォーム・同じタイミングで、届くアカウントと届かないアカウントがある。<br>プラットフォーム全体の停止ではない。調査・修正をお願いいたします。</p>
   </section>
-
-  <footer>Antari Platform 不具合報告 — 2026-12-03（木）</footer>
 
 </div>
 </body>
