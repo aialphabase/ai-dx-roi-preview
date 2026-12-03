@@ -1,0 +1,62 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>ミライカルテ バージョン比較</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070d19;--ink:#f4f2e9;--muted:#a5cbd3;--gold:#eac77e;--teal:#8bbdb9;--line:#354156;--card:linear-gradient(140deg,#202b3c,#121e30);--shadow:0 12px 32px rgba(0,0,0,.25)}
+*{box-sizing:border-box}
+html{font:16px "Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,rgba(139,189,185,.10),transparent 55%),radial-gradient(130% 90% at 50% 110%,rgba(234,199,126,.10),transparent 60%),var(--bg);color:var(--ink);min-height:100vh;-webkit-text-size-adjust:100%}
+h1,h2{font-family:"Noto Serif JP",serif;font-weight:700;margin:0}
+p{margin:0;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:32px 18px 56px}
+.eyebrow{color:var(--teal);font-weight:700;letter-spacing:.14em;font-size:.78rem}
+h1{font-size:clamp(1.5rem,6vw,2.1rem);line-height:1.4;margin-top:10px}
+.lead{color:var(--muted);margin-top:12px;font-size:.96rem}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:22px 20px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow);transition:transform .15s ease,border-color .2s ease}
+.card:active{transform:scale(.99)}
+.card.latest{border-color:var(--gold);box-shadow:0 14px 40px rgba(234,199,126,.22)}
+.badge{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.06em;color:var(--gold);border:1px solid rgba(234,199,126,.5);background:rgba(234,199,126,.12);padding:3px 11px;border-radius:99px}
+.badge.dim{color:var(--muted);border-color:var(--line);background:rgba(255,255,255,.04)}
+.card h2{font-size:1.18rem;line-height:1.45}
+.card .sub{color:var(--teal);font-weight:700;font-size:.86rem}
+.card p{color:var(--muted);font-size:.9rem;flex:1}
+.open{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;font-size:.96rem;min-height:48px;border-radius:12px;padding:12px 16px;background:var(--gold);color:#070d19;box-shadow:0 10px 26px rgba(234,199,126,.28);transition:transform .15s ease}
+.open:active{transform:scale(.96)}
+.card:not(.latest) .open{background:rgba(139,189,185,.16);color:var(--teal);border:1px solid var(--teal);box-shadow:none}
+.note{margin-top:28px;font-size:.86rem;color:var(--muted);border-left:3px solid var(--gold);padding-left:14px;line-height:1.7}
+.note b{color:var(--gold)}
+.fine{margin-top:18px;font-size:.78rem;color:var(--muted);opacity:.8}
+</style></head><body>
+<main class="wrap">
+  <p class="eyebrow">MIRAI KARTE / VERSION COMPARISON</p>
+  <h1>ミライカルテ バージョン比較</h1>
+  <p class="lead">同じSPIN診断を、つくりの違う3つのバージョンで並べました。それぞれ開いて見比べられます。すべて架空データで動作し、入力の保存・送信は行いません。</p>
+  <div class="grid">
+    <article class="card">
+      <span class="badge dim">S1</span>
+      <h2>ストーリー型</h2>
+      <p class="sub">読み進めるLP構成</p>
+      <p>SPINの流れを一枚の物語として読み進める、LPスタイルの診断。寄り添い・希望のトーンで、初めての会員が最後まで進めやすい構成です。</p>
+      <a class="open" href="s1-spin-v2.html">開く</a>
+    </article>
+    <article class="card">
+      <span class="badge dim">S2</span>
+      <h2>プレミアムビジュアル型</h2>
+      <p class="sub">高級感のある映像世界</p>
+      <p>未来テラシー資料の高級感を反映したビジュアル重視のバージョン。シーン画像と年利シナリオ比較で、世界観を重視したつくりです。</p>
+      <a class="open" href="s2-spin-v2.html">開く</a>
+    </article>
+    <article class="card latest">
+      <span class="badge">S3・最新</span>
+      <h2>17画面改修版</h2>
+      <p class="sub">スマホ最適化・要件反映</p>
+      <p>優平さんの17画面改修要件を反映した、スマホ最適化の最新版。01〜17の順番、自動計算、BTC過去比較・将来条件グラフ、理解度6問と専用カルテまで一通り繋がります。</p>
+      <a class="open" href="s3-spin.html">開く</a>
+    </article>
+  </div>
+  <p class="note"><b>S3 = 2026-12-02 優平さんからの17画面改修を反映。</b>会員向け見出しからSPINラベルを外し、ニックネーム・資産・積立額・目標・未来文を後続へ同期。日付は日本時間表示です。</p>
+  <p class="fine">金融商品の成果は約束しません。目標との差を理解し、自分の意思で「今日から学ぶ」を選ぶ体験を目的としています。表示される人物・数値はすべて架空例です。</p>
+</main>
+</body></html>
