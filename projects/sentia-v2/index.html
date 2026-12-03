@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AIトレンドユニバース — コードは書けない。でも、作れる。</title>
+<meta name="description" content="非エンジニアがAIとデザイントークンで作る、実践の観測所。試していないものは薦めない。うまくいかなかった記録も消さない。持って帰って使えるものを必ず置く。">
+<link rel="canonical" href="https://aialphabase.github.io/ai-dx-roi-preview/projects/aihukugyou-homepage-v2/">
+<meta name="theme-color" content="#0a0f10">
+<meta property="og:title" content="AIトレンドユニバース — コードは書けない。でも、作れる。">
+<meta property="og:description" content="非エンジニアがAIとデザイントークンで作る、実践の観測所。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "AIトレンドユニバース",
+  "alternateName": "AI Trend Universe",
+  "url": "https://aialphabase.github.io/ai-dx-roi-preview/projects/aihukugyou-homepage-v2/",
+  "description": "非エンジニアがAIとデザイントークンで作る、実践の観測所。",
+  "slogan": "コードは書けない。でも、作れる。"
+}
+</script>
+<style>
+  /* ============ デザイントークン（単一情報源） ============ */
+  :root{
+    --accent:#5eead4;
+    --accent-ink:#06231f;
+    --accent-glow:rgba(94,234,212,.16);
+    --accent-line:rgba(94,234,212,.34);
+
+    --bg:#0a0f10;
+    --bg-2:#0d1415;
+    --surface-1:#111a1b;
+    --surface-2:#16211f;
+    --line:rgba(255,255,255,.08);
+    --line-strong:rgba(255,255,255,.14);
+
+    --text-1:#f3f7f6;
+    --text-2:#c4cfcd;
+    --text-3:#8c9a98;
+
+    --serif:"Noto Serif JP",serif;
+    --sans:"Noto Sans JP",system-ui,-apple-system,sans-serif;
+    --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,monospace;
+
+    /* 8pxベースライン・リズム */
+    --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:40px;
+    --s6:48px; --s8:64px; --s10:80px; --s12:96px; --s16:128px;
+
+    --maxw:1120px;
+    --gutter:clamp(20px,5vw,40px);
+    --radius:18px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text-1);
+    font-family:var(--sans);
+    font-weight:400;
+    line-height:1.9;
+    letter-spacing:.01em;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    transition:background-color .3s var(--ease);
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,p,ul,ol,figure{margin:0}
+  ul,ol{padding:0;list-style:none}
+
+  /* 環境グロー（CSSのみ・軽量） */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(60vw 60vw at 82% -8%,var(--accent-glow),transparent 60%),
+      radial-gradient(50vw 50vw at -10% 18%,rgba(94,234,212,.07),transparent 55%);
+    transition:background .3s var(--ease);
+  }
+
+  .wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
+  .eyebrow{
+    font-family:var(--mono);font-size:.72rem;font-weight:500;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--accent);
+    display:inline-flex;align-items:center;gap:.6em;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--accent-line)}
+
+  /* ============ ヘッダー ============ */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(12px);
+    background:rgba(10,15,16,.72);
+    border-bottom:1px solid var(--line);
+  }
+  .site-in{
+    display:flex;align-items:center;justify-content:space-between;
+    height:64px;
+  }
+  .brand{display:flex;align-items:baseline;gap:.6em;font-weight:700;letter-spacing:.02em}
+  .brand .jp{font-family:var(--serif);font-size:1.02rem}
+  .brand .en{font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;color:var(--text-3);text-transform:uppercase}
+  nav.top{display:flex;gap:var(--s3);font-size:.82rem;color:var(--text-2)}
+  nav.top a{transition:color .18s var(--ease)}
+  nav.top a:hover{color:var(--accent)}
+  @media(max-width:720px){nav.top{display:none}}
+
+  /* ============ ヒーロー（非対称・テキストファースト） ============ */
+  .hero{padding-top:clamp(56px,12vw,128px);padding-bottom:clamp(48px,9vw,96px)}
+  .hero-grid{
+    display:grid;gap:var(--s6);
+    grid-template-columns:1fr;
+    align-items:end;
+  }
+  @media(min-width:900px){
+    .hero-grid{grid-template-columns:1.35fr .65fr;gap:var(--s10)}
+  }
+  .hero h1{
+    font-family:var(--serif);font-weight:900;
+    font-size:clamp(2.1rem,7.5vw,4.1rem);
+    line-height:1.14;letter-spacing:-.01em;
+    margin-top:var(--s3);
+  }
+  .hero h1 .accent{color:var(--accent);transition:color .3s var(--ease)}
+  .kw{white-space:nowrap}
+  .kinetic{
+    display:inline-block;
+    border-bottom:3px solid var(--accent-line);
+    transition:color .3s var(--ease);
+  }
+  .hero .sub{
+    margin-top:var(--s4);max-width:34em;
+    color:var(--text-2);font-size:clamp(1rem,2.4vw,1.18rem);line-height:1.95;
+  }
+  .hero .sub .lead{color:var(--text-1)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s5)}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:.5em;
+    padding:.85em 1.5em;border-radius:999px;
+    font-weight:700;font-size:.92rem;letter-spacing:.02em;
+    border:1px solid transparent;cursor:pointer;
+    transition:transform .16s var(--ease),background-color .3s var(--ease),
+               box-shadow .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease);
+  }
+  .btn-primary{background:var(--accent);color:var(--accent-ink);box-shadow:0 0 0 rgba(94,234,212,0)}
+  .btn-primary:hover{box-shadow:0 8px 30px -8px var(--accent-glow);transform:translateY(-1px)}
+  .btn-ghost{border-color:var(--line-strong);color:var(--text-1)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+  .btn:active{transform:scale(.98)}
+
+  /* 実績（ヒーロー右・縦積みの具体性） */
+  .facts{display:grid;gap:var(--s3)}
+  .fact{border-left:2px solid var(--accent-line);padding-left:var(--s3)}
+  .fact .num{font-family:var(--serif);font-weight:700;font-size:clamp(1.3rem,3.4vw,1.7rem);line-height:1.3;color:var(--text-1);word-break:keep-all}
+  .fact .num b{color:var(--accent);font-weight:700;white-space:nowrap;transition:color .3s var(--ease)}
+  .fact .cap{font-size:.82rem;color:var(--text-2);margin-top:2px}
+
+  /* ============ トークンデモ（シグネチャー） ============ */
+  .token{padding-block:clamp(48px,9vw,96px)}
+  .token-card{
+    border:1px solid var(--line-strong);border-radius:var(--radius);
+    background:linear-gradient(180deg,var(--surface-2),var(--surface-1));
+    padding:clamp(24px,5vw,48px);
+    display:grid;gap:var(--s5);
+  }
+  @media(min-width:820px){.token-card{grid-template-columns:1fr 1fr;align-items:center;gap:var(--s8)}}
+  .token-card h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.5rem,4.5vw,2.3rem);line-height:1.3;margin-top:var(--s2)}
+  .token-card p{color:var(--text-2);margin-top:var(--s2);max-width:30em}
+  .swatch-code{
+    font-family:var(--mono);font-size:clamp(.95rem,2.6vw,1.15rem);
+    color:var(--accent);transition:color .3s var(--ease);
+    background:rgba(255,255,255,.04);border:1px solid var(--line);
+    padding:.5em .8em;border-radius:10px;display:inline-block;
+  }
+  .swatches{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
+  .swatch{
+    width:44px;height:44px;border-radius:12px;cursor:pointer;
+    border:2px solid rgba(255,255,255,.14);
+    transition:transform .16s var(--ease),box-shadow .2s var(--ease),border-color .2s var(--ease);
+  }
+  .swatch:hover{transform:translateY(-2px)}
+  .swatch:active{transform:scale(.94)}
+  .swatch[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.12)}
+  .picker{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s3);color:var(--text-3);font-size:.82rem}
+  .picker input[type=color]{
+    width:44px;height:36px;border:1px solid var(--line-strong);border-radius:10px;
+    background:transparent;cursor:pointer;padding:2px;
+  }
+  .token-preview{
+    border:1px solid var(--line);border-radius:14px;background:var(--bg-2);
+    padding:var(--s4);display:grid;gap:var(--s3);
+  }
+  .tp-row{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap}
+  .tp-chip{background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:.8rem;padding:.35em .9em;border-radius:999px;transition:background-color .3s var(--ease)}
+  .tp-link{color:var(--accent);font-weight:700;border-bottom:1px solid var(--accent-line);transition:color .3s var(--ease)}
+  .tp-bar{height:8px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+  .tp-bar i{display:block;height:100%;width:68%;background:var(--accent);border-radius:999px;transition:background-color .3s var(--ease)}
+  .tp-note{font-size:.78rem;color:var(--text-3)}
+
+  /* ============ ベントー（サイズが重要度を語る） ============ */
+  .bento{padding-block:clamp(48px,9vw,96px)}
+  .bento-head{margin-bottom:var(--s6);max-width:32em}
+  .bento-head h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.25;margin-top:var(--s2)}
+  .grid{display:grid;gap:var(--s2);grid-template-columns:1fr}
+  @media(min-width:760px){
+    .grid{grid-template-columns:repeat(6,1fr);gap:var(--s3)}
+    .tile{grid-column:span 3}
+    .tile-lg{grid-column:span 6}
+    .tile-md{grid-column:span 3}
+    .tile-sm{grid-column:span 2}
+  }
+  .tile{
+    border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--surface-1);padding:clamp(22px,4vw,36px);
+    display:flex;flex-direction:column;gap:var(--s2);
+    min-width:0;
+    transition:border-color .2s var(--ease),transform .2s var(--ease),background-color .3s var(--ease);
+  }
+  .tile:hover{border-color:var(--accent-line);transform:translateY(-2px)}
+  .tile h3{font-family:var(--serif);font-weight:700;font-size:clamp(1.25rem,3.4vw,1.7rem);line-height:1.35}
+  .tile p{color:var(--text-2);font-size:.95rem}
+  .tile .en{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--text-3)}
+  .tile .go{margin-top:auto;color:var(--accent);font-weight:700;font-size:.9rem;transition:color .3s var(--ease),gap .2s var(--ease);display:inline-flex;gap:.4em;align-items:center}
+  .tile .go:hover{gap:.7em}
+
+  /* TODAY観測（大タイル・鮮度シグナル・静的描画） */
+  .tile-lg{
+    background:
+      radial-gradient(120% 140% at 100% 0%,var(--accent-glow),transparent 55%),
+      var(--surface-2);
+    border-color:var(--accent-line);
+  }
+  .today-list{display:grid;gap:var(--s2);margin-top:var(--s1)}
+  .today-item{
+    display:grid;grid-template-columns:auto 1fr;gap:var(--s2);align-items:baseline;
+    padding:var(--s2) 0;border-top:1px solid var(--line);
+  }
+  .today-item .d{font-family:var(--mono);font-size:.72rem;color:var(--accent);white-space:nowrap;transition:color .3s var(--ease)}
+  .today-item .t{font-size:.95rem;color:var(--text-1)}
+  .today-item .t small{display:block;color:var(--text-3);font-size:.78rem;font-weight:400}
+
+  /* 実践ログ（エディトリアル・大タイトル＋日付＋1行） */
+  .log-list{display:grid;gap:var(--s3);margin-top:var(--s1)}
+  .log-item{border-top:1px solid var(--line);padding-top:var(--s2)}
+  .log-item .meta{font-family:var(--mono);font-size:.72rem;color:var(--text-3);letter-spacing:.04em}
+  .log-item .title{font-family:var(--serif);font-weight:700;font-size:clamp(1.05rem,3vw,1.35rem);line-height:1.4;margin-top:4px}
+  .log-item .sum{color:var(--text-2);font-size:.9rem;margin-top:4px}
+
+  /* 約束（引用・エディトリアル） */
+  .promise{padding-block:clamp(56px,10vw,112px)}
+  .promise blockquote{
+    font-family:var(--serif);font-weight:600;
+    font-size:clamp(1.4rem,4.6vw,2.4rem);line-height:1.5;
+    max-width:24ch;letter-spacing:-.005em;
+  }
+  .promise blockquote .hl{color:var(--accent);transition:color .3s var(--ease)}
+  .pillars{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s5)}
+  .pillar{
+    border:1px solid var(--line-strong);border-radius:999px;
+    padding:.55em 1.2em;font-size:.9rem;font-weight:700;
+    display:inline-flex;gap:.5em;align-items:center;
+  }
+  .pillar b{color:var(--accent);font-family:var(--serif);transition:color .3s var(--ease)}
+
+  /* 作って学ぶ（順序付き <ol>） */
+  .steps{counter-reset:step;display:grid;gap:var(--s2);margin-top:var(--s1)}
+  .steps li{
+    counter-increment:step;display:grid;grid-template-columns:auto 1fr;gap:var(--s2);
+    align-items:baseline;color:var(--text-2);font-size:.92rem;
+  }
+  .steps li::before{
+    content:counter(step,decimal-leading-zero);
+    font-family:var(--mono);font-size:.78rem;color:var(--accent);
+    border:1px solid var(--accent-line);border-radius:8px;padding:.1em .5em;transition:color .3s var(--ease);
+  }
+
+  /* ランキング（本物の<table>・準備中は弱く） */
+  .rank-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:var(--s2);min-width:0}
+  table.rank{width:100%;border-collapse:collapse;font-size:.9rem;min-width:360px}
+  table.rank caption{text-align:left;color:var(--text-3);font-size:.8rem;padding-bottom:var(--s2)}
+  table.rank th,table.rank td{text-align:left;padding:.7em .8em;border-bottom:1px solid var(--line)}
+  table.rank thead th{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);font-weight:500}
+  table.rank tbody td{color:var(--text-2)}
+  .badge-soon{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);border:1px solid var(--line);border-radius:999px;padding:.2em .7em}
+  .tile-muted{opacity:.72}
+
+  /* メルマガ（CTA1つ・最小装飾） */
+  .mail{
+    border:1px solid var(--line);border-radius:var(--radius);background:var(--surface-1);
+    padding:clamp(28px,5vw,56px);display:grid;gap:var(--s4);
+  }
+  @media(min-width:820px){.mail{grid-template-columns:1.4fr .6fr;align-items:center}}
+  .mail h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.4rem,4vw,2rem);line-height:1.35;margin-top:var(--s2)}
+  .mail p{color:var(--text-2);margin-top:var(--s2);max-width:36em}
+
+  /* 運営（著者エンティティ） */
+  .about{display:grid;gap:var(--s3)}
+  @media(min-width:760px){.about{grid-template-columns:auto 1fr;align-items:center;gap:var(--s6)}}
+  .about .mono-badge{
+    width:88px;height:88px;border-radius:20px;display:grid;place-items:center;
+    background:radial-gradient(120% 120% at 30% 20%,var(--accent-glow),transparent),var(--surface-2);
+    border:1px solid var(--accent-line);font-family:var(--serif);font-weight:900;font-size:1.6rem;color:var(--accent);transition:color .3s var(--ease);
+  }
+  .about p{color:var(--text-2);max-width:46em}
+
+  /* ============ フッター ============ */
+  footer.site{border-top:1px solid var(--line);margin-top:var(--s12);padding-block:var(--s8)}
+  .foot{display:flex;flex-wrap:wrap;gap:var(--s3);justify-content:space-between;align-items:center;color:var(--text-3);font-size:.82rem}
+  .foot .en{font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;font-size:.68rem}
+  .foot nav{display:flex;gap:var(--s3)}
+  .foot nav a:hover{color:var(--accent)}
+
+  /* スクロールリビール（1回だけ・reduced-motionで無効） */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition-duration:.001ms!important;animation-duration:.001ms!important}
+    .reveal{opacity:1;transform:none}
+    .kinetic{animation:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap site-in">
+    <a class="brand" href="#top" aria-label="AIトレンドユニバース トップ">
+      <span class="jp">AIトレンドユニバース</span>
+      <span class="en">AI Trend Universe</span>
+    </a>
+    <nav class="top" aria-label="メインナビゲーション">
+      <a href="#log">実践ログ</a>
+      <a href="#gift">読者特典</a>
+      <a href="#experience">体験</a>
+      <a href="#about">運営</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== ヒーロー ===== -->
+  <section class="hero wrap" aria-labelledby="hero-h">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Practice Observatory</span>
+        <h1 id="hero-h">コードは書けない。<br>でも、<span class="kw"><span class="kinetic" id="kinetic" aria-live="polite">作れる</span>。</span></h1>
+        <p class="sub"><span class="lead">非エンジニアがAIとデザイントークンで作る、実践の観測所。</span>このページも、AIと私が作りました。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#log">実践ログを読む</a>
+          <a class="btn btn-ghost" href="#gift">読者特典を受け取る</a>
+        </div>
+      </div>
+      <aside class="facts" aria-label="実績">
+        <div class="fact"><div class="num">広告の現場 <b>20年超</b></div><div class="cap">手書きHTMLの時代から</div></div>
+        <div class="fact"><div class="num">1年間で累計 <b>1,300名超</b></div><div class="cap">にAI活用を講義</div></div>
+        <div class="fact"><div class="num">図解・ツールは <b>すべて自作HTML</b></div><div class="cap">テンプレ不是</div></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== トークンデモ（シグネチャー） ===== -->
+  <section class="token wrap" aria-labelledby="token-h">
+    <div class="token-card reveal">
+      <div>
+        <span class="eyebrow">Design Token</span>
+        <h2 id="token-h">これがデザイントークンです。<br>触ってみてください。</h2>
+        <p>色を1か所差し替えるだけで、サイト全体の「らしさ」が変わります。下のスウォッチを選ぶと、このページ全体のアクセントがライブで差し替わります。</p>
+        <p class="swatch-code" id="token-code">--accent: #5eead4</p>
+        <div class="swatches" role="group" aria-label="アクセントカラーを選ぶ">
+          <button class="swatch" style="background:#5eead4" data-color="#5eead4" aria-pressed="true" aria-label="ティール"></button>
+          <button class="swatch" style="background:#7dd3fc" data-color="#7dd3fc" aria-pressed="false" aria-label="スカイ"></button>
+          <button class="swatch" style="background:#fca5a5" data-color="#fca5a5" aria-pressed="false" aria-label="コーラル"></button>
+          <button class="swatch" style="background:#fcd34d" data-color="#fcd34d" aria-pressed="false" aria-label="アンバー"></button>
+          <button class="swatch" style="background:#c4b5fd" data-color="#c4b5fd" aria-pressed="false" aria-label="ラベンダー"></button>
+        </div>
+        <label class="picker">好きな色を選ぶ
+          <input type="color" id="picker" value="#5eead4" aria-label="カスタムアクセントカラー">
+        </label>
+      </div>
+      <div class="token-preview" aria-hidden="true">
+        <div class="tp-row"><span class="tp-chip">NEW</span><span class="tp-link">観測所レポート →</span></div>
+        <div class="tp-bar"><i></i></div>
+        <div class="tp-row"><span class="tp-link">--accent</span><span style="color:var(--text-3);font-size:.85rem">を1行変えるだけ</span></div>
+        <p class="tp-note">ボタン・リンク・グロー・見出しの強調が、すべて同じトークンから差し替わります。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ベントー ===== -->
+  <section class="bento wrap" aria-labelledby="bento-h">
+    <div class="bento-head">
+      <span class="eyebrow">Observatory</span>
+      <h2 id="bento-h">観測所の、いま。</h2>
+    </div>
+
+    <div class="grid">
+      <!-- TODAY観測（大・静的描画） -->
+      <article class="tile tile-lg reveal" aria-labelledby="today-h">
+        <span class="en">Today</span>
+        <h3 id="today-h">いま検索されているAIと、最新の実践ログ</h3>
+        <p>このブロックは毎日ひとりでに書き換わります。観測データと記事は、すべてこのサイト自身が持っているものです。</p>
+        <div class="today-list">
+          <div class="today-item"><span class="d">12/03</span><span class="t">AIツールの「利用枠」の読み方<small>観測 · 検索需要</small></span></div>
+          <div class="today-item"><span class="d">12/02</span><span class="t">プロンプトを「型」にする3ステップ<small>実践ログ · 更新</small></span></div>
+          <div class="today-item"><span class="d">12/01</span><span class="t">動的HTMLの性能問題と、その直し方<small>実践ログ · 失敗と修正</small></span></div>
+        </div>
+        <a class="go" href="#log">今日の観測 · アーカイブ →</a>
+      </article>
+
+      <!-- 実践ログ（中・エディトリアル） -->
+      <article class="tile tile-md reveal" id="log" aria-labelledby="log-h">
+        <span class="en">Practice Log</span>
+        <h3 id="log-h">実践ログ</h3>
+        <p>実際に手を動かして分かったことを、失敗と修正まで含めて記録。読み終わるたび、明日そのまま真似できる手順が1つ残ります。</p>
+        <div class="log-list">
+          <div class="log-item"><div class="meta">2026.12.02</div><div class="title">プロンプトを「型」にする3ステップ</div><div class="sum">毎回書き直すのをやめる。再利用できる型化の手順。</div></div>
+          <div class="log-item"><div class="meta">2026.12.01</div><div class="title">動的HTMLの性能問題と、その直し方</div><div class="sum">重くなった原因の切り分け方と、最小の修正。</div></div>
+        </div>
+        <a class="go" href="#log">最新の記録へ →</a>
+      </article>
+
+      <!-- 読者特典（中） -->
+      <article class="tile tile-md reveal" id="gift" aria-labelledby="gift-h">
+        <span class="en">Reader Gift · 配布ラボ</span>
+        <h3 id="gift-h">読者特典</h3>
+        <p>記事作成スキル・言語マップなど、保存して使える単体ファイルを無料配布。登録不要。持ち帰ったその日から使えます。</p>
+        <a class="go" href="#gift">特典を見る →</a>
+      </article>
+
+      <!-- 体験（中） -->
+      <article class="tile tile-md reveal" id="experience" aria-labelledby="exp-h">
+        <span class="en">Experience</span>
+        <h3 id="exp-h">AIトレンドロードマップ</h3>
+        <p>説明不要。まずは触ってみてください。トレンドと制作の地図を体験できる公開型ラボ。</p>
+        <a class="go" href="#experience">体験する →</a>
+      </article>
+
+      <!-- 作って学ぶ（小・順序付きol） -->
+      <article class="tile tile-sm reveal" id="build" aria-labelledby="build-h">
+        <span class="en">Build &amp; Learn</span>
+        <h3 id="build-h">作って学ぶ</h3>
+        <p>デザイントークン×動的HTML。学習ゼロで「見た瞬間に伝わるページ」を。</p>
+        <ol class="steps">
+          <li>トークンを決める</li>
+          <li>1枚つくる</li>
+          <li>LP・特典に展開</li>
+        </ol>
+        <a class="go" href="#build">制作記へ →</a>
+      </article>
+
+      <!-- ランキング（小・本物のtable・準備中は弱く） -->
+      <article class="tile tile-sm tile-muted reveal" id="ranking" aria-labelledby="rank-h">
+        <span class="en">Ranking <span class="badge-soon">準備中</span></span>
+        <h3 id="rank-h">AIツールランキング</h3>
+        <p>検索需要×実利用で見る、今選ぶべきAIツール。実際に課金して使った上で比較します。</p>
+        <div class="rank-wrap">
+          <table class="rank">
+            <caption>※ データ確定後に公開します。</caption>
+            <thead><tr><th scope="col">ツール</th><th scope="col">価格</th><th scope="col">用途</th><th scope="col">結論</th></tr></thead>
+            <tbody>
+              <tr><td>—</td><td>—</td><td>—</td><td>準備中</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- 運営（小） -->
+      <article class="tile tile-sm reveal" id="about-mini" aria-labelledby="about-mini-h">
+        <span class="en">About</span>
+        <h3 id="about-mini-h">運営について</h3>
+        <p>Web集客と広告の現場で20年以上。非エンジニアがAIの出力を判断できる地図を発信。</p>
+        <a class="go" href="#about">運営者情報 →</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== 約束 ===== -->
+  <section class="promise wrap" aria-labelledby="promise-h">
+    <span class="eyebrow">Our Promise</span>
+    <blockquote id="promise-h">試していないものは薦めない。うまくいかなかった記録も消さない。読むだけで終わらせず、<span class="hl">持って帰って使えるもの</span>を必ず置く。</blockquote>
+    <div class="pillars">
+      <span class="pillar"><b>作る</b> 動的HTML×デザイントークン</span>
+      <span class="pillar"><b>観測する</b> 検索需要とAIの進化</span>
+      <span class="pillar"><b>配る</b> 保存して使える単体ファイル</span>
+    </div>
+  </section>
+
+  <!-- ===== メルマガ ===== -->
+  <section class="mail wrap reveal" aria-labelledby="mail-h">
+    <div>
+      <span class="eyebrow">Mail Course</span>
+      <h2 id="mail-h">環境構築 連続講座</h2>
+      <p>記事作成→サイト高速化→メルマガ→フォーム→CRM。この環境を、あなたが作れるようになるまで連続でお届け。受け終わった後、まったく同じ環境があなたの手元に再現されています。</p>
+    </div>
+    <a class="btn btn-primary" href="#mail">連続講座を受け取る</a>
+  </section>
+
+  <!-- ===== 運営 ===== -->
+  <section class="bento wrap" aria-labelledby="about-h" id="about">
+    <div class="about reveal">
+      <div class="mono-badge" aria-hidden="true">観</div>
+      <div>
+        <span class="eyebrow">About</span>
+        <h2 id="about-h" style="font-family:var(--serif);font-weight:700;font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.3;margin:8px 0 16px">運営について</h2>
+        <p>Web集客と広告の現場で20年以上。手書きHTMLの時代からWordPress、そしてAIまで。「AIがあれば技術がなくても稼げる」を鵜呑みにせず、非エンジニアがAIの出力を判断できる最低限の地図とあわせて発信しています。</p>
+        <a class="go" href="#about" style="color:var(--accent);font-weight:700;display:inline-flex;gap:.4em;margin-top:16px">運営者情報 →</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <span class="en">AI Trend Universe — コードは書けない。でも、作れる。</span>
+    <nav aria-label="フッターナビゲーション">
+      <a href="#log">ブログ</a>
+      <a href="#gift">読者特典</a>
+      <a href="#about">運営者情報</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var code=document.getElementById('token-code');
+  var picker=document.getElementById('picker');
+  var swatches=[].slice.call(document.querySelectorAll('.swatch'));
+  function hexToRgba(hex,a){
+    var h=hex.replace('#','');
+    if(h.length===3){h=h.split('').map(function(c){return c+c}).join('');}
+    var n=parseInt(h,16);
+    return 'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+','+a+')';
+  }
+  function setAccent(hex){
+    root.style.setProperty('--accent',hex);
+    root.style.setProperty('--accent-glow',hexToRgba(hex,.16));
+    root.style.setProperty('--accent-line',hexToRgba(hex,.34));
+    if(code) code.textContent='--accent: '+hex;
+    if(picker && /^#[0-9a-f]{6}$/i.test(hex)) picker.value=hex;
+    swatches.forEach(function(s){s.setAttribute('aria-pressed', s.dataset.color.toLowerCase()===hex.toLowerCase()?'true':'false');});
+  }
+  swatches.forEach(function(s){
+    s.addEventListener('click',function(){setAccent(s.dataset.color);});
+  });
+  if(picker) picker.addEventListener('input',function(e){setAccent(e.target.value);});
+
+  // スクロールリビール（1回だけ）
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=[].slice.call(document.querySelectorAll('.reveal'));
+  if(reduce || !('IntersectionObserver' in window)){
+    els.forEach(function(e){e.classList.add('in')});
+  }else{
+    var io=new IntersectionObserver(function(ents){
+      ents.forEach(function(en){ if(en.isIntersecting){en.target.classList.add('in'); io.unobserve(en.target);} });
+    },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(e){io.observe(e)});
+  }
+
+  // キネティック：ヒーローの1語だけ回転（reduced-motionで停止）
+  var k=document.getElementById('kinetic');
+  if(k && !reduce){
+    var words=['作れる','観測できる','配れる'];
+    var i=0;
+    setInterval(function(){ i=(i+1)%words.length; k.textContent=words[i]; },2600);
+  }
+})();
+</script>
+</body>
+</html>
