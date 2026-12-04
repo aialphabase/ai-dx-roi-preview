@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>センティア登録サポートLINE</title>
+<meta name="description" content="勉強会に参加してくれた方だけのサポートチャットです。スマホのカメラでQRを読み取ってご参加ください。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0f1a;
+    --bg2:#0d1424;
+    --panel:#111a2c;
+    --teal:#2dd4bf;
+    --teal-soft:#5eead4;
+    --teal-deep:#0f766e;
+    --ink:#eef6f3;
+    --muted:#b7c8d6;
+    --line:rgba(45,212,191,.22);
+    --gold:#f3cf5a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"Noto Sans JP",system-ui,-apple-system,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.9;
+    font-size:18px;
+    letter-spacing:.02em;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    min-height:100vh;
+    position:relative;
+  }
+  /* layered background: deep gradient + faint concentric rings, hand-placed, not a blob */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+    background:
+      radial-gradient(120% 80% at 50% -10%, #14243a 0%, rgba(20,36,58,0) 55%),
+      radial-gradient(90% 60% at 50% 110%, #0c2230 0%, rgba(12,34,48,0) 60%),
+      linear-gradient(180deg,#0a0f1a 0%,#0b1322 60%,#0a0f1a 100%);
+  }
+  body::after{
+    content:"";position:fixed;left:50%;top:30%;transform:translate(-50%,-50%);
+    width:min(120vw,760px);height:min(120vw,760px);z-index:-1;pointer-events:none;
+    background:
+      repeating-radial-gradient(circle at center,
+        rgba(45,212,191,.05) 0 1px, rgba(45,212,191,0) 1px 46px);
+    -webkit-mask-image:radial-gradient(circle at center,#000 0%,rgba(0,0,0,.4) 55%,transparent 72%);
+            mask-image:radial-gradient(circle at center,#000 0%,rgba(0,0,0,.4) 55%,transparent 72%);
+    opacity:.7;
+  }
+  .wrap{
+    max-width:560px;margin:0 auto;
+    padding:clamp(28px,7vw,56px) 22px 40px;
+    display:flex;flex-direction:column;align-items:center;
+    text-align:center;
+  }
+  /* eyebrow */
+  .eyebrow{
+    font-size:.82rem;font-weight:700;letter-spacing:.32em;
+    color:var(--teal-soft);text-transform:uppercase;
+    padding:7px 16px;border:1px solid var(--line);border-radius:999px;
+    background:rgba(45,212,191,.06);
+    margin-bottom:26px;
+  }
+  h1{
+    font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;
+    font-weight:900;
+    font-size:clamp(1.7rem,7.2vw,2.5rem);
+    line-height:1.4;letter-spacing:.02em;
+    color:#ffffff;
+    text-shadow:0 2px 18px rgba(0,0,0,.55);
+    margin-bottom:18px;
+  }
+  .lead{
+    font-size:clamp(1.02rem,4.4vw,1.18rem);
+    color:var(--ink);font-weight:500;
+    max-width:30em;margin-bottom:34px;
+  }
+  .lead .accent{color:var(--teal-soft);font-weight:700;}
+  .lead .keep{white-space:nowrap;}
+
+  /* QR hero */
+  .qr-card{
+    position:relative;
+    width:min(70vw,360px);
+    background:#ffffff;
+    border-radius:22px;
+    padding:clamp(16px,4.5vw,26px);
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,.5),
+      0 18px 50px -12px rgba(0,0,0,.7),
+      0 0 60px -10px rgba(45,212,191,.35);
+    margin-bottom:22px;
+  }
+  .qr-card img{display:block;width:100%;height:auto;border-radius:8px;}
+  /* corner ticks to feel crafted, like a viewfinder */
+  .qr-card .tick{position:absolute;width:22px;height:22px;border:3px solid var(--teal);opacity:.85;}
+  .qr-card .tl{top:-9px;left:-9px;border-right:none;border-bottom:none;border-radius:8px 0 0 0;}
+  .qr-card .tr{top:-9px;right:-9px;border-left:none;border-bottom:none;border-radius:0 8px 0 0;}
+  .qr-card .bl{bottom:-9px;left:-9px;border-right:none;border-top:none;border-radius:0 0 0 8px;}
+  .qr-card .br{bottom:-9px;right:-9px;border-left:none;border-top:none;border-radius:0 0 8px 0;}
+
+  .scan-note{
+    font-size:clamp(1.05rem,4.8vw,1.25rem);
+    font-weight:700;color:#ffffff;margin-bottom:6px;
+  }
+  .scan-sub{font-size:.95rem;color:var(--muted);margin-bottom:34px;}
+
+  /* passcode */
+  .code-block{
+    width:100%;max-width:380px;
+    background:linear-gradient(180deg,var(--panel) 0%,var(--bg2) 100%);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:24px 22px 26px;
+    margin-bottom:34px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .code-label{
+    font-size:.92rem;color:var(--muted);font-weight:500;
+    letter-spacing:.08em;margin-bottom:12px;
+  }
+  .code{
+    font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;
+    font-weight:900;
+    font-size:clamp(3rem,16vw,4.4rem);
+    line-height:1;letter-spacing:.18em;
+    color:var(--gold);
+    text-shadow:0 0 24px rgba(243,207,90,.35);
+    padding-left:.18em; /* balance letter-spacing */
+  }
+  .code-hint{font-size:.9rem;color:var(--muted);margin-top:12px;}
+
+  /* fallback link */
+  .fallback{
+    width:100%;max-width:380px;margin-bottom:40px;
+  }
+  .fallback .q{font-size:1rem;color:var(--ink);font-weight:500;margin-bottom:14px;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    width:100%;
+    background:linear-gradient(180deg,#34e0cb 0%,#14b8a6 100%);
+    color:#04241f;font-weight:900;
+    font-size:1.08rem;letter-spacing:.04em;
+    text-decoration:none;
+    padding:16px 22px;border-radius:14px;
+    box-shadow:0 10px 26px -8px rgba(20,184,166,.6),inset 0 1px 0 rgba(255,255,255,.4);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:active{transform:translateY(1px);box-shadow:0 6px 16px -8px rgba(20,184,166,.6);}
+  .btn svg{width:22px;height:22px;flex:none;}
+
+  .divider{
+    width:64px;height:1px;background:var(--line);margin:0 auto 30px;
+  }
+
+  footer{
+    font-size:.86rem;color:var(--muted);letter-spacing:.06em;
+    padding-top:6px;
+  }
+  footer .dot{color:var(--teal);margin:0 8px;}
+
+  @media (max-width:380px){
+    body{font-size:17px;}
+    .wrap{padding-left:16px;padding-right:16px;}
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="eyebrow">参加者限定</span>
+
+    <h1>センティア登録<br>サポートLINE</h1>
+
+    <p class="lead">勉強会に参加してくれた<span class="accent">方だけ</span>の<br><span class="keep">サポートチャットです。</span></p>
+
+    <div class="qr-card" role="img" aria-label="LINEオープンチャット参加用QRコード">
+      <span class="tick tl"></span><span class="tick tr"></span>
+      <span class="tick bl"></span><span class="tick br"></span>
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA5AAAAOQCAIAAADALglzAAAaaklEQVR4nO3YsW7tOLZAwecHh/z/L2WuCTqZG4wBtr2tpauq+IDYoiidBX1c1/V/AABQ9f93DwAAAF8RrAAApAlWAADSBCsAAGmCFQCANMEKAECaYAUAIE2wAgCQJlgBAEgTrAAApAlWAADSBCsAAGmCFQCANMEKAECaYAUAIE2wAgCQJlgBAEgTrAAApAlWAADSBCsAAGmCFQCANMEKAECaYAUAIE2wAgCQJlgBAEgTrAAApAlWAADSBCsAAGmCFQCANMEKAECaYAUAIE2wAgCQJlgBAEgTrAAApAlWAADSBCsAAGmCFQCANMEKAECaYAUAIE2wAgCQJlgBAEgTrAAApAlWAADSBCsAAGmCFQCANMEKAECaYAUAIE2wAgCQJlgBAEgTrAAApAlWAADSBCsAAGmCFQCANMEKAECaYAUAIE2wAgCQJlgBAEgTrAAApAlWAADSBCsAAGmCFQCANMEKAECaYAUAIO3z7gG+a6119wh/lb330e/t/896+v5Pz3+6/rTa/p+a3s/p+1s7P7XzULvep7/fnq72/jzlCysAAGmCFQCANMEKAECaYAUAIE2wAgCQJlgBAEgTrAAApAlWAADSBCsAAGmCFQCANMEKAECaYAUAIE2wAgCQJlgBAEgTrAAApH3ePcBv23vfPcKvWmuNrj+9n6fz1+7v9P6fOt2f2vmp7eep6eutPY9PX/90P2v39+nPy6na+3/a2+6vL6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkPZ59wB1a627R/jD3vvuEb5lej9P16/t59vmr5nez+n7O71+bZ6nPy/Tpvfz6WrX+7bzecoXVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBI+7x7AJ5trXX0+733q9Y/VZu/Ns+02vyn80yvX7ve2vk59fTn6+n7z7P4wgoAQJpgBQAgTbACAJAmWAEASBOsAACkCVYAANIEKwAAaYIVAIA0wQoAQJpgBQAgTbACAJAmWAEASBOsAACkCVYAANIEKwAAaZ93D8C7rLWOfr/3Hpqkuf70/tT2v3a9p6bXnzZ9f2ueft5q7yv4Tb6wAgCQJlgBAEgTrAAApAlWAADSBCsAAGmCFQCANMEKAECaYAUAIE2wAgCQJlgBAEgTrAAApAlWAADSBCsAAGmCFQCANMEKAEDa590D1O297x7h1dZad4/wLafn5/T30/tzuv70/NPXW3vea/t/qrafp6b3/5T79bPedr1P5wsrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKR93j3Ab1tr3T3Cq+29j35/er/etv6p6fmn1eav3d9ptfNfW/+U+X9W7X3Fz/KFFQCANMEKAECaYAUAIE2wAgCQJlgBAEgTrAAApAlWAADSBCsAAGmCFQCANMEKAECaYAUAIE2wAgCQJlgBAEgTrAAApAlWAADSPq7runsGHmytdfT7vffo+qdO53m6t+3n9Pmc9vT5T02fz5rp92FtffgOX1gBAEgTrAAApAlWAADSBCsAAGmCFQCANMEKAECaYAUAIE2wAgCQJlgBAEgTrAAApAlWAADSBCsAAGmCFQCANMEKAECaYAUAIO3juq67Z/iWtdbR7/feQ5P8O9Pzn64/zfw/u/606f2fvt7a+al5+nmunc+nn7en36+a2n7W/l9O+cIKAECaYAUAIE2wAgCQJlgBAEgTrAAApAlWAADSBCsAAGmCFQCANMEKAECaYAUAIE2wAgCQJlgBAEgTrAAApAlWAADSBCsAAGmfdw/w29Zao+vvvUd/fzr/9PqnavOfrv90tf2ZPm81nsefXb+2n56XZ6mdn9r7ucYXVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBI+7x7gO/ae989wh/WWqPrn17v6TzT+/m2/amdz1O1+zVt+jy8bT+nTe9n7f05bXo/3+Zt52eaL6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkPZxXdfdM6SttUbX33uPrj/tdH9Or3d6/VPT5+HU08/PtNr5mVZ7Hk/V3g+1533a0/fH+fna099vvrACAJAmWAEASBOsAACkCVYAANIEKwAAaYIVAIA0wQoAQJpgBQAgTbACAJAmWAEASBOsAACkCVYAANIEKwAAaYIVAIA0wQoAQNrn3QP8bfbeo+uvtUbXn/b0+U/v7/T1nq7/9PNp/mfxvHxtep7a+/Zt5//U0+/vNF9YAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACDt8+4BvmutdfcI3zI9/9776Pe1/Zye/3T9adPXWztvp2rnc9r0eZ7ez9p5e/r1Tqu9P6fnefr5qf1/TfOFFQCANMEKAECaYAUAIE2wAgCQJlgBAEgTrAAApAlWAADSBCsAAGmCFQCANMEKAECaYAUAIE2wAgCQJlgBAEgTrAAApAlWAADSPu8e4LftvY9+v9Ya/f3b5jk1vf6pp+9nbZ7a9Z56+vk8Nb2fT1c7b7X/l2m1eTwvP8sXVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBI+7iu6+4ZftVa6+j3e+/R9aedzn/qbdc7bfp8nnrb/X369U7PPz2P5/dn1z9lnmd5+vNyyhdWAADSBCsAAGmCFQCANMEKAECaYAUAIE2wAgCQJlgBAEgTrAAApAlWAADSBCsAAGmCFQCANMEKAECaYAUAIE2wAgCQJlgBAEj7vHuA71prpdbfe4+uf2p6/lPT+zO9n9Nq52d6nunzxr2efn+9T37W0/9fpj39eZnmCysAAGmCFQCANMEKAECaYAUAIE2wAgCQJlgBAEgTrAAApAlWAADSBCsAAGmCFQCANMEKAECaYAUAIE2wAgCQJlgBAEgTrAAApH1c13X3DH+VtdbR7/feQ5P8O7X5T+c5dTr/2/bn1PR+nqo9X6emz1tt/992vW/ztveV8/CzfGEFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgLTPuwf4rrXW6Pp779Hfn87/9PVPnc5zanr+U7X9fNs8T39eTj19/to8p6bP26npeWrzT6vd36fzhRUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0j6u67p7hm9Zax39fu/96PVPmedrtfNwanp/Tk1f76m33a/a/k97+vu5pnZ+avtf+7+ovd+m+cIKAECaYAUAIE2wAgCQJlgBAEgTrAAApAlWAADSBCsAAGmCFQCANMEKAECaYAUAIE2wAgCQJlgBAEgTrAAApAlWAADSBCsAAGkf13XdPcO3rLVG1997H/3+6fPUrvfU6fz83Wrn89Tbnvfa9Z6qnbfa9dbmeZun/z/6wgoAQJpgBQAgTbACAJAmWAEASBOsAACkCVYAANIEKwAAaYIVAIA0wQoAQJpgBQAgTbACAJAmWAEASBOsAACkCVYAANIEKwAAaZ93D/Db9t53j/CH6XlO119rja4/7XT+abX9n96ft81TO/+1eWqm72/tvNWer1O157F2v972vPvCCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpH9d13T3Dt6y1jn6/9x5dn6+d7v805+dn2Z+/2/T9rZ2f2vvqlOfrXk8/PzW+sAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBA2sd1XXfP8GprraPf772HJvl3Tuc/dXq9tXlO1eafnufU9PxPf75q+1Pbf+f5Z9c/9fTna1ptf2p8YQUAIE2wAgCQJlgBAEgTrAAApAlWAADSBCsAAGmCFQCANMEKAECaYAUAIE2wAgCQJlgBAEgTrAAApAlWAADSBCsAAGmCFQCAtM+7B/iutdbR7/feQ5P843SeabX9mXY6/+n+TN/ft83/dLXna3oe1/uzavtZY3/4b76wAgCQJlgBAEgTrAAApAlWAADSBCsAAGmCFQCANMEKAECaYAUAIE2wAgCQJlgBAEgTrAAApAlWAADSBCsAAGmCFQCANMEKAEDa590D1K217h7hW/bed4/wq6bvV20/T+eZ3h/7z3+rvT9P53n6/a3t/6na/k/P87bzecoXVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBI+7x7AM6ste4e4VfVrvd0nr330CT/ePo8NU+ff/r+nq7/tvM5fb3T80/P8/Tn61Tt/D+dL6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkPZxXdfdM3zLWuvo93vvoUneaXr/n35/zf+z6596+jxPN72fp6b3v3a9p56+P7Xnq3YeavtzyhdWAADSBCsAAGmCFQCANMEKAECaYAUAIE2wAgCQJlgBAEgTrAAApAlWAADSBCsAAGmCFQCANMEKAECaYAUAIE2wAgCQJlgBAEj7uK7r7hk4sNYaXX/vffT76XlqavtzOk/N0/endv5r11t7Xk7V5n/6836qtp9Pn+fp58cXVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBI+7iu6+4ZCFlrja6/9x5df3r+mtP9fPr+1K7Xef5Z0/s5rXbeTuepPV+n3jb/2/jCCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpH9d13T3Dt6y1jn6/9x6a5HecXu+p6f15+vzTavtTm2fa9PWesj9fq+3Pqen/L/+PX6v93z19/6f5wgoAQJpgBQAgTbACAJAmWAEASBOsAACkCVYAANIEKwAAaYIVAIA0wQoAQJpgBQAgTbACAJAmWAEASBOsAACkCVYAANIEKwAAaZ93D/Db1lpHv997j65/6nSeadP7WVO73tp+Ts9Te76m55n2tv2sXe/b3g+nnv58nar9v9T4wgoAQJpgBQAgTbACAJAmWAEASBOsAACkCVYAANIEKwAAaYIVAIA0wQoAQJpgBQAgTbACAJAmWAEASBOsAACkCVYAANIEKwAAaR/Xdd09w69aax39fu89uv6p6XlO1582vZ+navtz6unngXvVnsdp0+e/9n/k/+5n1fbn6XxhBQAgTbACAJAmWAEASBOsAACkCVYAANIEKwAAaYIVAIA0wQoAQJpgBQAgTbACAJAmWAEASBOsAACkCVYAANIEKwAAaYIVAIC0z7sH+K611tHv996j6586nae2/vT+17zteqc9/fk99fTncXr/a+ufmj5vtfNcU3s/eP//LF9YAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACDt47quu2f4VWuto9/vvYcm+cf0PLXrnVbbz1O18zattv+nas/j089nTW0/n35+Tr1tf972fJ3yhRUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0j6u67p7BkLWWke/33sPTfKP2jynTuc/9bbrPfW2/ald77Tafjr/X3v6/aqt/za+sAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBA2ufdA3zXWmt0/b336Pqn85/OM70/p6av91Rtnmm18zB9nmvvh9r1Ts/z9Oel5un3q/b/VZuHr/nCCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpH9d13T3Dr1prHf1+751af1ptf049/X7V9mea/f/a9Dxv8/Tz83Rv2//a+/bpfGEFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgLSP67runuFXrbWOfr/3Hprk3zmdf1ptf6bV9n/a6f19+vM1zf58rfZ8PX3/p8/b08/z0+d/G19YAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACDt47quu2f4VWutu0f4w9777hF+1fT+1/bz9HpP559ef9rb9sf752u1/Tk1fT5Pve3+1t4PtfNcOw+nfGEFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgLSP67runuFb1lp3j/CHvffdI/yhtj817tfXTvenNj9fc3+/Nv1+qO2n8/CzavtZ+7875QsrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKR93j3Ad+297x4hbXp/1lqj65/OPz3PqdN53K9nrT/t6fNPq70favfrdJ7a+2Fa7f+idp5rfGEFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgLTPuwf4rrXW3SP8Vfbed4/wh9r9nZ7nbddbO2+nTvendr3T89fOc23/T9XOW+19WLu/0/PXrneaL6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkPZ59wC/be999wi/aq01uv70fp7OfzrP9P6cevp+Tnvb/TpVe16c569Nn+en78/T56m9r57OF1YAANIEKwAAaYIVAIA0wQoAQJpgBQAgTbACAJAmWAEASBOsAACkCVYAANIEKwAAaYIVAIA0wQoAQJpgBQAgTbACAJAmWAEASPu8e4C6tdbdI/xh7333CH+o7c/pPNP7eTrP0/fz6d52vW9Tez+cOp2n9v7xfPEdvrACAJAmWAEASBOsAACkCVYAANIEKwAAaYIVAIA0wQoAQJpgBQAgTbACAJAmWAEASBOsAACkCVYAANIEKwAAaYIVAIA0wQoAQNrn3QPwbHvvo9+vtUbXP3U6z6np/Tn19Pt1qjb/9P2tmd7/pz9fNbX9PFV7ft/2vp3mCysAAGmCFQCANMEKAECaYAUAIE2wAgCQJlgBAEgTrAAApAlWAADSBCsAAGmCFQCANMEKAECaYAUAIE2wAgCQJlgBAEgTrAAApH3ePQB8Za119wjfcjr/3nt0/VOn85x6+v2dNn0eavtfm2fa9PvhbWr7WZvn6XxhBQAgTbACAJAmWAEASBOsAACkCVYAANIEKwAAaYIVAIA0wQoAQJpgBQAgTbACAJAmWAEASBOsAACkCVYAANIEKwAAaYIVAIC0z7sHqNt73z0Cg2r3d62VWv90f6bnr80zvZ810/v/9P15+vM17en3d/p+ve15OeULKwAAaYIVAIA0wQoAQJpgBQAgTbACAJAmWAEASBOsAACkCVYAANIEKwAAaYIVAIA0wQoAQJpgBQAgTbACAJAmWAEASBOsAACkfd49wG9ba909wl+ltp9776Pfn84/vf7b1O5XzdPPj/2/V+35qq1/qnae3/Y+9IUVAIA0wQoAQJpgBQAgTbACAJAmWAEASBOsAACkCVYAANIEKwAAaYIVAIA0wQoAQJpgBQAgTbACAJAmWAEASBOsAACkCVYAANI+ruu6ewYAAPiffGEFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgDTBCgBAmmAFACBNsAIAkCZYAQBIE6wAAKQJVgAA0gQrAABpghUAgLT/AECEkgWdd2A2AAAAAElFTkSuQmCC" alt="LINEオープンチャット参加用QRコード" width="512" height="512">
+    </div>
+
+    <p class="scan-note">スマホのカメラで読み取ってください</p>
+    <p class="scan-sub">カメラをこの四角にかざすと、参加画面が開きます。</p>
+
+    <div class="code-block">
+      <div class="code-label">参加パスコード</div>
+      <div class="code">5526</div>
+      <div class="code-hint">参加画面でこの4桁の入力が必要です。</div>
+    </div>
+
+    <div class="fallback">
+      <p class="q">読み取れない場合は →</p>
+      <a class="btn" href="https://line.me/ti/g2/5wQo2gqSkT6faK9Brv7Z6rRnn47tS2FABav0Kw?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 3C6.9 3 2.8 6.4 2.8 10.6c0 3.7 3.3 6.9 7.8 7.6.3.06.75.23.86.52.1.26.06.67.04.94l-.02.77c-.02.66.5 1.16 1.13 1.02 2.9-.8 6.4-3.5 6.4-7.55C19.2 6.4 17.1 3 12 3Z" fill="#04241f"/>
+          <path d="M8.2 8.6h-.66c-.16 0-.3.13-.3.3v4.2c0 .16.13.3.3.3h.66c.16 0 .3-.13.3-.3V8.9c0-.16-.14-.3-.3-.3Zm4.9 0h-.66c-.16 0-.3.13-.3.3v4.2c0 .16.13.3.3.3h.66c.16 0 .3-.13.3-.3V8.9c0-.16-.14-.3-.3-.3Zm-2.45 2.62L8.05 8.72c-.18-.2-.5-.07-.5.19v4.2c0 .16.13.3.3.3h.5c.1 0 .2-.05.25-.13l1.05-1.55 1.05 1.55c.06.08.15.13.25.13h.5c.16 0 .3-.13.3-.3V8.9c0-.26-.32-.4-.5-.19l-2.6 2.5Zm6.05-2.62h-2.9c-.16 0-.3.13-.3.3v4.2c0 .16.13.3.3.3h.66c.16 0 .3-.13.3-.3v-1.32h1.94c.16 0 .3-.13.3-.3v-.58c0-.16-.14-.3-.3-.3h-1.94V9.5h2.9c.16 0 .3-.13.3-.3v-.58c0-.16-.14-.3-.3-.3Z" fill="#34e0cb"/>
+        </svg>
+        <span>このリンクから参加する</span>
+      </a>
+    </div>
+
+    <div class="divider"></div>
+
+    <footer>AI実践会<span class="dot">・</span>参加者特典</footer>
+  </main>
+</body>
+</html>
