@@ -76,6 +76,27 @@
   .cta:active{transform:scale(.97);}
   .note{margin-top:16px;font-size:.98rem;font-weight:500;color:#d7e6e1;}
 
+  /* extra-session badge (red/orange) */
+  .badge-extra{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:.95rem;letter-spacing:.03em;
+    color:#fff;background:linear-gradient(135deg,#ff4d3d,#ff8a1f);
+    padding:9px 18px;border-radius:999px;margin-bottom:18px;
+    box-shadow:0 6px 22px rgba(255,90,60,.5),inset 0 1px 0 rgba(255,255,255,.25);
+    text-shadow:0 1px 4px rgba(120,30,0,.55);animation:badgePulse 1.8s ease-in-out infinite;}
+  .badge-extra .bd{font-size:1.05rem;line-height:1;}
+  @keyframes badgePulse{0%,100%{transform:scale(1);box-shadow:0 6px 22px rgba(255,90,60,.5),inset 0 1px 0 rgba(255,255,255,.25);}
+    50%{transform:scale(1.04);box-shadow:0 9px 30px rgba(255,130,40,.72),inset 0 1px 0 rgba(255,255,255,.25);}}
+
+  /* countdown (teal) */
+  .countdown{display:flex;justify-content:center;gap:12px;margin:4px 0 28px;}
+  .cd-unit{display:flex;flex-direction:column;align-items:center;min-width:60px;
+    background:linear-gradient(160deg,rgba(18,24,40,.95),rgba(13,19,34,.95));
+    border:1px solid rgba(94,234,212,.42);border-radius:14px;padding:12px 8px;
+    box-shadow:0 0 22px rgba(94,234,212,.16);}
+  .cd-num{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;font-weight:900;
+    font-size:clamp(1.7rem,7vw,2.3rem);color:var(--teal);line-height:1;
+    text-shadow:0 0 18px rgba(94,234,212,.55);font-variant-numeric:tabular-nums;}
+  .cd-label{font-size:.72rem;color:var(--muted);font-weight:700;letter-spacing:.08em;margin-top:7px;}
+
   /* section head */
   .sec{padding:52px 0;}
   .sec-head{text-align:center;margin-bottom:34px;}
@@ -131,6 +152,9 @@
     .hero{padding:40px 0 30px;}
     .sec{padding:44px 0;}
     .cta{width:100%;}
+    .badge-extra{font-size:.86rem;padding:8px 15px;}
+    .countdown{gap:8px;}
+    .cd-unit{min-width:0;flex:1 1 0;max-width:78px;padding:11px 4px;}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;}}
 </style>
@@ -146,12 +170,19 @@
 <!-- Hero -->
 <section class="hero">
   <div class="wrap">
+    <span class="badge-extra"><span class="bd">🔥</span>満員御礼につき追加開催決定</span>
     <span class="eyebrow">Study Session</span>
     <h1>初めての<span class="hl">Sentia</span><br>設定および基礎勉強会</h1>
     <p class="sub"><b>スマホだけで、AIが使えるようになる。</b><br>登録・設定・基本の使い方を、その場で一緒に。</p>
     <div class="date-chip">
       <span class="d">12/4（金）20:00</span>
       <span class="t">オンライン開催 ・ スマホで参加OK</span>
+    </div>
+    <div class="countdown" id="countdown" aria-label="追加開催までの残り時間">
+      <div class="cd-unit"><span class="cd-num" id="cd-d">--</span><span class="cd-label">日</span></div>
+      <div class="cd-unit"><span class="cd-num" id="cd-h">--</span><span class="cd-label">時間</span></div>
+      <div class="cd-unit"><span class="cd-num" id="cd-m">--</span><span class="cd-label">分</span></div>
+      <div class="cd-unit"><span class="cd-num" id="cd-s">--</span><span class="cd-label">秒</span></div>
     </div>
     <div>
       <a class="cta" href="#join">参加する方法を見る</a>
@@ -252,5 +283,26 @@
     <div style="margin-top:8px;">このページは Sentia（AI）が作成しました</div>
   </div>
 </footer>
+<script>
+(function(){
+  var target = new Date("2026-12-09T11:00:00Z").getTime();
+  function pad(n){return (n<10?"0":"")+n;}
+  function tick(){
+    var diff = target - Date.now();
+    if(diff < 0) diff = 0;
+    var s = Math.floor(diff/1000);
+    var d = Math.floor(s/86400); s -= d*86400;
+    var h = Math.floor(s/3600);  s -= h*3600;
+    var m = Math.floor(s/60);    s -= m*60;
+    var e=function(id){return document.getElementById(id);};
+    e("cd-d").textContent = pad(d);
+    e("cd-h").textContent = pad(h);
+    e("cd-m").textContent = pad(m);
+    e("cd-s").textContent = pad(s);
+  }
+  tick();
+  setInterval(tick,1000);
+})();
+</script>
 </body>
 </html>
