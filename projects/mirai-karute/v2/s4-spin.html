@@ -1,0 +1,561 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-visual"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>ミライカルテ｜資産1,000万円への学びと実践</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070d19; --ink:#f4f2e9; --muted:#a5cbd3;
+  --gold:#eac77e; --teal:#8bbdb9; --orange:#e0813c;
+  --card:linear-gradient(140deg,#202b3c,#121e30); --line:#354156;
+  --field:rgba(255,255,255,0.05);
+  --radius:15px; --shadow:0 12px 32px rgba(0,0,0,0.25);
+}
+*{box-sizing:border-box}
+html{font:16px "Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);min-height:100vh;-webkit-text-size-adjust:100%}
+p,h1,h2,ol,ul,table{margin:0}
+p,li{line-height:1.7}
+button{font:inherit;cursor:pointer}
+button:disabled{cursor:default;opacity:.4}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+h1,h2,.sub{font-family:"Noto Serif JP",serif;font-weight:700}
+
+.stage{max-width:480px;margin:0 auto;min-height:100vh;min-height:100svh;
+  display:flex;align-items:stretch}
+
+/* ===== app shell (warm navy, full-bleed on mobile) ===== */
+.app{position:relative;flex:1;display:grid;grid-template-rows:auto 1fr auto;
+  overflow:hidden;isolation:isolate;transition:background .6s ease}
+.app.hero{background:
+  radial-gradient(120% 80% at 50% 0%,rgba(139,189,185,.10),transparent 55%),
+  radial-gradient(130% 95% at 50% 112%,rgba(234,199,126,.10),transparent 60%),
+  #070d19}
+
+#sceneimg{position:absolute;inset:0;z-index:0;pointer-events:none;background-size:cover;background-position:center;opacity:0;transition:opacity .8s ease}
+#scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(7,13,25,.30) 0%,rgba(7,13,25,.55) 48%,rgba(7,13,25,.86) 100%)}
+header,footer{position:relative;z-index:2}
+#screen{z-index:2}
+.scenetext{opacity:1;transition:opacity 1.25s ease}
+/* header */
+header{padding:12px 16px 9px;display:grid;gap:7px}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.brand b{font-family:"Noto Serif JP",serif;font-weight:700;letter-spacing:.02em;font-size:1.02rem;white-space:nowrap}
+.brand small{color:var(--muted);font-size:.72rem;letter-spacing:.04em}
+.prog{display:flex;align-items:center;gap:11px}
+.prog .num{font-variant-numeric:tabular-nums;font-weight:700;font-size:.8rem;color:var(--gold);min-width:52px}
+.bar{height:3px;flex:1;background:rgba(255,255,255,0.08);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;border-radius:99px;
+  background:var(--gold);transition:width .4s ease-out}
+.tag{color:var(--teal);font-weight:700;font-size:.78rem;letter-spacing:.06em}
+
+/* screen */
+#screen{position:relative;padding:18px 16px;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;
+  opacity:1;transition:opacity 1.25s ease}
+#screen h1{font-size:clamp(1.22rem,5.4vw,1.5rem);line-height:1.4;color:var(--ink)}
+#screen h1.hfit{font-size:clamp(1.05rem,5.0vw,1.5rem)}
+/* P6 見出し専用: 2文字名(最長ケース)で1行目が375pxのコンテンツ幅343pxに収まるよう縮小（19全角換算×4.6vw≒328px） */
+#screen h1.h6{font-size:clamp(1.0rem,4.6vw,1.2rem)}
+#screen h2{font-size:1.06rem;line-height:1.5;margin-top:2px}
+#screen p{margin-top:12px;color:var(--ink)}
+.lead{color:var(--muted)!important}
+.sub{font-size:1.12rem;line-height:1.65;color:var(--ink)}
+.fine{font-size:.82rem;color:var(--muted)!important;line-height:1.65}
+.date{font-size:.82rem;color:var(--teal);font-weight:500;letter-spacing:.02em}
+.chip{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.06em;color:var(--gold);
+  border:1px solid rgba(234,199,126,.5);background:rgba(234,199,126,.12);padding:3px 11px;border-radius:99px}
+.chip.type{font-size:.86rem;padding:6px 14px}
+.gold{color:var(--gold);font-weight:700}
+.em{color:var(--orange);font-weight:700}
+/* ONE subtle CSS-only glow pulse on the accent element of hero screens */
+.app.hero .gold{animation:glowPulse 3.6s ease-in-out infinite}
+
+/* boxes / grids (C1 card surfaces) */
+.box{display:grid;gap:6px;border:1px solid var(--line);background:var(--card);
+  padding:14px;border-radius:var(--radius);margin-top:12px;box-shadow:var(--shadow)}
+.box h3{font-size:.82rem;color:var(--muted);font-weight:700;letter-spacing:.03em}
+.box p{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:12px}
+.grid .box{margin-top:0}
+.grid .box strong{font-size:clamp(1.05rem,4.6vw,1.3rem);overflow-wrap:anywhere}
+ol.tasks{padding-left:1.2em;margin-top:12px;display:grid;gap:8px}
+ul.dots{padding-left:1.2em;margin-top:10px;display:grid;gap:7px}
+
+/* forms */
+.field{display:grid;gap:6px;margin-top:12px}
+.field>label{font-size:.86rem;font-weight:700;color:var(--muted)}
+.field .hint{font-size:.74rem;color:var(--muted);line-height:1.5}
+.field input,.field select,.field textarea{width:100%;min-width:0;border:1px solid var(--line);
+  border-radius:12px;height:48px;padding:9px 12px;background:var(--field);color:var(--ink);
+  font:inherit;font-size:.96rem}
+.field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 18px) 21px,calc(100% - 13px) 21px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.field textarea{height:auto;min-height:78px;max-height:150px;resize:vertical;line-height:1.6}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);outline:none}
+.unit{position:relative;min-width:0}
+.unit input{padding-right:48px!important}
+.unit span{position:absolute;right:12px;top:15px;font-size:.82rem;color:var(--muted);pointer-events:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+/* 2カラムのラベル行を共有し、ラベル行数の違いで入力欄が上下にズレないようにする（subgrid） */
+.row2>.field{display:grid;grid-template-rows:subgrid;grid-row:span 3}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.opt{min-height:44px;display:flex;gap:7px;align-items:center;border:1px solid var(--line);
+  border-radius:12px;padding:7px 13px;cursor:pointer;font-size:.88rem;background:var(--field);color:var(--ink);
+  transition:transform .15s ease,background .2s ease,border-color .2s ease}
+.opt:active{transform:scale(.96)}
+.opt:has(:checked){background:rgba(139,189,185,.14);border-color:var(--teal)}
+.opt input{accent-color:var(--teal);margin:0}
+/* ===== step 12/13 (TOP付近) 一回り小さく・スペースを有効活用 ===== */
+.scenetext.s1213 .opt{min-height:40px;padding:6px 11px;font-size:.8rem;gap:6px}
+.scenetext.s1213 .field>label{font-size:.8rem}
+.scenetext.s1213 .field{gap:5px;margin-top:10px}
+.scenetext.s1213 .opts{gap:7px;margin-top:8px}
+@media (max-width:480px){.scenetext.s1213 .field>label{font-size:.78rem}.scenetext.s1213 .opt{font-size:.78rem}}
+/* 改行を自然に（375px対策・ステップ12/13のみ） */
+.scenetext.s1213 h1{text-wrap:pretty;line-break:normal;word-break:normal;font-size:clamp(1.12rem,4.9vw,1.4rem);line-height:1.5}
+.scenetext.s1213 .field>label{text-wrap:pretty;line-break:normal;word-break:normal;line-height:1.6}
+.scenetext.s1213 .opt{white-space:nowrap}
+@media (max-width:380px){.scenetext.s1213 .opt{padding:6px 10px;font-size:.76rem;gap:5px}}
+.note{font-size:.82rem;color:var(--muted);margin-top:14px;line-height:1.6}
+/* 回答後の解説（13） */
+.explain{font-size:.8rem;line-height:1.6;margin-top:8px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--field)}
+.explain.ok{border-color:var(--teal);color:var(--ink)}
+.explain.no{border-color:var(--orange);color:var(--ink)}
+.explain.uk{color:var(--muted)}
+.explain b{font-weight:700}
+
+/* tables */
+table{border-collapse:collapse;table-layout:fixed;width:100%;margin-top:12px;font-variant-numeric:tabular-nums}
+th,td{font-size:clamp(.74rem,3.2vw,.92rem);padding:10px 5px;border-bottom:1px solid var(--line);text-align:right;overflow-wrap:anywhere}
+th:first-child,td:first-child{text-align:left}
+thead th{color:var(--muted);font-weight:700}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+td.hi{color:var(--teal);font-weight:700}
+
+/* segmented control + chart (07) */
+.seg{display:flex;gap:8px;margin-top:14px}
+.seg button{flex:1;min-height:40px;border:1px solid var(--line);background:var(--field);color:var(--ink);
+  border-radius:12px;font-weight:700;font-size:.86rem;transition:background .2s ease,border-color .2s ease}
+.seg button[aria-pressed="true"]{background:rgba(139,189,185,.16);border-color:var(--teal);color:var(--teal)}
+.chart{margin-top:14px;display:grid;gap:11px}
+.bar-row{display:grid;grid-template-columns:74px 1fr auto;gap:9px;align-items:center}
+.bar-row .lab{font-size:.78rem;color:var(--muted)}
+.bar-track{height:15px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;transition:width .5s ease}
+.bar-fill.jp{background:var(--teal)}
+.bar-fill.btc{background:var(--gold)}
+.bar-val{font-size:.82rem;font-weight:700;font-variant-numeric:tabular-nums;min-width:78px;text-align:right}
+.chartmeta{font-size:.78rem;color:var(--muted);margin-top:2px}
+
+/* collapsible */
+details{border:1px solid var(--line);border-radius:var(--radius);margin-top:14px;background:var(--card);overflow:hidden}
+details>summary{cursor:pointer;padding:14px 16px;font-weight:700;font-size:.9rem;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--ink)}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"▾";color:var(--muted)}
+details[open]>summary::after{content:"▴"}
+details .body{padding:0 16px 14px}
+
+/* video placeholder */
+.video{margin-top:12px;border-radius:var(--radius);border:1px solid var(--line);
+  background:linear-gradient(160deg,rgba(139,189,185,.10),rgba(255,255,255,.03));color:var(--ink);padding:16px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.video .play{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(139,189,185,.16);border:1px solid rgba(139,189,185,.45);color:var(--teal);font-size:1.4rem;margin-bottom:14px}
+.video .t{font-family:"Noto Serif JP",serif;font-weight:700;line-height:1.55}
+.video .s{color:var(--muted);font-size:.9rem;margin-top:7px}
+.video .dur{margin-top:13px;font-size:.82rem;color:var(--muted)}
+
+/* footer */
+footer{padding:8px 16px 14px;background:rgba(255,255,255,0.03);
+  border-top:1px solid var(--line);display:grid;gap:7px}
+#msg{min-height:20px;color:var(--orange);font-size:.8rem;line-height:1.3}
+.nav{display:grid;grid-template-columns:auto 1fr;gap:10px;min-width:0}
+.btn{border:1px solid #455269;border-radius:12px;background:#202c42;color:#eac77e;font-weight:700;
+  padding:12px 14px;min-height:48px;font-size:.9rem;transition:transform .15s ease,background .2s ease,border-color .2s ease}
+.btn:active{transform:scale(.96)}
+.btn.primary{background:var(--gold);color:#070d19;border-color:transparent;width:100%;
+  box-shadow:0 10px 26px rgba(234,199,126,.28);line-height:1.4;text-wrap:pretty}
+.btn.yes{background:var(--gold);color:#070d19;border-color:transparent;font-size:1.05rem;letter-spacing:.2em}
+
+@media (max-width:480px){#screen p{margin-top:10px}.sub{font-size:1.04rem}.fine{font-size:.8rem}.note{margin-top:10px}}
+@media (max-width:360px){.row2{grid-template-columns:1fr}.brand small{display:none}}
+@keyframes glowPulse{0%,100%{text-shadow:0 0 8px rgba(234,199,126,.30)}50%{text-shadow:0 0 20px rgba(234,199,126,.65)}}
+/* ===== micro-interactions (静かに・上品に) ===== */
+.skel{position:absolute;inset:0;z-index:6;background:transparent;padding:18px 16px;
+  display:grid;gap:14px;align-content:start;opacity:1;transition:opacity .25s ease}
+.skel.hide{opacity:0}
+.skel-line,.skel-box{display:block;border-radius:10px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.10),rgba(255,255,255,.04));background-size:200% 100%;animation:shimmer 1.2s ease-in-out infinite}
+.skel-line{height:18px}
+.skel-line.w90{width:90%}.skel-line.w80{width:80%}.skel-line.w70{width:70%}.skel-line.w60{width:60%}
+.skel-box{height:96px;border-radius:15px}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+#toast{position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-150%);
+  max-width:440px;width:calc(100% - 32px);background:linear-gradient(140deg,#202b3c,#121e30);
+  border:1px solid var(--teal);color:var(--ink);border-radius:12px;padding:11px 16px;
+  font-size:.86rem;font-weight:700;letter-spacing:.02em;box-shadow:0 12px 32px rgba(0,0,0,.35);
+  opacity:0;transition:transform .35s ease,opacity .35s ease;z-index:50;pointer-events:none;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+@keyframes shake{0%,100%{transform:translateX(0)}15%{transform:translateX(-8px)}30%{transform:translateX(8px)}45%{transform:translateX(-6px)}60%{transform:translateX(6px)}75%{transform:translateX(-3px)}90%{transform:translateX(3px)}}
+.shake{animation:shake .3s ease}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="stage"><main class="app" id="app">
+  <div id="sceneimg" aria-hidden="true"></div>
+  <div id="scrim" aria-hidden="true"></div>
+  <header>
+    <div class="brand"><b>ミライカルテ</b><small>未来への備えを、今日から。</small></div>
+    <div class="prog"><span class="num" id="pnum">01 / 17</span><span class="bar"><i id="pbar"></i></span></div>
+    <div class="tag" id="ptag">カルテ作成開始</div>
+  </header>
+  <div id="screen" tabindex="0"></div>
+  <footer>
+    <div id="msg" aria-live="polite"></div>
+    <nav class="nav" aria-label="画面の移動">
+      <button class="btn" id="back">前へ</button>
+      <button class="btn primary" id="next">次へ</button>
+    </nav>
+  </footer>
+</main></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+/* ===== fictional data (ユウさんの例) ===== */
+const state={
+  name:'ユウ',age:36,gender:'男性',region:'大阪府',home:'家族と同居',work:'個人事業主',
+  personal:35,household:50,living:30,loan:5,
+  cash:250,stock:150,crypto:0,other:0,save:8,
+  goal:1000,purpose:'家族と仕事の時間を選べる余裕',years:'5年後',
+  life:'収入の波に備え、家族と過ごす',
+  why:'事業の収入の波に備えて、家族を安心させたい',
+  worry:'新しい金融を理解できず、判断を先送りしそう',
+  action:'今日から学び、比較する基準を持つこと',
+  interests:['DeFi','実物資産のトークン化'],ai:'まだ使っていない',
+  quiz:{q1:'',q2:'',q3:'',q4:'',q5:'',q6:''}
+};
+const assetKeys=['cash','stock','crypto','other'];
+const wan=n=>Number(n).toLocaleString('ja-JP')+'万円';
+const today=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',dateStyle:'long'}).format(new Date());
+const es=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const total=()=>assetKeys.reduce((a,k)=>a+(+state[k]||0),0);
+const save=()=>+state.save||0;
+const purposeShort=()=>String(state.purpose).replace(/余裕$/,'');
+/* 目標に必要な計算上の年率（月利を年率換算）。元本・積立・期間から逆算。 */
+function neededRate(P,monthly,months,target){
+  if(P+monthly*months>=target) return 0;
+  const f=i=>{const g=Math.pow(1+i,months);return P*g+(i===0?monthly*months:monthly*(g-1)/i)-target;};
+  let lo=0,hi=1;
+  for(let k=0;k<90;k++){const mid=(lo+hi)/2;if(f(mid)>0)hi=mid;else lo=mid;}
+  return ((lo+hi)/2)*12*100;
+}
+/* 08の将来グラフ：初期0円・毎月積立・月末。預金0.1％／BTC例5％／下落−10％を同じ式から生成（slide14） */
+function fv(m,i,n){return i===0?m*n:m*(Math.pow(1+i,n)-1)/i;}
+function futureChart(){
+  const m=save(),N=84,W=320,H=170,padL=34,padR=8,padT=10,padB=24;
+  const series=[{name:'預金 仮定0.1％',i:0.001/12,color:'#8bbdb9'},{name:'BTC例 仮定5％',i:0.05/12,color:'#eac77e'},{name:'下落条件 −10％',i:-0.10/12,color:'#e0813c'}];
+  const maxV=Math.max.apply(null,series.map(s=>fv(m,s.i,N)).concat([1]));
+  const X=n=>padL+(n/N)*(W-padL-padR), Y=v=>H-padB-(v/maxV)*(H-padT-padB);
+  const grid=[0,0.25,0.5,0.75,1].map(f=>{const v=maxV*f;return `<line x1="${padL}" y1="${Y(v).toFixed(1)}" x2="${W-padR}" y2="${Y(v).toFixed(1)}" stroke="rgba(255,255,255,.08)"/><text x="${padL-4}" y="${(Y(v)+3).toFixed(1)}" fill="#a5cbd3" font-size="8" text-anchor="end">${Math.round(v)}</text>`;}).join('');
+  const xlab=[[0,'0'],[36,'3年'],[60,'5年'],[84,'7年']].map(a=>`<text x="${X(a[0]).toFixed(1)}" y="${H-8}" fill="#a5cbd3" font-size="8" text-anchor="middle">${a[1]}</text>`).join('');
+  const lines=series.map(s=>{let pts=[];for(let n=0;n<=N;n+=2){pts.push(X(n).toFixed(1)+','+Y(fv(m,s.i,n)).toFixed(1));}return `<path d="M${pts.join(' L')}" fill="none" stroke="${s.color}" stroke-width="2"/>`;}).join('');
+  const legend=series.map(s=>`<span style="display:inline-flex;align-items:center;gap:5px;margin-right:12px"><i style="width:12px;height:3px;border-radius:2px;background:${s.color};display:inline-block"></i>${s.name}</span>`).join('');
+  return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" width="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="将来の上昇・下落条件の比較グラフ">${grid}${lines}${xlab}</svg><p class="chartmeta">${legend}</p></div>`;
+}
+
+const SCENE_IMG={"top": "images/scene1.jpg", "personal": "images/scene2.jpg", "newmoney": "images/scene3.jpg", "income": "images/scene4.jpg", "assets": "images/scene5.jpg", "r61": "images/scene6.jpg", "cmp61": "images/scene7.jpg", "fut61": "images/scene8.jpg", "future": "images/scene10.jpg", "why": "images/scene11.jpg", "gap": "images/scene12.jpg", "learn": "images/scene13.jpg", "quiz": "images/scene14.jpg", "carte": "images/scene15.jpg", "tutorial": "images/scene16.jpg", "commit": "images/scene17.jpg", "start": "images/scene18.jpg"};
+
+/* ===== 07 過去比較データ（FRED CBBTCUSD・DEXJPUS。評価日2026-10-30。表と同一データ） ===== */
+const PAST={
+  '3':{label:'3年間',months:36,start:'2023/11',jp:288.0,btc:317.1},
+  '5':{label:'5年間',months:60,start:'2021/11',jp:480.0,btc:958.6},
+  '7':{label:'7年間',months:84,start:'2019/11',jp:672.0,btc:2430.9}
+};
+let chartPeriod='7';
+
+/* ===== screens ===== */
+const S={};
+S.top={prog:1,tag:'カルテ作成開始',hero:'cosmic',cta:'私に合う1,000万円への学びをつくる',
+ body:()=>`<p class="date"><span class="chip">ミライテラシー</span></p>
+ <h1>資産<span class="gold">1,000万円</span>への学びと実践</h1>
+ <p class="sub">金融の基礎、暗号資産、DeFi、<br>実物資産のトークン化。<br>あなたがまだ知らない金融を、<br>あなたに必要な学びへ。</p>
+ <p class="fine">ミライテラシーが、ここから資産1,000万円を目指すための<br>最初の3か月の学びと実行を組み立てます。</p>`};
+
+S.personal={prog:2,tag:'カルテの記入',cta:'カルテを作成して、現在地の確認へ',
+ body:()=>`<h1>まずは、あなたのことを<br>教えてください。</h1>
+ <div class="row2">
+   <div class="field"><label>現在の年齢</label><select data-key="age">${Array.from({length:82},(_,i)=>18+i).map(v=>`<option${v===state.age?' selected':''}>${v}歳</option>`).join('')}</select></div>
+   <div class="field"><label>性別</label><select data-key="gender">${['男性','女性','回答を控える'].map(v=>`<option${v===state.gender?' selected':''}>${v}</option>`).join('')}</select></div>
+ </div>
+ <div class="row2">
+   <div class="field"><label>お住まいの地域</label><select data-key="region">${['北海道','青森県','岩手県','宮城県','秋田県','山形県','福島県','茨城県','栃木県','群馬県','埼玉県','千葉県','東京都','神奈川県','新潟県','富山県','石川県','福井県','山梨県','長野県','岐阜県','静岡県','愛知県','三重県','滋賀県','京都府','大阪府','兵庫県','奈良県','和歌山県','鳥取県','島根県','岡山県','広島県','山口県','徳島県','香川県','愛媛県','高知県','福岡県','佐賀県','長崎県','熊本県','大分県','宮崎県','鹿児島県','沖縄県','回答を控える'].map(v=>`<option${v===state.region?' selected':''}>${v}</option>`).join('')}</select></div>
+   <div class="field"><label>世帯構成</label><select data-key="home">${['家族と同居','一人暮らし'].map(v=>`<option${v===state.home?' selected':''}>${v}</option>`).join('')}</select></div>
+ </div>
+ <div class="row2">
+   <div class="field"><label>現在の働き方</label><select data-key="work">${['個人事業主','会社員','フリーター','学生'].map(v=>`<option${v===state.work?' selected':''}>${v}</option>`).join('')}</select></div>
+   <div class="field"><label>ニックネーム</label><input data-key="name" maxlength="24" value="${es(state.name)}"></div>
+ </div>`};
+
+S.newmoney={prog:3,tag:'新しいお金と新しい金融について',cta:'現在地を確認して、カルテを進める',
+ body:()=>`<h1>金融が変わる今、あなたの選択肢も変わります。</h1>
+ <p class="sub">いま知ることが、<br>これから選べる準備になる。</p>
+ <p>暗号資産やステーブルコイン、DeFiなどを理解し、日常や資産形成への活用を考えること。このカルテでは、その学びと実践を「<span class="em">金融DX</span>」と呼びます。</p>
+ <p class="fine">知らないままでは、活用できる機会なのか判断できません。まず自分の現在地を確かめます。</p>`};
+
+S.income={prog:4,tag:'課題を把握するための現在地',cta:'金融資産を確認する',
+ body:()=>`<h1 class="hfit">毎月のお金の流れを整理しましょう。</h1>
+ <div class="row2">
+   <div class="field"><label>本人の手取り月収</label><div class="unit"><input data-key="personal" inputmode="decimal" maxlength="9" value="${es(state.personal)}"><span>万円</span></div></div>
+   <div class="field"><label>世帯の手取り月収</label><div class="unit"><input data-key="household" inputmode="decimal" maxlength="9" value="${es(state.household)}"><span>万円</span></div></div>
+ </div>
+ <div class="row2">
+   <div class="field"><label>月間生活費（返済・積立を除く）</label><div class="unit"><input data-key="living" inputmode="decimal" maxlength="9" value="${es(state.living)}"><span>万円</span></div></div>
+   <div class="field"><label>借入の毎月返済額</label><div class="unit"><input data-key="loan" inputmode="decimal" maxlength="9" value="${es(state.loan)}"><span>万円</span></div></div>
+ </div>
+ <p class="note">世帯の手取りは本人分を含みます。<br>概算・範囲・不明でも入力できます。</p>`};
+
+S.assets={prog:5,tag:'ここから1,000万円への現在地',cta:'1,000万円への現在地を確認する',
+ body:()=>`<h1>資産1,000万円に向けた現在地を確認します。</h1>
+ <div class="row2">
+   <div class="field"><label>現預金</label><div class="unit"><input data-key="cash" inputmode="decimal" maxlength="9" value="${es(state.cash)}"><span>万円</span></div></div>
+   <div class="field"><label>株式・投信</label><div class="unit"><input data-key="stock" inputmode="decimal" maxlength="9" value="${es(state.stock)}"><span>万円</span></div></div>
+ </div>
+ <div class="row2">
+   <div class="field"><label>暗号資産</label><div class="unit"><input data-key="crypto" inputmode="decimal" maxlength="9" value="${es(state.crypto)}"><span>万円</span></div></div>
+   <div class="field"><label>その他の資産</label><div class="unit"><input data-key="other" inputmode="decimal" maxlength="9" value="${es(state.other)}"><span>万円</span></div></div>
+ </div>
+ <div class="grid">
+   <div class="box"><h3>金融資産の合計（自動計算）</h3><strong id="sum" class="gold">${wan(total())}</strong></div>
+   <div class="field"><label>毎月積み立てられる額</label><div class="unit"><input data-key="save" inputmode="decimal" maxlength="9" value="${es(state.save)}"><span>万円</span></div><div class="hint">現実的に継続可能な額</div></div>
+ </div>`,
+ oninput:()=>{const el=document.getElementById('sum');if(el)el.textContent=wan(total());scheduleCalcToast();}};
+
+S.r61={prog:6,tag:'現在地から考える課題について',cta:'暗号資産を計画に取り入れた例を見る',
+ body:()=>`<h1 class="h6">${es(state.name)}さん。<br>金融DXを取り入れる力を育てていきましょう。</h1>
+ <p class="date">${today}現在</p>
+ <p class="sub">金融資産<span class="gold">${wan(total())}</span>。毎月の積立可能額は${wan(save())}。</p>
+ <div class="box"><h3>これから確認する、三つの課題</h3>
+   <ol class="tasks"><li>原資づくりと収入機会</li><li>資産配分の考え方</li><li>暗号資産・DeFiを、計画に取り入れる</li></ol></div>`};
+
+S.cmp61={prog:7,tag:'例：暗号資産を計画に取り入れた場合',cta:'月次の推移をグラフで確認する',
+ body:()=>{const d=PAST[chartPeriod];const mx=Math.max(d.jp,d.btc);
+   return `<h1>例：暗号資産を計画に<br>取り入れた場合</h1>
+ <p class="lead">毎月${wan(save())}を、過去にBTCとして積み立てていた場合。</p>
+ <div class="seg" role="group" aria-label="期間の切り替え">
+   ${['3','5','7'].map(p=>`<button type="button" data-period="${p}" aria-pressed="${p===chartPeriod}">${p}年</button>`).join('')}
+ </div>
+ <div class="chart" aria-label="円積立とBTC評価額の比較">
+   <div class="bar-row"><span class="lab">円積立</span><span class="bar-track"><span class="bar-fill jp" style="width:${(d.jp/mx*100).toFixed(1)}%"></span></span><span class="bar-val">${d.jp.toFixed(1)}万円</span></div>
+   <div class="bar-row"><span class="lab">BTC評価額</span><span class="bar-track"><span class="bar-fill btc" style="width:${(d.btc/mx*100).toFixed(1)}%"></span></span><span class="bar-val">${d.btc.toLocaleString('ja-JP',{minimumFractionDigits:1})}万円</span></div>
+   <p class="chartmeta">${d.label}（${d.start}〜2026/10・${d.months}か月）／ 元本 ${d.jp.toFixed(1)}万円 ／ 評価日 2026-10-30</p>
+ </div>
+ <table aria-label="過去の積立比較"><thead><tr><th scope="col">過去の期間</th><th scope="col">利息0の円積立</th><th scope="col">BTCの過去評価額</th></tr></thead>
+ <tbody>
+   <tr><th scope="row">3年間</th><td>288.0万円</td><td class="hi">317.1万円</td></tr>
+   <tr><th scope="row">5年間</th><td>480.0万円</td><td class="hi">958.6万円</td></tr>
+   <tr><th scope="row">7年間</th><td>672.0万円</td><td class="hi">2,430.9万円</td></tr>
+ </tbody></table>
+ <p class="sub">過去データでも、BTC（ビットコイン）の積み立てだけでも、資産を増やすことができる。</p>
+ <p class="fine">FRED CBBTCUSD・DEXJPUS。2019/11〜2026/10、評価日2026-10-30。税・費用なし。過去結果は将来成果を示しません。</p>`}};
+
+S.fut61={prog:8,tag:'暗号資産を計画に取り入れなかった場合との比較',cta:'目標と、叶えたい未来を考える',
+ body:()=>`<h1>暗号資産を計画に<br>取り入れなかった場合との比較</h1>
+ <p class="lead">同じ積立額で、現状の姿と金融DXを取り入れた未来の姿の差を確かめてみましょう。</p>
+ <p class="fine">毎月${wan(save())}、初期元本0円、月末積立。<br>預金：仮定年0.1％　BTC積立例：仮定年5％</p>
+ <table aria-label="将来の比較"><thead><tr><th scope="col">期間</th><th scope="col">預金0.1％</th><th scope="col">BTC例5％</th><th scope="col">新規積立の不足</th></tr></thead>
+ <tbody>
+   <tr><th scope="row">3年後</th><td>288.4万円</td><td class="hi">310.0万円</td><td>690.0万円</td></tr>
+   <tr><th scope="row">5年後</th><td>481.2万円</td><td class="hi">544.0万円</td><td>456.0万円</td></tr>
+   <tr><th scope="row">7年後</th><td>674.3万円</td><td class="hi">802.6万円</td><td>197.4万円</td></tr>
+ </tbody></table>
+ <p class="sub">仮定年率の差は4.9％。この差を埋める力を育てます。</p>
+ ${futureChart()}
+ <p class="fine">将来は上昇と下落の条件を比較しています。年率は学習用仮定で、一定率の線は実際の価格経路や損失の下限を示しません。税・費用なし。</p>
+ <details><summary>同じ条件での残高と目標との差（詳細）</summary><div class="body">
+   <p class="fine">初期元本0円、毎月${wan(save())}、月末積立。単位：万円。税・費用なし。月利＝仮定年率÷12。年5％はBTCの将来予測ではありません。</p>
+   <table aria-label="詳細比較表"><thead><tr><th scope="col">期間</th><th scope="col">積立元本</th><th scope="col">預金0.1％</th><th scope="col">BTC例5％</th><th scope="col">残高の差</th><th scope="col">目標との差</th></tr></thead>
+   <tbody>
+     <tr><th scope="row">3年</th><td>288万円</td><td>288.4万円</td><td class="hi">310.0万円</td><td>21.6万円</td><td>690.0万円</td></tr>
+     <tr><th scope="row">5年</th><td>480万円</td><td>481.2万円</td><td class="hi">544.0万円</td><td>62.9万円</td><td>456.0万円</td></tr>
+     <tr><th scope="row">7年</th><td>672万円</td><td>674.3万円</td><td class="hi">802.6万円</td><td>128.3万円</td><td>197.4万円</td></tr>
+   </tbody></table>
+   <p class="fine">残高の差は「利回りだけの比較結果」。ミライテラシーで学ぶことで、この金利差を埋めるところからはじめ、誰にとっても1,000万円までの差額も超えて資産を形成するための学びと活用方法を提供します。</p>
+ </div></details>
+ <p class="fine">預金の金利と、BTCの価格変動による運用成果を分けて比較しています。税・費用なし。BTCの将来予測ではありません。</p>`};
+
+S.future={prog:9,tag:'未来の姿を具体化',cta:'目標資産額と未来の姿をカルテに同期する',
+ body:()=>`<h1>目標の資産で、<br>どんな未来を選びたいですか？</h1>
+ <div class="row2">
+   <div class="field"><label>目標とする資産額</label><div class="unit"><input data-key="goal" inputmode="numeric" maxlength="6" value="${es(state.goal)}"><span>万円</span></div></div>
+   <div class="field"><label>最も大切にしたい目的</label><select data-key="purpose">${['家族と仕事の時間を選べる余裕','事業の収入の安定','自己の成長と学習','資産の自由な運用'].map(v=>`<option${v===state.purpose?' selected':''}>${v}</option>`).join('')}</select></div>
+ </div>
+ <div class="row2">
+   <div class="field"><label>1,000万円を目指す期限</label><select data-key="years">${['1年後','3年後','5年後','7年後','10年後'].map(v=>`<option${v===state.years?' selected':''}>${v}</option>`).join('')}</select></div>
+   <div class="field"><label>そのとき、どんな暮らしをしたいですか？</label><input data-key="life" value="${es(state.life)}"></div>
+ </div>
+ <p class="note">資産額：1,000万円〜1億円。期限：1年後・3年後・5年後等から選択。</p>`};
+
+S.why={prog:10,tag:'行動理由を言葉にする',cta:'未来への行動理由をカルテに同期する',
+ body:()=>`<h1>その未来に向けて、<br>行動する理由は何ですか？</h1>
+ <div class="field"><label>この目標を大切にしたい理由は？</label><textarea data-key="why" maxlength="180">${es(state.why)}</textarea></div>
+ <div class="field"><label>今の状況が続くと、何が一番気になりますか？</label><textarea data-key="worry" maxlength="180">${es(state.worry)}</textarea></div>
+ <div class="field"><label>実現させるために必要なことは何だと考えますか？</label><textarea data-key="action" maxlength="180">${es(state.action)}</textarea></div>`};
+
+S.gap={prog:11,tag:'目標との差を確認',cta:'目標と未来を実現するための学びをつくる',
+ body:()=>{
+   const months={'1年後':12,'3年後':36,'5年後':60,'7年後':84,'10年後':120}[state.years]||60;
+   const P=total(),m=save(),goal=+state.goal||0;
+   const proj=P+m*months, gap=Math.max(0,goal-proj);
+   const rate=neededRate(P,m,months,goal);
+   return `<h1>${es(state.name)}さんの未来に向けて、<br>いま整理すべきことがあります。</h1>
+   <div class="box"><h3>まず${wan(goal)}を、${es(state.years)}に目指す場合</h3>
+     <p>運用損益0の仮定：${wan(P)}＋月${wan(m)}×${months}か月＝${wan(proj)}。</p>
+     <p class="sub">${gap>0?`目標との差は<span class="gold">${wan(gap)}</span>。`:'目標には<span class="gold">到達済み</span>です。'}</p>
+     <p class="fine">計算上の必要年率：${rate<=0?'0％で到達':'約'+rate.toFixed(2)+'％'}（目標から逆算した条件。この年率を必ず獲得できる商品があるという意味ではありません）。</p></div>
+   <p>原資と収入機会、資産配分、金融DXを見極める力。この課題を整理し、${es(purposeShort())}未来へ。</p>
+   <p class="fine">ミライテラシーで、目標に必要な年率や差額を理解し、積立額・期間・活用方法を比較する力を学びます。いま知らなくても、あなたの現在地から始められます。</p>`}};
+
+S.learn={prog:12,cls:'s1213',tag:'未来に必要な学びをつくる',cta:'基礎理解を確認する',
+ body:()=>{const io=['金融基礎','暗号資産','DeFi','実物資産のトークン化','AIによる情報収集'];
+   return `<h1>これからの金融で、何を深く知りたいですか？</h1>
+   <div class="field"><label>深く知りたいテーマを選んでください。</label>
+     <div class="opts">${io.map(v=>`<label class="opt"><input type="checkbox" data-multi="interests" value="${v}"${state.interests.includes(v)?' checked':''}>${v}</label>`).join('')}</div></div>
+   <div class="field"><label>現在、AIを情報収集や学習に使っていますか？</label>
+     <div class="opts">${['まだ使っていない','時々使う','日常的に使う'].map(v=>`<label class="opt"><input type="radio" data-key="ai" name="ai"${v===state.ai?' checked':''}>${v}</label>`).join('')}</div></div>`}};
+
+/* 13：6問（同じステップ内）。正答マークは回答後の解説で表示。正答・誤答・わからないを別保存。 */
+const QUIZ=[
+  ['q1','金融① 手取り収入を、そのまま全額投資に回せますか？',['生活費・返済等を先に考える','全額を使える','わからない'],'生活費・返済等を先に考える'],
+  ['q2','金融② 複数の資産を持てば、元本割れはなくなりますか？',['なくなる','なくなるとは限らない','わからない'],'なくなるとは限らない'],
+  ['q3','暗号資産① 自分で鍵を管理するウォレットとは何ですか？',['暗号資産取引所で開設した自分の口座','秘密鍵等を自分で管理し、残高確認・送付を行う道具','わからない'],'秘密鍵等を自分で管理し、残高確認・送付を行う道具'],
+  ['q4','暗号資産② 米ドル連動型ステーブルコインとは何ですか？',['米ドルに対する価格の安定を目指すデジタルなトークン','ビットコインと同じ価値があるコイン','わからない'],'米ドルに対する価格の安定を目指すデジタルなトークン'],
+  ['q5','DeFi① DeFiでできることは何ですか？',['対応する仕組みを使い、暗号資産の交換や貸し借りを行う','どの運用でも元本と利息が保証される','銀行口座の全取引を自動で代行する','わからない'],'対応する仕組みを使い、暗号資産の交換や貸し借りを行う'],
+  ['q6','DeFi② DeFiの融資で、正しい説明はどれですか？',['担保や返済条件は仕組みにより異なり、損失や清算もあり得る','すべての融資を無担保で利用できる','担保があれば、損失や清算は起きない','わからない'],'担保や返済条件は仕組みにより異なり、損失や清算もあり得る']
+];
+function quizResult(k,ans,correct){if(!ans)return '';if(ans==='わからない')return 'unknown';return ans===correct?'correct':'wrong';}
+S.quiz={prog:13,cls:'s1213',tag:'基礎理解から教材を選ぶ',cta:'あなた専用のミライカルテと学びを確認する',
+ body:()=>`<h1>いまの理解に合わせて、学ぶ順番を組み立てます。</h1>`+
+   QUIZ.map(([k,t,os,correct])=>{
+     const ans=state.quiz[k];const res=quizResult(k,ans,correct);
+     let ex='';
+     if(res==='correct')ex=`<div class="explain ok">正答です。その理解を土台に次の段階へ進みます。</div>`;
+     else if(res==='wrong')ex=`<div class="explain no">惜しいです。正答は「${es(correct)}」。この点を教材で補強します。</div>`;
+     else if(res==='unknown')ex=`<div class="explain uk">「わからない」を記録しました。学ぶ順番を決める手がかりにします。</div>`;
+     return `<div class="field"><label>${t}</label><div class="opts">${os.map(v=>`<label class="opt"><input type="radio" data-key="${k}" name="${k}"${v===ans?' checked':''}>${v}</label>`).join('')}</div>${ex}</div>`;
+   }).join('')};
+
+S.carte={prog:14,tag:'未来を実現するための具体像',hero:'result',cta:'ミライテラシーを活用する方法を見る',
+ body:()=>{
+   const answered=QUIZ.filter(([k])=>state.quiz[k]).length;
+   const unknown=QUIZ.filter(([k])=>state.quiz[k]==='わからない').length;
+   const correct=QUIZ.filter(([k,t,os,c])=>state.quiz[k]&&state.quiz[k]===c).length;
+   return `<h1>${es(state.name)}さん専用のカルテと、<br>3か月の学びが完成しました。</h1>
+ <p style="margin-top:14px"><span class="chip type">タイプ：金融DX・実践準備タイプ</span></p>
+ <div class="box"><p>金融の基礎を土台に、DeFiとトークン化を学び、自分の資産形成へ取り入れる条件を比較していきましょう。</p></div>
+ <div class="box"><h3>目標</h3><p class="sub">資産<span class="gold">${wan(state.goal)}</span> ／ ${es(state.purpose)}</p></div>
+ <div class="box"><h3>3か月の学び</h3>
+   <ol class="tasks"><li>1か月目：基礎と現在地</li><li>2か月目：DeFi・トークン化</li><li>3か月目：比較と行動計画</li></ol></div>
+ <div class="box"><h3>学ぶ順番（基礎理解の回答から）</h3>
+   <p class="fine">回答${answered}問／正答${correct}問・「わからない」${unknown}問。${unknown>0?'「わからない」を補強する教材を先に配置します。':'理解できている項目は飛ばし、次の段階から始めます。'} 関心：${es(state.interests.join('・'))||'—'}</p></div>
+ <p class="fine">ミライテラシーの学びとSatoshi Visionコミュニティーの伴走。</p>`}};
+
+S.tutorial={prog:15,tag:'ミライテラシーの活用方法を知る',cta:'次へ',
+ body:()=>`<h1>ミライテラシーの<br>活用方法を知る</h1>
+ <p class="lead">ミライテラシーの使い方を、10分で確認しましょう。</p>
+ <div class="video">
+   <div class="play" aria-hidden="true">▶</div>
+   <div class="t">共通チュートリアル動画</div>
+   <div class="s">学びを今日始めるための、最初の10分。</div>
+   <div class="dur">10:00 ／ 再生・一時停止・字幕・再開</div></div>`};
+
+S.commit={prog:16,tag:'未来のためのコミットメント',cta:'YES',
+ body:()=>`<h1>未来を実現するために、<br>今日から学び始めますか？</h1>
+ <div class="box"><h3>${es(state.name)}さんが選んだ未来</h3><p class="sub">「${es(state.life)}」</p></div>
+ <p>これから3か月。ミライテラシーを活用し、必要な学びと実践を始めましょう。</p>`};
+
+S.start={prog:17,tag:'START ミライテラシーWith',hero:'hope',cta:'ミライテラシーを今始める',last:true,
+ body:()=>`<h1>資産1,000万円を目指す、今日を最初の一日に。</h1>
+ <p class="sub">${es(state.name)}さん。<br>目標資産<span class="gold">${wan(state.goal)}</span>と、<br>${es(state.purpose)}へ。</p>
+ <div class="box"><h3>最初の学び</h3><p>はじめの教材（チュートリアル）</p></div>
+ <p class="fine">ミライテラシーWithで、今日、最初の教材へ進みましょう。</p>`};
+
+/* ===== flow: 01〜17 の順番を維持（r62分岐は撤去し17画面固定） ===== */
+const FLOW=['top','personal','newmoney','income','assets','r61','cmp61','fut61',
+  'future','why','gap','learn','quiz','carte','tutorial','commit','start'];
+let cursor=0;
+
+/* ===== engine ===== */
+const $=s=>document.querySelector(s);
+const screen=$('#screen'),next=$('#next'),back=$('#back'),msg=$('#msg'),app=$('#app'),sceneimg=$('#sceneimg');
+let renderToken=0,toastTimer=null,calcToastTimer=null;
+function showToast(text){const t=document.getElementById('toast');if(!t)return;t.textContent=text;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),1500);}
+function scheduleCalcToast(){clearTimeout(calcToastTimer);calcToastTimer=setTimeout(()=>showToast('金融資産の合計を更新しました。'),600);}
+function shakeField(sel){const el=screen.querySelector(sel);if(!el)return;const tg=el.closest('.field')||el;tg.classList.remove('shake');void tg.offsetWidth;tg.classList.add('shake');setTimeout(()=>tg.classList.remove('shake'),320);}
+function render(focus=true){
+  if(cursor>=FLOW.length)cursor=FLOW.length-1;
+  const key=FLOW[cursor],sc=S[key];
+  $('#pnum').textContent=String(cursor+1).padStart(2,'0')+' / '+String(FLOW.length).padStart(2,'0');
+  $('#pbar').style.width=((cursor+1)/FLOW.length*100).toFixed(1)+'%';
+  $('#ptag').textContent=sc.tag;
+  app.classList.toggle('hero',!!sc.hero);
+  app.dataset.hero=sc.hero||'';
+  msg.textContent='';
+  back.disabled=cursor===0;
+  next.textContent=sc.last?(sc.cta||'次へ'):(key==='commit'?'YES':(sc.cta||'次へ'));
+  next.classList.toggle('yes',key==='commit');
+  /* 画像→テキスト 2段階フェード演出 */
+  const token=++renderToken;
+  screen.innerHTML='<div class="scenetext'+(sc.cls?' '+sc.cls:'')+'">'+sc.body()+'</div>';
+  const txt=screen.querySelector('.scenetext');
+  screen.scrollTop=0;
+  if(focus)screen.focus({preventScroll:true});
+  if(key==='carte')showToast('あなた専用のミライカルテが完成しました。');
+  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const img=SCENE_IMG[key]||'';
+  const bg=img?('url("'+img+'")'):'none';
+  if(reduce){
+    sceneimg.style.transition='none';sceneimg.style.backgroundImage=bg;sceneimg.style.opacity=img?'0.22':'0';
+    txt.style.transition='none';txt.style.opacity='1';return;
+  }
+  sceneimg.style.transition='none';sceneimg.style.backgroundImage=bg;sceneimg.style.opacity='0';
+  void sceneimg.offsetWidth;
+  sceneimg.style.transition='opacity .8s ease';sceneimg.style.opacity=img?'0.22':'0';
+  txt.style.transition='none';txt.style.opacity='0';void txt.offsetWidth;
+  const ov=document.createElement('div');
+  ov.className='skel';
+  ov.setAttribute('aria-hidden','true');
+  ov.innerHTML='<span class="skel-line w80"></span><span class="skel-line w60"></span><span class="skel-box"></span><span class="skel-line w90"></span><span class="skel-line w70"></span>';
+  screen.appendChild(ov);
+  setTimeout(()=>{
+    if(token!==renderToken)return;
+    ov.classList.add('hide');
+    setTimeout(()=>{if(ov.parentNode)ov.parentNode.removeChild(ov);},260);
+    txt.style.transition='opacity 1.25s ease';txt.style.opacity='1';
+  },800);
+}
+function move(n){
+  const key=FLOW[cursor],sc=S[key];
+  if(n>0){const err=validate(sc);if(err){msg.textContent=err;return;}
+    if(sc.last){msg.textContent='はじめの教材（チュートリアル）を開きました。今日が最初の一日です。';next.disabled=true;return;}}
+  const t=cursor+n; if(t<0||t>=FLOW.length)return; cursor=t; render();
+}
+function validate(sc){
+  if(sc===S.assets){for(const k of assetKeys.concat(['save']))if(state[k]===''||state[k]==null||isNaN(+state[k])){shakeField('[data-key="'+k+'"]');return '金額を入力してください。不明な場合は0を入力できます。';}}
+  if(sc===S.learn&&!state.interests.length){shakeField('.opts');return '深く知りたいテーマを1つ以上選んでください。';}
+  return '';
+}
+screen.addEventListener('input',e=>{
+  const t=e.target; msg.textContent='';
+  if(t.dataset.multi==='interests'){
+    const set=new Set(screen.querySelectorAll('input[data-multi=interests]:checked').map(x=>x.value));
+    state.interests=[...set];return;}
+  if(t.dataset.key){const k=t.dataset.key;
+    if(/^q[1-6]$/.test(k)){state.quiz[k]=t.value;render(false);return;}
+    state[k]=(t.tagName==='SELECT'||t.type==='radio'||t.type==='text'||t.tagName==='TEXTAREA')?t.value:t.value;
+    if(k==='age'){const v=parseInt(t.value,10);state.age=isNaN(v)?'':v;}
+    if(S[FLOW[cursor]].oninput)S[FLOW[cursor]].oninput();}
+});
+screen.addEventListener('change',e=>{if(e.target.type==='radio'&&e.target.dataset.key){const k=e.target.dataset.key;if(/^q[1-6]$/.test(k)){state.quiz[k]=e.target.value;render(false);return;}state[k]=e.target.value;msg.textContent='';}});
+/* 07 期間切り替え */
+screen.addEventListener('click',e=>{const b=e.target.closest('[data-period]');if(!b)return;chartPeriod=b.dataset.period;render(false);});
+next.onclick=()=>move(1); back.onclick=()=>move(-1);
+screen.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.tagName==='INPUT'&&e.target.type!=='radio'&&e.target.type!=='checkbox'){e.preventDefault();move(1);}});
+render(false);
+</script></body></html>
