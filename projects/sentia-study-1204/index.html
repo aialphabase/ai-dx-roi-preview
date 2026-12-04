@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>初めてのSentia設定および基礎勉強会｜AI実践会 12/4(金) 20:00</title>
-<meta name="description" content="AI実践会「初めてのSentia設定および基礎勉強会」12/4(金)20:00。スマホだけで、AIが使えるようになります。登録・設定・基本の使い方をその場で一緒に。">
+<title>初めてのSentia設定および基礎勉強会｜AI実践会 12/9(水) 20:00</title>
+<meta name="description" content="AI実践会「初めてのSentia設定および基礎勉強会」12/9(水)20:00。スマホだけで、AIが使えるようになります。登録・設定・基本の使い方をその場で一緒に。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
@@ -41,6 +41,26 @@
       radial-gradient(120% 80% at 78% 8%, rgba(45,212,191,.16) 0%, rgba(10,10,15,0) 55%),
       radial-gradient(90% 70% at 12% 92%, rgba(15,118,110,.18) 0%, rgba(10,10,15,0) 60%),
       var(--bg);}
+
+  /* ===== animated background: light beams + glowing particles (teal) ===== */
+  .beams{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;mix-blend-mode:screen;}
+  .beam{position:absolute;top:-8%;left:50%;width:52vmax;height:2px;transform-origin:left center;filter:blur(2px);opacity:.4;}
+  .beam.t1{background:linear-gradient(90deg,rgba(94,234,212,0),rgba(94,234,212,.85),rgba(94,234,212,0));transform:rotate(148deg);animation:beamPulse 7s ease-in-out infinite;}
+  .beam.t2{background:linear-gradient(90deg,rgba(45,212,191,0),rgba(45,212,191,.7),rgba(45,212,191,0));transform:rotate(120deg);animation:beamPulse 9s ease-in-out infinite 1.2s;}
+  .beam.t3{background:linear-gradient(90deg,rgba(245,212,66,0),rgba(245,212,66,.5),rgba(245,212,66,0));transform:rotate(134deg);height:1px;animation:beamPulse 6s ease-in-out infinite .6s;}
+  @keyframes beamPulse{0%,100%{opacity:.18;}50%{opacity:.5;}}
+  #fx{position:fixed;inset:0;z-index:-1;pointer-events:none;}
+
+  /* ===== next-page link ===== */
+  .next-card{text-align:center;background:linear-gradient(160deg,rgba(18,24,40,.9),rgba(13,19,34,.95));border:1px solid var(--line);border-radius:22px;padding:34px 24px;box-shadow:0 0 28px rgba(94,234,212,.1);}
+  .next-lead{color:#cfe2dc;font-size:1.02rem;margin-bottom:20px;}
+  .next-link{display:inline-flex;align-items:center;gap:10px;font-weight:900;font-size:1.05rem;padding:15px 32px;border-radius:999px;text-decoration:none;color:var(--teal);background:rgba(94,234,212,.08);border:1.5px solid rgba(94,234,212,.55);box-shadow:0 0 22px rgba(94,234,212,.18);transition:transform .15s,background .2s;}
+  .next-link:hover{background:rgba(94,234,212,.16);}
+  .next-link:active{transform:scale(.97);}
+  .next-link .arw{transition:transform .2s;}
+  .next-link:hover .arw{transform:translateX(4px);}
+  @media (max-width:560px){.next-link{width:100%;}}
+
   .wrap{max-width:760px;margin:0 auto;padding:0 22px;}
   section{position:relative;z-index:1;}
 
@@ -161,6 +181,8 @@
 </head>
 <body>
 <div class="bg"></div>
+<div class="beams" aria-hidden="true"><span class="beam t1"></span><span class="beam t2"></span><span class="beam t3"></span></div>
+<canvas id="fx" aria-hidden="true"></canvas>
 
 <header class="topbar">
   <div class="brand"><span class="dot"></span>AI実践会</div>
@@ -175,7 +197,7 @@
     <h1>初めての<span class="hl">Sentia</span><br>設定および基礎勉強会</h1>
     <p class="sub"><b>スマホだけで、AIが使えるようになる。</b><br>登録・設定・基本の使い方を、その場で一緒に。</p>
     <div class="date-chip">
-      <span class="d">12/4（金）20:00</span>
+      <span class="d">12/9（水）20:00</span>
       <span class="t">オンライン開催 ・ スマホで参加OK</span>
     </div>
     <div class="countdown" id="countdown" aria-label="追加開催までの残り時間">
@@ -276,10 +298,20 @@
   </div>
 </section>
 
+<!-- 次のページ -->
+<section class="sec" id="next">
+  <div class="wrap">
+    <div class="next-card">
+      <p class="next-lead">勉強会までに、AIの言葉をおさらいしておきませんか。</p>
+      <a class="next-link" href="https://aialphabase.github.io/ai-dx-roi-preview/projects/ai-glossary/">AI用語集を見る <span class="arw">→</span></a>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <div class="made">スマホだけで、AIが使えるようになる。</div>
-    <div>AI実践会 ・ 2026.12.4</div>
+    <div>AI実践会 ・ 2026.12.9</div>
     <div style="margin-top:8px;">このページは Sentia（AI）が作成しました</div>
   </div>
 </footer>
@@ -302,6 +334,32 @@
   }
   tick();
   setInterval(tick,1000);
+})();
+</script>
+<script>
+/* ===== glowing particles + twinkling stars (teal, self-contained) ===== */
+(function(){
+  var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var c=document.getElementById('fx'); if(!c) return; var x=c.getContext('2d'),w,h,parts=[],stars=[];
+  function size(){w=c.width=innerWidth;h=c.height=innerHeight;}
+  size(); addEventListener('resize',size);
+  var N=Math.min(90,Math.floor(innerWidth/11));
+  for(var i=0;i<N;i++){parts.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.2+.5,s:Math.random()*.5+.2,d:Math.random()*6.283,g:Math.random()*.4+.1});}
+  var M=Math.min(26,Math.floor(innerWidth/40));
+  for(var j=0;j<M;j++){stars.push({x:Math.random()*w,y:Math.random()*h*.7,r:Math.random()*1.3+.5,p:Math.random()*6.283,sp:Math.random()*.03+.012});}
+  function frame(){
+    x.clearRect(0,0,w,h);
+    for(var j=0;j<stars.length;j++){var st=stars[j]; st.p+=st.sp; var a=.35+Math.abs(Math.sin(st.p))*.5;
+      x.beginPath(); x.arc(st.x,st.y,st.r,0,6.283);
+      x.fillStyle='rgba(214,250,242,'+a.toFixed(3)+')'; x.shadowColor='rgba(94,234,212,.9)'; x.shadowBlur=6; x.fill();}
+    for(var i=0;i<parts.length;i++){var f=parts[i];
+      x.beginPath(); x.arc(f.x,f.y,f.r,0,6.283);
+      x.fillStyle='rgba(150,240,224,'+(0.45+f.g)+')'; x.shadowColor='rgba(94,234,212,.85)'; x.shadowBlur=8; x.fill();
+      f.y+=f.s; f.d+=0.012; f.x+=Math.sin(f.d)*0.35;
+      if(f.y>h+6){f.y=-6; f.x=Math.random()*w;}}
+    if(!rm) requestAnimationFrame(frame);
+  }
+  frame();
 })();
 </script>
 </body>
