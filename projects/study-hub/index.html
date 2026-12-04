@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>今日の勉強会｜AI実践会 12/4（金）20:00</title>
+<meta name="description" content="AI実践会 12/4勉強会の教材ハブページ。このページから、今日の教材を1つずつ見ていきます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d1117;
+    --bg2:#0a0e14;
+    --panel:#121a24;
+    --panel2:#0e151d;
+    --teal:#5eead4;
+    --teal2:#2dd4bf;
+    --teal-deep:#0f766e;
+    --ink:#eaf6f2;
+    --muted:#9fb6c2;
+    --line:rgba(94,234,212,.16);
+    --line-strong:rgba(94,234,212,.42);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"Noto Sans JP",system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.9;
+    overflow-x:hidden;
+    font-size:18px;
+    letter-spacing:.012em;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  /* background glow */
+  .bg{position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(120% 80% at 80% 4%, rgba(45,212,191,.15) 0%, rgba(13,17,23,0) 55%),
+      radial-gradient(95% 70% at 8% 96%, rgba(15,118,110,.20) 0%, rgba(13,17,23,0) 60%),
+      var(--bg);}
+
+  /* animated light beams (teal) */
+  .beams{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;mix-blend-mode:screen;}
+  .beam{position:absolute;top:-8%;left:50%;width:54vmax;height:2px;transform-origin:left center;filter:blur(2px);opacity:.4;}
+  .beam.t1{background:linear-gradient(90deg,rgba(94,234,212,0),rgba(94,234,212,.85),rgba(94,234,212,0));transform:rotate(148deg);animation:beamPulse 7s ease-in-out infinite;}
+  .beam.t2{background:linear-gradient(90deg,rgba(45,212,191,0),rgba(45,212,191,.7),rgba(45,212,191,0));transform:rotate(120deg);animation:beamPulse 9s ease-in-out infinite 1.2s;}
+  .beam.t3{background:linear-gradient(90deg,rgba(94,234,212,0),rgba(94,234,212,.45),rgba(94,234,212,0));transform:rotate(134deg);height:1px;animation:beamPulse 6s ease-in-out infinite .6s;}
+  @keyframes beamPulse{0%,100%{opacity:.16;}50%{opacity:.48;}}
+  #fx{position:fixed;inset:0;z-index:-1;pointer-events:none;}
+
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px;}
+  section{position:relative;z-index:1;}
+
+  /* top bar */
+  .topbar{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;
+    padding:12px 22px;padding-top:calc(12px + env(safe-area-inset-top));
+    background:rgba(13,17,23,.74);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.05em;color:#fff;font-size:1rem;}
+  .brand .dot{width:11px;height:11px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal);}
+  .top-pill{font-size:.82rem;font-weight:700;color:var(--teal);border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none;}
+
+  /* hero */
+  .hero{padding:60px 0 40px;text-align:center;}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:.82rem;letter-spacing:.16em;
+    color:var(--teal);text-transform:uppercase;margin-bottom:22px;text-shadow:0 0 16px rgba(94,234,212,.7);}
+  .eyebrow::before,.eyebrow::after{content:"";width:26px;height:2px;background:var(--teal);box-shadow:0 0 8px var(--teal);opacity:.85;}
+  h1{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;font-weight:900;
+    font-size:clamp(2rem,7.4vw,3.1rem);line-height:1.3;color:#fff;
+    text-shadow:0 0 28px rgba(94,234,212,.4);margin-bottom:18px;}
+  h1 .hl{color:var(--teal);text-shadow:0 0 24px rgba(94,234,212,.65);}
+  .sub{font-size:clamp(1.1rem,3.4vw,1.3rem);color:#fff;font-weight:700;margin-bottom:18px;text-shadow:0 1px 8px rgba(0,0,0,.7);}
+  .intro{font-size:1.06rem;color:#d7e9e3;max-width:600px;margin:0 auto;line-height:2;}
+
+  /* section head */
+  .sec{padding:48px 0 8px;}
+  .sec-head{margin-bottom:26px;text-align:center;}
+  .sec-head .num{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:.9rem;letter-spacing:.2em;
+    color:var(--teal);text-shadow:0 0 12px rgba(94,234,212,.5);}
+  .sec-head h2{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.4rem,5vw,2rem);color:#fff;margin-top:8px;
+    text-shadow:0 0 22px rgba(255,255,255,.18);line-height:1.4;}
+  .sec-head .lead{margin-top:12px;font-size:1.04rem;font-weight:700;color:var(--teal);}
+
+  /* hub cards */
+  .hub{display:flex;flex-direction:column;gap:16px;padding-bottom:24px;}
+  .hub-card{display:flex;align-items:center;gap:18px;text-decoration:none;
+    background:linear-gradient(160deg,rgba(18,26,36,.92),rgba(14,21,29,.95));
+    border:1px solid var(--line);border-radius:18px;padding:22px 22px;position:relative;overflow:hidden;
+    transition:transform .15s,border-color .2s,box-shadow .2s;}
+  .hub-card::before{content:"";position:absolute;top:0;left:0;bottom:0;width:3px;
+    background:linear-gradient(180deg,var(--teal),var(--teal-deep));opacity:.85;}
+  .hub-card:hover{transform:translateY(-2px);border-color:var(--line-strong);box-shadow:0 10px 30px rgba(94,234,212,.14);}
+  .hub-card:active{transform:scale(.99);}
+  .badge{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;
+    background:radial-gradient(circle at 35% 30%,rgba(94,234,212,.22),rgba(15,118,110,.12));
+    border:1px solid var(--line-strong);box-shadow:0 0 18px rgba(94,234,212,.16),inset 0 0 10px rgba(94,234,212,.08);}
+  .badge svg{width:30px;height:30px;stroke:var(--teal);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
+    filter:drop-shadow(0 0 5px rgba(94,234,212,.6));}
+  .hub-body{flex:1;min-width:0;}
+  .hub-no{display:inline-block;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:.74rem;letter-spacing:.14em;
+    color:var(--teal);margin-bottom:4px;}
+  .hub-title{font-size:1.16rem;font-weight:900;color:#fff;line-height:1.4;margin-bottom:4px;}
+  .hub-desc{font-size:.96rem;color:#c2d4d0;line-height:1.7;}
+  .hub-open{flex:none;display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:.98rem;color:var(--teal);white-space:nowrap;}
+  .hub-open .arw{transition:transform .2s;}
+  .hub-card:hover .hub-open .arw{transform:translateX(4px);}
+
+  /* footer */
+  footer{padding:44px 0 58px;text-align:center;color:#7e8aa3;font-size:.88rem;border-top:1px solid rgba(255,255,255,.07);margin-top:30px;}
+  footer .made{color:var(--teal);font-weight:700;margin-bottom:8px;}
+
+  @media (max-width:560px){
+    body{font-size:18px;}
+    .hero{padding:44px 0 30px;}
+    .sec{padding:40px 0 6px;}
+    .hub-card{padding:18px 16px;gap:14px;}
+    .badge{width:50px;height:50px;}
+    .badge svg{width:26px;height:26px;}
+    .hub-title{font-size:1.08rem;}
+    .hub-open{font-size:.9rem;}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="beams" aria-hidden="true"><span class="beam t1"></span><span class="beam t2"></span><span class="beam t3"></span></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="brand"><span class="dot"></span>AI実践会</div>
+  <a class="top-pill" href="#menu">教材一覧</a>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Study Session</span>
+    <h1>今日の<span class="hl">勉強会</span></h1>
+    <p class="sub">AI実践会 12/4（金）20:00</p>
+    <p class="intro">このページから、今日の教材を1つずつ見ていきましょう。<br>気になる項目を、その場で開いてお読みください。</p>
+  </div>
+</section>
+
+<!-- 教材一覧 -->
+<section class="sec" id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">MENU</span>
+      <h2>今日の教材</h2>
+      <p class="lead">上から順に開いていくだけで、一通りたどれます。</p>
+    </div>
+    <div class="hub">
+
+      <a class="hub-card" href="https://aialphabase.github.io/ai-dx-roi-preview/projects/sentia-study-1204/" target="_blank" rel="noopener">
+        <span class="badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/><path d="M8 13.5h3M8 16.5h6"/></svg>
+        </span>
+        <span class="hub-body">
+          <span class="hub-no">01</span>
+          <span class="hub-title">勉強会案内</span>
+          <span class="hub-desc">12/9追加開催・満員御礼。残り時間をカウントダウンでお知らせします。</span>
+        </span>
+        <span class="hub-open">開く <span class="arw">→</span></span>
+      </a>
+
+      <a class="hub-card" href="https://aialphabase.github.io/ai-dx-roi-preview/projects/ai-history/" target="_blank" rel="noopener">
+        <span class="badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/><path d="M4 5.5L2.5 7 4 8.5"/></svg>
+        </span>
+        <span class="hub-body">
+          <span class="hub-no">02</span>
+          <span class="hub-title">AIの歴史</span>
+          <span class="hub-desc">語源からダートマス会議、そして現代まで。AIが生まれてきた流れをたどります。</span>
+        </span>
+        <span class="hub-open">開く <span class="arw">→</span></span>
+      </a>
+
+      <a class="hub-card" href="https://aialphabase.github.io/ai-dx-roi-preview/projects/ai-daily-guide/" target="_blank" rel="noopener">
+        <span class="badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>
+        </span>
+        <span class="hub-body">
+          <span class="hub-no">03</span>
+          <span class="hub-title">毎日Sentiaを使うガイド</span>
+          <span class="hub-desc">検索の代わりに、聞く。毎日で使える15の使い方をまとめました。</span>
+        </span>
+        <span class="hub-open">開く <span class="arw">→</span></span>
+      </a>
+
+      <a class="hub-card" href="https://aialphabase.github.io/ai-dx-roi-preview/projects/ai-glossary/" target="_blank" rel="noopener">
+        <span class="badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17.5h14"/><path d="M9 8h6M9 11h4"/></svg>
+        </span>
+        <span class="hub-body">
+          <span class="hub-no">04</span>
+          <span class="hub-title">AI用語集</span>
+          <span class="hub-desc">30の用語を、イラスト付きでやさしく解説。わからない言葉はここで確認できます。</span>
+        </span>
+        <span class="hub-open">開く <span class="arw">→</span></span>
+      </a>
+
+      <a class="hub-card" href="https://aialphabase.github.io/ai-dx-roi-preview/projects/sentia-how-it-works/" target="_blank" rel="noopener">
+        <span class="badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 4v3M14 4v3M10 17v3M14 17v3M4 10h3M4 14h3M17 10h3M17 14h3"/></svg>
+        </span>
+        <span class="hub-body">
+          <span class="hub-no">05</span>
+          <span class="hub-title">Sentiaの仕組み</span>
+          <span class="hub-desc">自己紹介と、クラウド・GPU・作業空間のはなし。なぜ話しかけるだけで作れるのか。</span>
+        </span>
+        <span class="hub-open">開く <span class="arw">→</span></span>
+      </a>
+
+      <a class="hub-card" href="https://aialphabase.github.io/ai-dx-roi-preview/projects/sentia-christmas/" target="_blank" rel="noopener">
+        <span class="badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3l1.6 3.4L17 8l-3.4 1.6L12 13l-1.6-3.4L7 8l3.4-1.6z"/><path d="M5 14h14v6H5z"/><path d="M12 14v6M9 14c-2 0-3-1-3-2.5S8 10 9 11s3 3 3 3M15 14c2 0 3-1 3-2.5S16 10 15 11s-3 3-3 3"/></svg>
+        </span>
+        <span class="hub-body">
+          <span class="hub-no">06</span>
+          <span class="hub-title">クリスマス</span>
+          <span class="hub-desc">季節に合わせたコンテンツの作例。AIなら、この季節らしい一枚もすぐ形になります。</span>
+        </span>
+        <span class="hub-open">開く <span class="arw">→</span></span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="made">このページから、1つずつ。</div>
+    <div>AI実践会 ・ 2026.12.4 勉強会用</div>
+    <div style="margin-top:8px;">このページは Sentia（AI）が作成しました</div>
+  </div>
+</footer>
+
+<script>
+/* ===== glowing particles + twinkling stars (teal, self-contained) ===== */
+(function(){
+  var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var c=document.getElementById('fx'); if(!c) return; var x=c.getContext('2d'),w,h,parts=[],stars=[];
+  function size(){w=c.width=innerWidth;h=c.height=innerHeight;}
+  size(); addEventListener('resize',size);
+  var N=Math.min(90,Math.floor(innerWidth/11));
+  for(var i=0;i<N;i++){parts.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.2+.5,s:Math.random()*.5+.2,d:Math.random()*6.283,g:Math.random()*.4+.1});}
+  var M=Math.min(26,Math.floor(innerWidth/40));
+  for(var j=0;j<M;j++){stars.push({x:Math.random()*w,y:Math.random()*h*.7,r:Math.random()*1.3+.5,p:Math.random()*6.283,sp:Math.random()*.03+.012});}
+  function frame(){
+    x.clearRect(0,0,w,h);
+    for(var j=0;j<stars.length;j++){var st=stars[j]; st.p+=st.sp; var a=.35+Math.abs(Math.sin(st.p))*.5;
+      x.beginPath(); x.arc(st.x,st.y,st.r,0,6.283);
+      x.fillStyle='rgba(214,250,242,'+a.toFixed(3)+')'; x.shadowColor='rgba(94,234,212,.9)'; x.shadowBlur=6; x.fill();}
+    for(var i=0;i<parts.length;i++){var f=parts[i];
+      x.beginPath(); x.arc(f.x,f.y,f.r,0,6.283);
+      x.fillStyle='rgba(150,240,224,'+(0.45+f.g)+')'; x.shadowColor='rgba(94,234,212,.85)'; x.shadowBlur=8; x.fill();
+      f.y+=f.s; f.d+=0.012; f.x+=Math.sin(f.d)*0.35;
+      if(f.y>h+6){f.y=-6; f.x=Math.random()*w;}}
+    if(!rm) requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+</body>
+</html>
