@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>センティア登録サポートLINE｜AI実践会</title>
+<meta name="description" content="勉強会に参加してくれた方だけのサポートコミュニティ。参加にはパスコードが必要です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0f;
+    --panel:#121828;
+    --panel2:#0d1322;
+    --teal:#5eead4;
+    --teal2:#2dd4bf;
+    --teal-deep:#0f766e;
+    --ink:#eaf6f2;
+    --muted:#a9bccb;
+    --line:rgba(94,234,212,.18);
+    --gold:#f5d442;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"Noto Sans JP",system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.9;
+    overflow-x:hidden;
+    font-size:18px;
+    letter-spacing:.01em;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* background glow */
+  .bg{position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(120% 80% at 78% 6%, rgba(45,212,191,.15) 0%, rgba(10,10,15,0) 55%),
+      radial-gradient(90% 70% at 12% 94%, rgba(15,118,110,.18) 0%, rgba(10,10,15,0) 60%),
+      var(--bg);}
+  #fx{position:fixed;inset:0;z-index:-1;pointer-events:none;}
+
+  .wrap{max-width:620px;margin:0 auto;padding:0 22px;}
+  section{position:relative;z-index:1;}
+
+  /* top bar */
+  .topbar{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;
+    padding:13px 22px;padding-top:calc(13px + env(safe-area-inset-top));
+    background:rgba(10,10,15,.74);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:900;letter-spacing:.04em;color:#fff;font-size:.98rem;}
+  .brand .dot{width:11px;height:11px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal);}
+  .top-pill{font-size:.82rem;font-weight:700;color:var(--teal);border:1px solid var(--line);border-radius:999px;padding:6px 14px;}
+
+  /* hero */
+  .hero{padding:52px 0 8px;text-align:center;}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:.84rem;letter-spacing:.16em;
+    color:var(--teal);text-transform:uppercase;margin-bottom:22px;
+    text-shadow:0 0 16px rgba(94,234,212,.7);}
+  .eyebrow::before,.eyebrow::after{content:"";width:26px;height:2px;background:var(--teal);box-shadow:0 0 8px var(--teal);opacity:.8;}
+  h1{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;font-weight:900;
+    font-size:clamp(1.72rem,6.4vw,2.55rem);line-height:1.34;color:#fff;
+    text-shadow:0 0 26px rgba(94,234,212,.32);margin-bottom:18px;}
+  h1 .hl{color:var(--teal);text-shadow:0 0 22px rgba(94,234,212,.6);}
+  .sub{font-size:clamp(1.06rem,3.4vw,1.24rem);color:#fff;font-weight:500;margin-bottom:30px;
+    text-shadow:0 1px 6px rgba(0,0,0,.6);}
+
+  /* notice */
+  .notice{display:flex;align-items:flex-start;gap:13px;text-align:left;
+    background:linear-gradient(160deg,rgba(18,24,40,.92),rgba(13,19,34,.95));
+    border:1px solid rgba(94,234,212,.34);border-left:4px solid var(--teal);
+    border-radius:16px;padding:18px 20px;margin:0 auto 40px;max-width:520px;
+    box-shadow:0 0 26px rgba(94,234,212,.1);}
+  .notice .mk{flex:none;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#04220f;
+    display:grid;place-items:center;font-weight:900;font-size:1.05rem;box-shadow:0 0 12px rgba(94,234,212,.5);margin-top:2px;}
+  .notice p{font-size:1.04rem;color:#eaf6f2;font-weight:500;line-height:1.7;}
+
+  /* qr card */
+  .qr-card{background:linear-gradient(160deg,rgba(18,24,40,.92),rgba(13,19,34,.96));
+    border:1px solid var(--line);border-radius:24px;padding:30px 24px 28px;text-align:center;
+    box-shadow:0 0 34px rgba(94,234,212,.12);margin-bottom:26px;}
+  .qr-frame{display:inline-block;background:#fff;border-radius:18px;padding:18px;
+    box-shadow:0 10px 34px rgba(0,0,0,.45),0 0 0 1px rgba(94,234,212,.25);}
+  .qr-frame img{display:block;width:min(74vw,280px);height:auto;border-radius:6px;}
+  .qr-cap{margin-top:20px;font-size:1.04rem;color:#eaf6f2;font-weight:500;line-height:1.75;}
+  .qr-cap b{color:var(--teal);font-weight:700;}
+
+  /* passcode */
+  .pass{background:linear-gradient(135deg,rgba(45,212,191,.16),rgba(15,118,110,.14));
+    border:1px solid rgba(94,234,212,.42);border-radius:24px;padding:34px 24px;text-align:center;
+    box-shadow:0 0 36px rgba(94,234,212,.16);margin-bottom:26px;}
+  .pass .lab{font-size:.92rem;font-weight:700;letter-spacing:.14em;color:var(--teal);
+    text-transform:uppercase;margin-bottom:14px;text-shadow:0 0 12px rgba(94,234,212,.5);}
+  .pass .code{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;font-weight:900;
+    font-size:clamp(3.4rem,17vw,5.2rem);line-height:1;color:#fff;letter-spacing:.12em;
+    font-variant-numeric:tabular-nums;user-select:all;
+    text-shadow:0 0 30px rgba(94,234,212,.65),0 0 8px rgba(94,234,212,.5);}
+  .pass .hint{margin-top:16px;font-size:1.06rem;color:#eaf6f2;font-weight:500;line-height:1.7;}
+
+  /* fallback link */
+  .fallback{text-align:center;margin-bottom:14px;}
+  .fallback .lead{font-size:.98rem;color:var(--muted);margin-bottom:14px;}
+  .alt-link{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    font-weight:900;font-size:1.08rem;padding:17px 30px;border-radius:999px;text-decoration:none;
+    color:var(--teal);background:rgba(94,234,212,.08);border:1.5px solid rgba(94,234,212,.55);
+    box-shadow:0 0 22px rgba(94,234,212,.18);transition:transform .15s,background .2s;}
+  .alt-link:hover{background:rgba(94,234,212,.16);}
+  .alt-link:active{transform:scale(.97);}
+  .alt-link .arw{transition:transform .2s;}
+  .alt-link:hover .arw{transform:translateX(4px);}
+
+  /* footer */
+  footer{padding:40px 0 56px;text-align:center;color:#7e8aa3;font-size:.9rem;
+    border-top:1px solid rgba(255,255,255,.07);margin-top:34px;}
+  footer .made{color:var(--teal);font-weight:700;margin-bottom:6px;}
+
+  @media (max-width:560px){
+    body{font-size:17.5px;}
+    .hero{padding:42px 0 6px;}
+    .alt-link{width:100%;}
+    .notice{padding:16px 17px;}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="brand"><span class="dot"></span>AI実践会</div>
+  <span class="top-pill">参加者限定</span>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">参加特典</span>
+    <h1><span class="hl">センティア</span>登録<br>サポートLINE</h1>
+    <p class="sub">勉強会に参加してくれた方だけの<br>サポートコミュニティ</p>
+
+    <div class="notice">
+      <span class="mk" aria-hidden="true">!</span>
+      <p>参加者のみ入れます。パスコードを聞かれます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- QR -->
+<section>
+  <div class="wrap">
+    <div class="qr-card">
+      <div class="qr-frame">
+        <img src="qr.jpg" width="800" height="800" alt="センティア登録サポートLINEへの参加用QRコード">
+      </div>
+      <p class="qr-cap">スマートフォンの<b>カメラでこのQRコードを読み取ると</b>、そのまま参加できます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- Passcode -->
+<section>
+  <div class="wrap">
+    <div class="pass">
+      <div class="lab">Passcode</div>
+      <div class="code">5526</div>
+      <p class="hint">参加時にこのパスコードを入力してください。</p>
+    </div>
+  </div>
+</section>
+
+<!-- Fallback -->
+<section>
+  <div class="wrap">
+    <div class="fallback">
+      <p class="lead">QRコードがうまく読み取れない方は、こちらからご参加ください。</p>
+      <a class="alt-link" href="https://line.me/ti/g2/5wQo2gqSkT6faK9Brv7Z6rRnn47tS2FABav0Kw?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener">QRが読めない方はこちら <span class="arw">→</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="made">勉強会のあとも、いつでも気軽に。</div>
+    <div>AI実践会 ・ センティア登録サポートLINE</div>
+  </div>
+</footer>
+
+<script>
+/* ===== glowing particles + twinkling stars (teal, self-contained) ===== */
+(function(){
+  var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var c=document.getElementById('fx'); if(!c) return; var x=c.getContext('2d'),w,h,parts=[],stars=[];
+  function size(){w=c.width=innerWidth;h=c.height=innerHeight;}
+  size(); addEventListener('resize',size);
+  var N=Math.min(80,Math.floor(innerWidth/12));
+  for(var i=0;i<N;i++){parts.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.2+.5,s:Math.random()*.5+.2,d:Math.random()*6.283,g:Math.random()*.4+.1});}
+  var M=Math.min(24,Math.floor(innerWidth/44));
+  for(var j=0;j<M;j++){stars.push({x:Math.random()*w,y:Math.random()*h*.7,r:Math.random()*1.3+.5,p:Math.random()*6.283,sp:Math.random()*.03+.012});}
+  function frame(){
+    x.clearRect(0,0,w,h);
+    for(var j=0;j<stars.length;j++){var st=stars[j]; st.p+=st.sp; var a=.35+Math.abs(Math.sin(st.p))*.5;
+      x.beginPath(); x.arc(st.x,st.y,st.r,0,6.283);
+      x.fillStyle='rgba(214,250,242,'+a.toFixed(3)+')'; x.shadowColor='rgba(94,234,212,.9)'; x.shadowBlur=6; x.fill();}
+    for(var i=0;i<parts.length;i++){var f=parts[i];
+      x.beginPath(); x.arc(f.x,f.y,f.r,0,6.283);
+      x.fillStyle='rgba(150,240,224,'+(0.45+f.g)+')'; x.shadowColor='rgba(94,234,212,.85)'; x.shadowBlur=8; x.fill();
+      f.y+=f.s; f.d+=0.012; f.x+=Math.sin(f.d)*0.35;
+      if(f.y>h+6){f.y=-6; f.x=Math.random()*w;}}
+    if(!rm) requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+</body>
+</html>
