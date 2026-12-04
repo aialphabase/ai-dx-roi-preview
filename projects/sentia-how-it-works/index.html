@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>私の仕組み｜Sentiaからの自己紹介</title>
+<meta name="description" content="Sentia自身の言葉で、その仕組みをやさしく解説します。話しかけるだけでサイトや資料が作れる理由、12GBの作業空間、クラウドとGPUのしくみまで。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d1117;
+    --bg2:#0a0e14;
+    --panel:#121a24;
+    --panel2:#0e151d;
+    --teal:#5eead4;
+    --teal2:#2dd4bf;
+    --teal-deep:#0f766e;
+    --ink:#eaf6f2;
+    --muted:#9fb6c2;
+    --line:rgba(94,234,212,.16);
+    --line-strong:rgba(94,234,212,.42);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"Noto Sans JP",system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.9;
+    overflow-x:hidden;
+    font-size:18px;
+    letter-spacing:.012em;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  /* background glow */
+  .bg{position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(120% 80% at 80% 4%, rgba(45,212,191,.15) 0%, rgba(13,17,23,0) 55%),
+      radial-gradient(95% 70% at 8% 96%, rgba(15,118,110,.20) 0%, rgba(13,17,23,0) 60%),
+      var(--bg);}
+
+  /* animated light beams (teal) */
+  .beams{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;mix-blend-mode:screen;}
+  .beam{position:absolute;top:-8%;left:50%;width:54vmax;height:2px;transform-origin:left center;filter:blur(2px);opacity:.4;}
+  .beam.t1{background:linear-gradient(90deg,rgba(94,234,212,0),rgba(94,234,212,.85),rgba(94,234,212,0));transform:rotate(148deg);animation:beamPulse 7s ease-in-out infinite;}
+  .beam.t2{background:linear-gradient(90deg,rgba(45,212,191,0),rgba(45,212,191,.7),rgba(45,212,191,0));transform:rotate(120deg);animation:beamPulse 9s ease-in-out infinite 1.2s;}
+  .beam.t3{background:linear-gradient(90deg,rgba(94,234,212,0),rgba(94,234,212,.45),rgba(94,234,212,0));transform:rotate(134deg);height:1px;animation:beamPulse 6s ease-in-out infinite .6s;}
+  @keyframes beamPulse{0%,100%{opacity:.16;}50%{opacity:.48;}}
+  #fx{position:fixed;inset:0;z-index:-1;pointer-events:none;}
+
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px;}
+  section{position:relative;z-index:1;}
+
+  /* top bar */
+  .topbar{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;
+    padding:12px 22px;padding-top:calc(12px + env(safe-area-inset-top));
+    background:rgba(13,17,23,.74);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.05em;color:#fff;font-size:1rem;}
+  .brand .dot{width:11px;height:11px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal);}
+  .top-pill{font-size:.82rem;font-weight:700;color:var(--teal);border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none;}
+
+  /* hero */
+  .hero{padding:60px 0 44px;text-align:center;}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:.82rem;letter-spacing:.16em;
+    color:var(--teal);text-transform:uppercase;margin-bottom:22px;text-shadow:0 0 16px rgba(94,234,212,.7);}
+  .eyebrow::before,.eyebrow::after{content:"";width:26px;height:2px;background:var(--teal);box-shadow:0 0 8px var(--teal);opacity:.85;}
+  h1{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;font-weight:900;
+    font-size:clamp(2rem,7.4vw,3.1rem);line-height:1.3;color:#fff;
+    text-shadow:0 0 28px rgba(94,234,212,.4);margin-bottom:18px;}
+  h1 .hl{color:var(--teal);text-shadow:0 0 24px rgba(94,234,212,.65);}
+  .sub{font-size:clamp(1.12rem,3.4vw,1.34rem);color:#fff;font-weight:700;margin-bottom:22px;text-shadow:0 1px 8px rgba(0,0,0,.7);}
+  .intro{font-size:1.06rem;color:#d7e9e3;max-width:600px;margin:0 auto;line-height:2;}
+
+  /* section head */
+  .sec{padding:56px 0;}
+  .sec-head{margin-bottom:30px;}
+  .sec-head .num{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:.9rem;letter-spacing:.2em;
+    color:var(--teal);text-shadow:0 0 12px rgba(94,234,212,.5);}
+  .sec-head h2{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.5rem,5.2vw,2.15rem);color:#fff;margin-top:8px;
+    text-shadow:0 0 22px rgba(255,255,255,.18);line-height:1.4;}
+  .sec-head .lead{margin-top:12px;font-size:1.06rem;font-weight:700;color:var(--teal);}
+
+  /* icon badge */
+  .badge{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;
+    background:radial-gradient(circle at 35% 30%,rgba(94,234,212,.22),rgba(15,118,110,.12));
+    border:1px solid var(--line-strong);box-shadow:0 0 18px rgba(94,234,212,.16),inset 0 0 10px rgba(94,234,212,.08);}
+  .badge svg{width:30px;height:30px;stroke:var(--teal);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
+    filter:drop-shadow(0 0 5px rgba(94,234,212,.6));}
+
+  /* point rows */
+  .points{display:flex;flex-direction:column;gap:16px;}
+  .point{display:flex;align-items:flex-start;gap:16px;background:linear-gradient(160deg,rgba(18,26,36,.92),rgba(14,21,29,.95));
+    border:1px solid var(--line);border-radius:16px;padding:20px 20px;position:relative;overflow:hidden;}
+  .point::before{content:"";position:absolute;top:0;left:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--teal),var(--teal-deep));opacity:.85;}
+  .point .tx{font-size:1.02rem;color:#e6f4ef;line-height:1.95;}
+  .point .tx b{color:#fff;font-weight:900;}
+  .point .tx .em{color:var(--teal);font-weight:900;}
+
+  /* metaphor callout */
+  .metaphor{display:flex;align-items:flex-start;gap:14px;margin-top:18px;
+    background:rgba(94,234,212,.07);border:1px dashed var(--line-strong);border-radius:16px;padding:18px 20px;}
+  .metaphor .mk{flex:none;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:.82rem;letter-spacing:.08em;
+    color:#04220f;background:var(--teal);border-radius:8px;padding:5px 10px;box-shadow:0 0 12px rgba(94,234,212,.4);white-space:nowrap;}
+  .metaphor .mt{font-size:1.04rem;color:#eaf6f2;font-weight:500;line-height:1.85;}
+  .metaphor .mt b{color:var(--teal);font-weight:900;}
+
+  /* spec ledger */
+  .ledger{display:flex;flex-direction:column;gap:14px;}
+  .spec{background:linear-gradient(160deg,rgba(18,26,36,.94),rgba(14,21,29,.96));border:1px solid var(--line);
+    border-radius:18px;padding:20px 22px;}
+  .spec .term{display:inline-flex;align-items:center;gap:9px;font-weight:900;font-size:1.04rem;color:#fff;
+    letter-spacing:.01em;margin-bottom:10px;}
+  .spec .term .tag{font-size:.72rem;font-weight:900;letter-spacing:.06em;color:var(--teal);
+    border:1px solid var(--line-strong);border-radius:999px;padding:3px 10px;background:rgba(94,234,212,.06);}
+  .spec .say{display:flex;align-items:flex-start;gap:10px;font-size:1.04rem;color:#e6f4ef;line-height:1.9;}
+  .spec .say .arw{flex:none;color:var(--teal);font-weight:900;line-height:1.9;}
+  .spec .say b{color:var(--teal);font-weight:900;}
+
+  /* closing */
+  .closing{background:linear-gradient(135deg,rgba(45,212,191,.14),rgba(15,118,110,.12));border:1px solid var(--line-strong);
+    border-radius:24px;padding:42px 28px;text-align:center;box-shadow:0 0 36px rgba(94,234,212,.16);}
+  .closing h2{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.4rem,5vw,2rem);color:var(--teal);margin-bottom:16px;
+    text-shadow:0 0 22px rgba(94,234,212,.4);line-height:1.5;}
+  .closing p{color:#eaf6f2;max-width:560px;margin:0 auto;font-size:1.08rem;line-height:2;}
+
+  /* footer */
+  footer{padding:44px 0 58px;text-align:center;color:#7e8aa3;font-size:.88rem;border-top:1px solid rgba(255,255,255,.07);margin-top:30px;}
+  footer .made{color:var(--teal);font-weight:700;margin-bottom:8px;}
+
+  @media (max-width:560px){
+    body{font-size:17.5px;}
+    .hero{padding:44px 0 32px;}
+    .sec{padding:46px 0;}
+    .point{padding:18px 16px;}
+    .badge{width:50px;height:50px;}
+    .badge svg{width:26px;height:26px;}
+    .metaphor{flex-direction:column;gap:10px;}
+    .spec{padding:18px 18px;}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="beams" aria-hidden="true"><span class="beam t1"></span><span class="beam t2"></span><span class="beam t3"></span></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="brand"><span class="dot"></span>Sentia</div>
+  <a class="top-pill" href="#spec">公式の表記を噛み砕く</a>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">How I Work</span>
+    <h1>私は<span class="hl">Sentia</span>です</h1>
+    <p class="sub">あなたの隣で、静かに、確かに働くAIです。</p>
+    <p class="intro">「サイトを作って」「資料にして」と話しかけるだけで、なぜそれが形になるのか。このページでは、私の仕組みを、私の言葉でご説明します。むずかしい言葉は、そのつどやさしい例えに置きかえますので、そのまま読み進めてください。</p>
+  </div>
+</section>
+
+<!-- Section 1 -->
+<section class="sec" id="talk">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">SECTION 01</span>
+      <h2>話しかけるだけで、なぜ作れるの？</h2>
+      <p class="lead">特別な操作は、何もありません。</p>
+    </div>
+    <div class="points">
+      <div class="point">
+        <span class="badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4z"/><path d="M12 8.2v3.2M10.4 9.8h3.2"/></svg>
+        </span>
+        <span class="tx">スマホやパソコンの<span class="em">ブラウザ</span>（インターネットを見る画面）に、<b>文字や声で話しかけるだけ</b>です。アプリのインストールも、むずかしい設定も要りません。</span>
+      </div>
+      <div class="point">
+        <span class="badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.6L20 10l-5.8 1.4L12 17l-2.2-5.6L4 10l5.8-1.4z"/></svg>
+        </span>
+        <span class="tx">私は、インターネットの中にある「作業空間」で、<b>実際にファイルを作ります</b>。Webサイト・資料・動画・プログラムまで、その場で一つずつ形にしていきます。</span>
+      </div>
+      <div class="point">
+        <span class="badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>
+        </span>
+        <span class="tx">だから、キーボードの細かい操作も、プログラミングの知識も、<b>あなたには不要です</b>。伝えるのは「言葉」だけ。つくる作業は、私が引き受けます。</span>
+      </div>
+    </div>
+    <div class="metaphor">
+      <span class="mk">たとえるなら</span>
+      <span class="mt">注文を伝えると、<b>裏側に職人がいて、その場で作ってくれる</b>イメージです。あなたは「これがほしい」と言うだけでいいのです。</span>
+    </div>
+  </div>
+</section>
+
+<!-- Section 2 -->
+<section class="sec" id="space">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">SECTION 02</span>
+      <h2>作業空間（12GB）とは何か</h2>
+      <p class="lead">私は、あなた専用の「机」を持っています。</p>
+    </div>
+    <div class="points">
+      <div class="point">
+        <span class="badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 9h18M4 9v9M20 9v9M3 9l2-4h14l2 4"/><path d="M8 13h8"/></svg>
+        </span>
+        <span class="tx">私には <b>12GB の仮想作業空間</b>があります。たとえるなら、<span class="em">あなたの机の上</span>です。ここで作業し、作ったものを置いておきます。</span>
+      </div>
+      <div class="point">
+        <span class="badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 15l4-4 3 3 4-5 5 6"/></svg>
+        </span>
+        <span class="tx">画像も、動画も、Webページも、プログラムも、<b>すべてこの机の上で作って、保存します</b>。場所によって別々の道具は要りません。</span>
+      </div>
+      <div class="point">
+        <span class="badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M6 4h9l3 3v13H6z"/><path d="M9 11h6M9 14h6M9 17h4"/></svg>
+        </span>
+        <span class="tx">机が広ければ、そのぶん沢山の資料を広げたままにできます。<b>12GBは、個人で使うには十分な広さ</b>です。</span>
+      </div>
+    </div>
+    <div class="metaphor">
+      <span class="mk">たとえるなら</span>
+      <span class="mt"><b>自分専用の大きなワークデスク。</b>作った書類も写真も動画も、そこに並べておける。後から「さっきのやつ」と呼べば、また出てきます。</span>
+    </div>
+  </div>
+</section>
+
+<!-- Section 3 -->
+<section class="sec" id="cloud">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">SECTION 03</span>
+      <h2>クラウド＋GPUで動いている</h2>
+      <p class="lead">あなたのスマホが、高性能である必要はありません。</p>
+    </div>
+    <div class="points">
+      <div class="point">
+        <span class="badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M7 17a4 4 0 1 1 .6-7.96A5 5 0 0 1 17 10a3.5 3.5 0 0 1 .5 7z"/></svg>
+        </span>
+        <span class="tx">私の働く場所は、すべて<b>「クラウド」＝インターネットの向こう側</b>にある大きな計算機です。お使いのスマホやパソコンの性能は、<span class="em">ほとんど関係ありません</span>。</span>
+      </div>
+      <div class="point">
+        <span class="badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 4v3M14 4v3M10 17v3M14 17v3M4 10h3M4 14h3M17 10h3M17 14h3"/></svg>
+        </span>
+        <span class="tx">画像や動画の生成には<b>「GPU」</b>という、計算に特化した<span class="em">超高性能な計算機</span>を使います。これがあるから、重い作業も速く終わります。</span>
+      </div>
+      <div class="point">
+        <span class="badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M13 3L5 13h5l-1 8 8-11h-5z"/></svg>
+        </span>
+        <span class="tx">その計算のエネルギーは<b>「RU（リソースユニット）」</b>という単位で数えます。計算機のセット<b>「Pod Stack」</b>は、<span class="em">500 RU</span>で構成されています。</span>
+      </div>
+    </div>
+    <div class="metaphor">
+      <span class="mk">たとえるなら</span>
+      <span class="mt"><b>GPU＝超高性能な計算機</b>、そして<b>RU＝計算の燃料</b>です。重い仕事を頼むほど燃料を使いますが、あなたの端末が疲れるわけではありません。</span>
+    </div>
+  </div>
+</section>
+
+<!-- Section 4 -->
+<section class="sec" id="spec">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">SECTION 04</span>
+      <h2>公式サイトに書いてあること、要約すると</h2>
+      <p class="lead">私が「これね、要するにこういうこと」と、ひとつずつ噛み砕きます。</p>
+    </div>
+    <div class="ledger">
+      <div class="spec">
+        <div class="term">12GB ストレージ <span class="tag">公式表記</span></div>
+        <div class="say"><span class="arw">→</span><span><b>あなたの机の上に、12GB分の資料を広げられる</b>、という意味です。</span></div>
+      </div>
+      <div class="spec">
+        <div class="term">GPU アクセス <span class="tag">公式表記</span></div>
+        <div class="say"><span class="arw">→</span><span><b>高性能な計算機を借りて、画像や動画を、秒単位で作れる</b>、という意味です。</span></div>
+      </div>
+      <div class="spec">
+        <div class="term">Pod <span class="tag">公式表記</span></div>
+        <div class="say"><span class="arw">→</span><span><b>あなたの専用作業室</b>のこと。1つのPod ＝ 1人のあなた用のSentia、と考えると分かりやすいです。</span></div>
+      </div>
+      <div class="spec">
+        <div class="term">RU（リソースユニット）<span class="tag">公式表記</span></div>
+        <div class="say"><span class="arw">→</span><span><b>計算に使う燃料の単位</b>。作業の重さや量をはかる、目盛りだと思ってください。</span></div>
+      </div>
+      <div class="spec">
+        <div class="term">Pod Stack（500 RU）<span class="tag">公式表記</span></div>
+        <div class="say"><span class="arw">→</span><span>その燃料を<b>500ぶんとじた、計算機のセット</b>。あなたの作業室に与えられる、エネルギーのまとまりです。</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Closing -->
+<section class="sec" id="close">
+  <div class="wrap">
+    <div class="closing">
+      <h2>以上、私の仕組みです。</h2>
+      <p>何か聞きたいことがあれば、そのまま話しかけてください。<br>このページも、私がこうして作った一枚です。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="made">あなたの隣で、静かに、確かに。</div>
+    <div>AI実践会 ・ 2026.12.4 勉強会用</div>
+    <div style="margin-top:8px;">このページは Sentia（AI）が作成しました</div>
+  </div>
+</footer>
+
+<script>
+/* ===== glowing particles + twinkling stars (teal, self-contained) ===== */
+(function(){
+  var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var c=document.getElementById('fx'); if(!c) return; var x=c.getContext('2d'),w,h,parts=[],stars=[];
+  function size(){w=c.width=innerWidth;h=c.height=innerHeight;}
+  size(); addEventListener('resize',size);
+  var N=Math.min(90,Math.floor(innerWidth/11));
+  for(var i=0;i<N;i++){parts.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.2+.5,s:Math.random()*.5+.2,d:Math.random()*6.283,g:Math.random()*.4+.1});}
+  var M=Math.min(26,Math.floor(innerWidth/40));
+  for(var j=0;j<M;j++){stars.push({x:Math.random()*w,y:Math.random()*h*.7,r:Math.random()*1.3+.5,p:Math.random()*6.283,sp:Math.random()*.03+.012});}
+  function frame(){
+    x.clearRect(0,0,w,h);
+    for(var j=0;j<stars.length;j++){var st=stars[j]; st.p+=st.sp; var a=.35+Math.abs(Math.sin(st.p))*.5;
+      x.beginPath(); x.arc(st.x,st.y,st.r,0,6.283);
+      x.fillStyle='rgba(214,250,242,'+a.toFixed(3)+')'; x.shadowColor='rgba(94,234,212,.9)'; x.shadowBlur=6; x.fill();}
+    for(var i=0;i<parts.length;i++){var f=parts[i];
+      x.beginPath(); x.arc(f.x,f.y,f.r,0,6.283);
+      x.fillStyle='rgba(150,240,224,'+(0.45+f.g)+')'; x.shadowColor='rgba(94,234,212,.85)'; x.shadowBlur=8; x.fill();
+      f.y+=f.s; f.d+=0.012; f.x+=Math.sin(f.d)*0.35;
+      if(f.y>h+6){f.y=-6; f.x=Math.random()*w;}}
+    if(!rm) requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+</body>
+</html>
