@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>毎日Sentiaを使うガイド | AI実践会</title>
+<style>
+  :root{
+    --bg:#0a0a0f;
+    --card:#15151f;
+    --card-2:#1a1a2e;
+    --teal:#5eead4;
+    --teal-deep:#2dd4bf;
+    --text:#f4f6f8;
+    --muted:#d9e0e8;
+    --line:rgba(94,234,212,.28);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+
+  html{-webkit-text-size-adjust:100%;}
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Noto Sans JP',system-ui,-apple-system,'Hiragino Kaku Gothic ProN',Meiryo,sans-serif;
+    font-weight:400;
+    font-size:17px;
+    line-height:1.9;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  .wrap{
+    max-width:760px;
+    margin:0 auto;
+    padding:0 18px 80px;
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    padding:54px 0 30px;
+    text-align:center;
+    position:relative;
+  }
+  .badge{
+    display:inline-block;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.12em;
+    color:#04211c;
+    background:var(--teal);
+    padding:7px 16px;
+    border-radius:999px;
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:30px;
+    font-weight:900;
+    line-height:1.4;
+    letter-spacing:.01em;
+    color:#ffffff;
+    text-shadow:0 2px 18px rgba(0,0,0,.6);
+  }
+  .hero h1 .accent{color:var(--teal);}
+  .hero .sub{
+    margin-top:16px;
+    font-size:16px;
+    color:var(--muted);
+    font-weight:500;
+  }
+
+  /* ===== SECTION HEADINGS ===== */
+  .sec{margin-top:46px;}
+  .sec-head{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:18px;
+  }
+  .sec-head .num{
+    flex:none;
+    width:34px;height:34px;
+    border-radius:10px;
+    background:var(--teal);
+    color:#04211c;
+    font-weight:900;
+    font-size:16px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .sec-head h2{
+    font-size:21px;
+    font-weight:700;
+    color:#ffffff;
+    line-height:1.4;
+  }
+
+  /* ===== INTRO ===== */
+  .intro{
+    background:linear-gradient(160deg,#13131d,#0e0e16);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:26px 22px;
+  }
+  .intro p{margin-bottom:16px;color:var(--text);}
+  .intro p:last-child{margin-bottom:0;}
+  .intro strong{color:var(--teal);font-weight:700;}
+
+  .analogy{
+    margin-top:20px;
+    display:grid;
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+  .analogy .box{
+    background:var(--card-2);
+    border-radius:14px;
+    padding:18px 18px;
+    border-left:4px solid var(--teal);
+  }
+  .analogy .box .t{
+    font-weight:700;
+    color:var(--teal);
+    font-size:16px;
+    margin-bottom:6px;
+  }
+  .analogy .box .d{font-size:16px;color:var(--muted);line-height:1.8;}
+
+  /* ===== CARDS ===== */
+  .cards{display:flex;flex-direction:column;gap:16px;}
+  .card{
+    background:var(--card);
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:16px;
+    padding:22px 20px;
+  }
+  .card .top{
+    display:flex;
+    align-items:flex-start;
+    gap:13px;
+    margin-bottom:12px;
+  }
+  .card .ico{
+    flex:none;
+    width:42px;height:42px;
+    border-radius:11px;
+    background:rgba(94,234,212,.14);
+    border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    font-size:21px;
+    line-height:1;
+  }
+  .card .ttl{
+    font-size:18px;
+    font-weight:700;
+    color:#ffffff;
+    line-height:1.45;
+    padding-top:2px;
+  }
+  .card .desc{
+    font-size:16px;
+    color:var(--muted);
+    margin-bottom:14px;
+    line-height:1.85;
+  }
+  .card .ask-label{
+    font-size:13px;
+    font-weight:700;
+    color:var(--teal);
+    letter-spacing:.06em;
+    margin-bottom:7px;
+    display:flex;align-items:center;gap:6px;
+  }
+  .prompt{
+    background:var(--card-2);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:14px 16px;
+    font-size:16px;
+    color:var(--teal);
+    font-weight:500;
+    line-height:1.7;
+    word-break:break-word;
+    overflow-wrap:anywhere;
+  }
+  .prompt::before{content:'「';color:var(--teal-deep);}
+  .prompt::after{content:'」';color:var(--teal-deep);}
+
+  /* ===== SUMMARY ===== */
+  .summary{
+    background:linear-gradient(160deg,#10201d,#0d1512);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:28px 22px;
+  }
+  .summary .lead{
+    font-size:19px;
+    font-weight:700;
+    color:var(--teal);
+    line-height:1.6;
+    margin-bottom:18px;
+  }
+  .summary ul{list-style:none;}
+  .summary li{
+    position:relative;
+    padding-left:26px;
+    margin-bottom:14px;
+    font-size:16px;
+    color:var(--text);
+    line-height:1.85;
+  }
+  .summary li:last-child{margin-bottom:0;}
+  .summary li::before{
+    content:'✓';
+    position:absolute;left:0;top:0;
+    color:var(--teal);
+    font-weight:900;
+  }
+
+  /* ===== FOOTER ===== */
+  .foot{
+    margin-top:40px;
+    text-align:center;
+    font-size:14px;
+    color:#8b95a1;
+    line-height:1.8;
+  }
+
+  @media (min-width:600px){
+    body{font-size:18px;}
+    .hero h1{font-size:38px;}
+    .analogy{grid-template-columns:1fr 1fr;}
+    .sec-head h2{font-size:23px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <span class="badge">AI実践会 ｜ Part 2</span>
+    <h1>毎日<span class="accent">Sentia</span>を<br>使うガイド</h1>
+    <p class="sub">検索する代わりに、Sentiaに聞いてみる。</p>
+  </header>
+
+  <!-- 導入 -->
+  <section class="sec">
+    <div class="intro">
+      <p>毎日、何か調べるとき。<strong>ヤフーやGoogleで検索する代わりに、Sentiaに聞いてみてほしい</strong>のです。</p>
+      <p>検索エンジンがしてくれるのは、<strong>「情報にたどり着く」</strong>ところまで。たくさんのリンクの中から、自分で読み比べて答えを見つけるのは、結局あなた自身です。</p>
+      <p>Sentiaはちがいます。<strong>あなたの質問に対して、そのまま「答えてくれる」</strong>のです。</p>
+
+      <div class="analogy">
+        <div class="box">
+          <div class="t">検索 ＝ 図書館で自分で探す</div>
+          <div class="d">棚から本を何冊も出して、自分でめくって、該当箇所を探す作業。</div>
+        </div>
+        <div class="box">
+          <div class="t">Sentia ＝ 司書に直接たずねる</div>
+          <div class="d">「これってどうすればいい？」と聞けば、その場で答えを教えてくれる。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 毎日使う場所 -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="num">1</span>
+      <h2>毎日使う場所・箇所</h2>
+    </div>
+    <p style="color:var(--muted);font-size:16px;margin-bottom:18px;line-height:1.85;">
+      生活のあらゆる場面で使えます。下の「こう聞くといい」を、そのまま真似してみてください。
+    </p>
+
+    <div class="cards">
+
+      <div class="card">
+        <div class="top"><div class="ico">☂️</div><div class="ttl">1. 天気の確認</div></div>
+        <div class="desc">出かける前、洗濯物を干す前。その日の空模気をひとことで。</div>
+        <div class="ask-label">▶ こう聞くといい</div>
+        <div class="prompt">明日、横浜で雨降る？</div>
+      </div>
+
+      <div class="card">
+        <div class="top"><div class="ico">📰</div><div class="ttl">2. ニュース・話題</div></div>
+        <div class="desc">難しい専門用語を、やさしい言葉で要約してくれます。</div>
+        <div class="ask-label">▶ こう聞くといい</div>
+        <div class="prompt">今日、AIで何が起きた？やさしく教えて</div>
+      </div>
+
+      <div class="card">
+        <div class="top"><div class="ico">🍳</div><div class="ttl">3. 料理・レシピ</div></div>
+        <div class="desc">冷蔵庫の残り物を伝えると、すぐ作れる一品にしてくれます。</div>
+        <div class="ask-label">▶ こう聞くといい</div>
+        <div class="prompt">残り物（鶏むね肉と白菜）で簡単な一品作って</div>
+      </div>
+
+      <div class="card">
+        <div class="top"><div class="ico">🧘</div><div class="ttl">4. 健康情報</div></div>
+        <div class="desc">体の不調への対処法を、家でできる範囲で提案してもらえます。</div>
+        <div class="ask-label">▶ こう聞くといい</div>
+        <div class="prompt">膝が痛いとき、家でできるストレッチ教えて</div>
+      </div>
+
+      <div class="card">
+        <div class="top"><div class="ico">🌐</div><div class="ttl">5. 翻訳</div></div>
+        <div class="desc">外国語の文章や写真も、そのまま貼る・送るだけで訳してくれます。</div>
+        <div class="ask-label">▶ こう聞くといい</div>
+        <div class="prompt">この英語、日本語に翻訳して</div>
+      </div>
+
+      <div class="card">
+        <div class="top"><div class="ico">📅</div><div class="ttl">6. スケジュール整理</div></div>
+        <div class="desc">詰め込みすぎた予定を、無理のない形に組み替えてもらえます。</div>
+        <div class="ask-label">▶ こう聞くといい</div>
+        <div class="prompt">来週の予定、月曜に3件詰め込んだ。調整して</div>
+      </div>
+
+      <div class="card">
+        <div class="top"><div class="ico">✉️</div><div class="ttl">7. メール・文面チェック</div></div>
+        <div class="desc">書きかけの文を貼ると、失礼のない丁寧な言い回しに整えてくれます。</div>
+        <div class="ask-label">▶ こう聞くといい</div>
+        <div class="prompt">このメール、丁寧に書き直して</div>
+      </div>
+
+      <div class="card">
+        <div class="top"><div class="ico">✍️</div><div class="ttl">8. ブログ記事の下書き</div></div>
+        <div class="desc">書きたいテーマを伝えると、文章のたたき台を書いてくれます。</div>
+        <div class="ask-label">▶ こう聞くといい</div>
+        <div class="prompt">AI副業のメリットを300字で書いて</div>
+      </div>
+
+      <div class="card">
+        <div class="top"><div class="ico">💡</div><div class="ttl">9. 用語の説明</div></div>
+        <div class="desc">わからない言葉も、やさしいたとえ話で理解できます。</div>
+        <div class="ask-label">▶ こう聞くといい</div>
+        <div class="prompt">Transformerって何？小学生に説明するように</div>
+      </div>
+
+      <div class="card">
+        <div class="top"><div class="ico">📷</div><div class="ttl">10. 写真についての質問</div></div>
+        <div class="desc">撮った写真を送ると、そこに映っているものを答えてくれます。</div>
+        <div class="ask-label">▶ こう聞くといい</div>
+        <div class="prompt">（写真を添付して）この花の名前教えて</div>
+      </div>
+
+      <div class="card">
+        <div class="top"><div class="ico">🎬</div><div class="ttl">11. 動画編集の相談</div></div>
+        <div class="desc">使い方がわからないソフトの操作も、手順で聞けます。</div>
+        <div class="ask-label">▶ こう聞くといい</div>
+        <div class="prompt">Final Cut Proでテロップ入れる方法</div>
+      </div>
+
+      <div class="card">
+        <div class="top"><div class="ico">🧮</div><div class="ttl">12. 計算・比較</div></div>
+        <div class="desc">面倒な計算や、数字のシミュレーションも任せてしまえます。</div>
+        <div class="ask-label">▶ こう聞くといい</div>
+        <div class="prompt">月1万円を年5%で10年運用したら？</div>
+      </div>
+
+      <div class="card">
+        <div class="top"><div class="ico">🗺️</div><div class="ttl">13. 旅行・出かけ先</div></div>
+        <div class="desc">条件に合う場所を、いくつか候補を出してくれます。</div>
+        <div class="ask-label">▶ こう聞くといい</div>
+        <div class="prompt">神奈川で雨の日でも楽しめる場所</div>
+      </div>
+
+      <div class="card">
+        <div class="top"><div class="ico">💬</div><div class="ttl">14. 雑談・相談</div></div>
+        <div class="desc">モヤモヤした気持ちも、そのまま打ち明けて大丈夫です。</div>
+        <div class="ask-label">▶ こう聞くといい</div>
+        <div class="prompt">最近、AIに仕事取られるって聞いて不安</div>
+      </div>
+
+      <div class="card">
+        <div class="top"><div class="ico">🤖</div><div class="ttl">15. Sentia自身の使い方</div></div>
+        <div class="desc">迷ったら、Sentiaに「何ができるの？」と聞いてみましょう。</div>
+        <div class="ask-label">▶ こう聞くといい</div>
+        <div class="prompt">Sentiaで何ができる？</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- まとめ -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="num">2</span>
+      <h2>まとめ</h2>
+    </div>
+    <div class="summary">
+      <div class="lead">「検索する癖」を、「聞く癖」に置き換えるだけ。</div>
+      <ul>
+        <li>最初から全部使わなくて大丈夫です。まずは <strong style="color:var(--teal)">1日1回</strong>、調べる代わりに聞いてみる。</li>
+        <li>うまく聞けなくても心配いりません。話しかけるだけで、Sentiaのほうが聞き返してくれます。</li>
+        <li>慣れてきたら、<strong style="color:var(--teal)">写真の添付・ファイルの添付・音声</strong>でも使えるようになります。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="foot">
+    AI実践会 ｜ 毎日Sentiaを使うガイド<br>
+    検索の代わりに、聞いてみる。
+  </footer>
+
+</div>
+</body>
+</html>

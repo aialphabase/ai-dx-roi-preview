@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>AIの歴史 — はじまりの物語 | AI実践会</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f3ec;            /* 温かい紙色（まぶしすぎない） */
+    --card:#ffffff;          /* 本文カード */
+    --ink:#161616;           /* 本文文字：ほぼ黒（高コントラスト） */
+    --ink-soft:#3a3a3a;      /* 補足文字 */
+    --accent:#1b3a8f;        /* 濃い青：白文字で強い対比 */
+    --accent-ink:#ffffff;
+    --gold:#8a5a00;          /* 濃い金色系：白/紙上で読める */
+    --line:#c9c2b4;          /* タイムラインの線 */
+    --dot:#1b3a8f;
+    --year-bg:#1b3a8f;
+    --year-ink:#ffffff;
+    --hl-bg:#fff4d6;         /* 強調マーカー（淡い黄）＋黒文字 */
+    --maxw:680px;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    font-size:18px;            /* 年配の読者へ：標準より大きめ */
+    line-height:1.95;
+    letter-spacing:.02em;
+    word-break:normal;
+    overflow-wrap:break-word;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 18px 64px;}
+
+  /* ヘッダー */
+  header.hero{
+    background:var(--accent);
+    color:var(--accent-ink);
+    padding:34px 18px 30px;
+    text-align:center;
+  }
+  header.hero .kicker{
+    display:inline-block;
+    font-size:.82rem;
+    font-weight:700;
+    letter-spacing:.18em;
+    background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.55);
+    border-radius:999px;
+    padding:5px 14px;
+    margin-bottom:16px;
+  }
+  header.hero h1{
+    margin:0;
+    font-size:1.72rem;
+    font-weight:900;
+    line-height:1.4;
+    letter-spacing:.04em;
+  }
+  header.hero p.sub{
+    margin:14px auto 0;
+    max-width:34em;
+    font-size:1rem;
+    line-height:1.8;
+    color:#ffffff;
+    font-weight:500;
+  }
+
+  /* 見出し */
+  h2{
+    font-size:1.32rem;
+    font-weight:900;
+    line-height:1.5;
+    margin:0 0 6px;
+    color:var(--accent);
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+  }
+  h2 .num{
+    flex:0 0 auto;
+    background:var(--accent);
+    color:var(--accent-ink);
+    border-radius:10px;
+    font-size:.92rem;
+    font-weight:900;
+    padding:3px 10px;
+    margin-top:4px;
+    letter-spacing:.05em;
+  }
+  h3{
+    font-size:1.12rem;
+    font-weight:700;
+    margin:22px 0 6px;
+    color:var(--ink);
+    border-left:6px solid var(--gold);
+    padding-left:12px;
+    line-height:1.5;
+  }
+
+  section.block{
+    background:var(--card);
+    border:1px solid #e6e0d4;
+    border-radius:18px;
+    padding:24px 20px 26px;
+    margin:22px 0;
+    box-shadow:0 2px 10px rgba(0,0,0,.05);
+  }
+  p{margin:14px 0;}
+  .lead{font-size:1.04rem;}
+
+  /* 強調 */
+  strong{font-weight:700;color:var(--ink);}
+  .mark{
+    background:var(--hl-bg);
+    padding:1px 5px;
+    border-radius:5px;
+    font-weight:700;
+    color:var(--ink);
+  }
+  .en{font-weight:700;color:var(--accent);letter-spacing:.01em;}
+
+  /* ことば解説ボックス */
+  .term{
+    background:#eef3ff;
+    border:1px solid #c5d4f5;
+    border-radius:14px;
+    padding:16px 16px 14px;
+    margin:18px 0;
+  }
+  .term .word{
+    font-size:1.18rem;font-weight:900;color:var(--accent);margin:0 0 4px;
+  }
+  .term .word small{display:block;font-size:.82rem;font-weight:700;color:var(--ink-soft);letter-spacing:.04em;margin-top:2px;}
+  .term p{margin:8px 0 0;font-size:.98rem;line-height:1.85;}
+
+  /* 4人紹介 */
+  .people{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:10px;
+    margin:18px 0 4px;
+  }
+  .person{
+    background:#faf7f0;
+    border:1px solid #e3dccd;
+    border-left:6px solid var(--accent);
+    border-radius:12px;
+    padding:12px 14px;
+  }
+  .person .name{font-weight:900;color:var(--ink);font-size:1.04rem;}
+  .person .role{font-size:.9rem;color:var(--ink-soft);line-height:1.7;margin-top:2px;}
+
+  /* タイムライン */
+  .timeline{position:relative;margin:8px 0 0;padding-left:6px;}
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:14px;top:6px;bottom:6px;
+    width:3px;
+    background:var(--line);
+    border-radius:3px;
+  }
+  .tl-item{
+    position:relative;
+    padding:0 0 26px 44px;
+  }
+  .tl-item:last-child{padding-bottom:4px;}
+  .tl-item::before{
+    content:"";
+    position:absolute;
+    left:7px;top:4px;
+    width:17px;height:17px;
+    background:var(--dot);
+    border:3px solid var(--card);
+    border-radius:50%;
+    box-shadow:0 0 0 2px var(--dot);
+  }
+  .tl-year{
+    display:inline-block;
+    background:var(--year-bg);
+    color:var(--year-ink);
+    font-weight:900;
+    font-size:.96rem;
+    letter-spacing:.04em;
+    padding:3px 12px;
+    border-radius:999px;
+    margin-bottom:6px;
+  }
+  .tl-title{font-weight:900;font-size:1.08rem;color:var(--ink);line-height:1.5;margin:2px 0 4px;}
+  .tl-what{margin:4px 0;font-size:.98rem;line-height:1.85;}
+  .tl-why{
+    margin:6px 0 0;
+    font-size:.92rem;
+    line-height:1.8;
+    color:var(--ink-soft);
+    background:#f1ede3;
+    border-radius:10px;
+    padding:9px 12px;
+  }
+  .tl-why b{color:var(--gold);font-weight:900;}
+
+  /* まとめ */
+  .summary{
+    background:linear-gradient(180deg,#1b3a8f,#16306f);
+    color:#fff;
+    border-radius:18px;
+    padding:26px 20px;
+    margin:24px 0 0;
+  }
+  .summary h2{color:#fff;}
+  .summary h2 .num{background:#fff;color:var(--accent);}
+  .summary p{color:#eef2ff;font-size:1.02rem;line-height:1.9;}
+  .summary .mark{background:rgba(255,255,255,.22);color:#fff;}
+
+  /* 出典 */
+  .sources{
+    margin-top:26px;
+    font-size:.82rem;
+    line-height:1.7;
+    color:var(--ink-soft);
+    border-top:1px solid var(--line);
+    padding-top:16px;
+  }
+  .sources h4{margin:0 0 8px;font-size:.9rem;color:var(--ink);font-weight:700;}
+  .sources ul{margin:0;padding-left:20px;}
+  .sources li{margin:4px 0;}
+
+  footer.foot{
+    text-align:center;
+    font-size:.82rem;
+    color:var(--ink-soft);
+    margin-top:22px;
+    line-height:1.7;
+  }
+
+  /* トップへ戻る */
+  #toTop{
+    position:fixed;
+    right:16px;bottom:16px;
+    width:52px;height:52px;
+    border-radius:50%;
+    border:none;
+    background:var(--accent);
+    color:#fff;
+    font-size:1.4rem;
+    font-weight:900;
+    box-shadow:0 4px 14px rgba(0,0,0,.28);
+    cursor:pointer;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    line-height:1;
+  }
+  #toTop.show{display:flex;}
+
+  @media (min-width:480px){
+    body{font-size:19px;}
+    header.hero h1{font-size:2rem;}
+    .people{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="kicker">AI実践会 ・ はじめてのAI</span>
+  <h1>AI（人工知能）の歴史<br>はじまりの物語</h1>
+  <p class="sub">「AI」という言葉はどこから来たのか。その誕生から、いま私たちの手元にあるAIまでを、やさしくたどる導入モジュールです。</p>
+</header>
+
+<div class="wrap">
+
+  <!-- 1. はじめに -->
+  <section class="block">
+    <h2><span class="num">1</span>はじめに</h2>
+    <p class="lead">AIと聞くと、むずかしく新しい技術に感じるかもしれません。でも実は、AIには70年あまりの「歴史」があります。</p>
+    <p>そのはじまりを知ると、いま目の前で起きていることが、ぐっと身近に、そしてすじ道をもって理解できます。ここで、いちばん最初の一歩から、一緒にたどっていきましょう。</p>
+  </section>
+
+  <!-- 2. 言葉の由来 -->
+  <section class="block">
+    <h2><span class="num">2</span>「AI」という言葉の由来と意味</h2>
+    <p>いま私たちがふだん使っている <span class="mark">「AI（人工知能）」</span> という言葉は、<strong>1955〜56年</strong>に生まれました。アメリカの数学者 <strong>ジョン・マッカーシー</strong> さんが、研究集会をひらくための提案書の中で、初めて <span class="en">"artificial intelligence"</span> という英語を使ったのです。この言葉が、そのまま世界中に広まりました。</p>
+
+    <div class="term">
+      <p class="word">artificial<small>アーティフィシャル ＝ 人工の・人が作った</small></p>
+      <p>もともとは「自然にできたものではなく、人が知恵を絞って作った」という意味です。自然に生まれた人間の知恵ではなく、<strong>人が機械の上に築いた</strong>という意味合いがこめられています。</p>
+    </div>
+
+    <div class="term">
+      <p class="word">intelligence<small>インテリジェンス ＝ 知性・知能</small></p>
+      <p>これは「問題を解決し、学び、判断する力」のことです。たとえば、ことばを理解したり、経験から覚えたり、状況を考えて決めたりする、私たち人間の「かしこさ」を指します。</p>
+    </div>
+
+    <p>この2つを合わせて <strong>「人が作った（人工の）＋ かしこさ（知能）」</strong>。日本語ではこれを <span class="mark">「人工知能」</span> と訳し、その略として <strong>「AI」</strong> という呼び方が定着しました。つまりAIとは、<strong>「人間の“かしこさ”を、機械の上で再現しようとする取り組み”</strong> のことなのです。</p>
+  </section>
+
+  <!-- 3. ダートマス会議 -->
+  <section class="block">
+    <h2><span class="num">3</span>1956年　ダートマス会議 ― AIの誕生</h2>
+    <p>「AI」という言葉が世に出た、その舞台となったのが <strong>ダートマス会議</strong> です。正式には <span class="en">「ダートマス夏季人工知能研究プロジェクト（Dartmouth Summer Research Project on Artificial Intelligence）」</span> といい、<strong>AIという学問分野が生まれた瞬間</strong>として、いまも語り継がれています。</p>
+
+    <h3>いつ・どこで・何を</h3>
+    <p><strong>1956年の夏</strong>、アメリカ東海岸の <strong>ニューハンプシャー州にあるダートマス・カレッジ</strong>（大学）に、すぐれた研究者たちが集まりました。およそ2か月（8週間）にわたる夏季の研究プロジェクトです。掲げられた目標は、こうでした。</p>
+    <p style="text-align:center;background:#eef3ff;border:1px solid #c5d4f5;border-radius:12px;padding:14px 14px;font-weight:700;color:var(--accent);font-size:1.02rem;line-height:1.75;">「学習や知能のあらゆる特徴は、原理的には機械が再現できるはずだ」</p>
+    <p>「人間の“かしこさ”を、どこまで機械で再現できるのか」。この大きな問いを掲げて、分野としてのAIがスタートしたのです。</p>
+
+    <h3>名を連ねた4人の中心人物</h3>
+    <div class="people">
+      <div class="person">
+        <p class="name">ジョン・マッカーシー</p>
+        <p class="role">当時ダートマス・カレッジの助教。「AI」という名を生み出し、この会議を企画した中心人物。</p>
+      </div>
+      <div class="person">
+        <p class="name">マービン・ミンスキー</p>
+        <p class="role">ハーバード大学。その後のAI研究を牽引した巨匠のひとり。</p>
+      </div>
+      <div class="person">
+        <p class="name">ナサニエル・ロチェスター</p>
+        <p class="role">IBM（アメリカの大手コンピュータ企業）の研究責任者。</p>
+      </div>
+      <div class="person">
+        <p class="name">クロード・シャノン</p>
+        <p class="role">ベル電話研究所。「情報理論」を築いた、現代の情報社会の土台をつくった人物。</p>
+      </div>
+    </div>
+    <p style="font-size:.92rem;color:var(--ink-soft);margin-top:14px;">※この4人は「AIの父（創始者）」とよばれています。提案書は1955年8月にまとめられ、翌1956年の夏に会議がひらかれました。</p>
+  </section>
+
+  <!-- 4. タイムライン -->
+  <section class="block">
+    <h2><span class="num">4</span>その後の流れ ― 年表で見るAIの歩み</h2>
+    <p style="margin-top:4px;">ダートマス会議の前触れから、いまの時代までを、主な出来事だけをたどりましょう。各項目は「いつ・何が起きたか・なぜ大切か」の順に書いています。</p>
+
+    <div class="timeline">
+
+      <div class="tl-item">
+        <span class="tl-year">1950年</span>
+        <p class="tl-title">チューリングテストの提案</p>
+        <p class="tl-what">イギリスの数学者アラン・チューリングが「機械は考えられるか」と問い、機械が人間と見分けがつかないほど会話できれば「知能的」とみなせる、という基準（のちのチューリングテスト）を提案しました。</p>
+        <p class="tl-why"><b>なぜ重要：</b>「機械の知能をどう測るか」という問いを最初に示した、AIの思想的な出発点です。</p>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-year">1956年</span>
+        <p class="tl-title">ダートマス会議（AIの誕生）</p>
+        <p class="tl-what">前述のとおり、「AI」という名前が生まれ、ひとつの学問分野として船出しました。</p>
+        <p class="tl-why"><b>なぜ重要：</b>AIという分野と研究者の仲間が、ここで初めて形になった瞬間です。</p>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-year">1960〜70年代</span>
+        <p class="tl-title">大きな期待、そして「AIの冬」</p>
+        <p class="tl-what">「近い将来、人間のような考える機械ができる」と大きな期待が集まりました。しかし技術は思うように進まず、期待との差が広がります。1970年代半ばには研究への資金が細り、この停滞期は <span class="mark">「AIの冬」</span> とよばれました。</p>
+        <p class="tl-why"><b>なぜ重要：</b>「夢だけで進まない」ことを経験した時代。この教訓が、あとの堅実な進歩の土台になります。</p>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-year">1980年代</span>
+        <p class="tl-title">エキスパートシステムの隆盛</p>
+        <p class="tl-what">「専門家の知識を規則として機械に詰め込む」<span class="mark">エキスパートシステム</span>が実用化され、企業で広く使われました。AIが再び注目され、市場が大きく伸びました。</p>
+        <p class="tl-why"><b>なぜ重要：</b>AIが「研究」から「仕事で使える道具」になった最初の時代です。ただし1980年代後半には市場がしぼみ、再び「冬」を迎えました。</p>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-year">1997年</span>
+        <p class="tl-title">ディープブルーがチェス世界王者を破る</p>
+        <p class="tl-what">IBMのチェスプログラム「ディープブルー」が、当時の世界チャンピオン、ガルリ・カスパロフさんを公式戦で破りました。</p>
+        <p class="tl-why"><b>なぜ重要：</b>「高度な戦略を要する勝負で、機械が人間の世界一に勝った」初の出来事として、世界中に衝撃を与えました。</p>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-year">2012年</span>
+        <p class="tl-title">ディープラーニングの飛躍（AlexNet）</p>
+        <p class="tl-what">「AlexNet（アレックスネット）」という機械が、大量の画像を見分ける大会で、従来の手法を大きく突き放して優勝しました。これは <span class="mark">ディープラーニング（深層学習）</span> という手法の成果でした。</p>
+        <p class="tl-why"><b>なぜ重要：</b>大量のデータから機械が自分で学ぶ道が開け、いまのAIブームの火がつきました。ここが現代AIの決定的な転換点です。</p>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-year">2016年</span>
+        <p class="tl-title">AlphaGoが囲碁の世界トップを破る</p>
+        <p class="tl-what">Googleの「AlphaGo（アルファ碁）」が、囲碁の世界トップ棋士・イ・セドルさんを4勝1敗で下しました。</p>
+        <p class="tl-why"><b>なぜ重要：</b>チェスより遥かに複雑で「機械には無理だ」と言われた囲碁で成し遂げた快挙。ディープラーニングの実力を世界に見せつけました。</p>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-year">2017年</span>
+        <p class="tl-title">Transformer（トランスフォーマー）の登場</p>
+        <p class="tl-what">Googleの研究チームが「Transformer」という新しい仕組み（論文「Attention Is All You Need」）を発表しました。</p>
+        <p class="tl-why"><b>なぜ重要：</b>この仕組みが、のちのChatGPTなど、いまの「会話できるAI」の土台（心臓部）になりました。</p>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-year">2022年</span>
+        <p class="tl-title">ChatGPTの登場と生成AIブーム</p>
+        <p class="tl-what">OpenAIが「ChatGPT」を公開すると、文章を書いたり質問に答えたりする「生成AI」が、たちまち世界中で使われるようになりました。</p>
+        <p class="tl-why"><b>なぜ重要：</b>AIが専門家だけのものではなくなり、私たちの日常の道具になりました。いま私たちが感じている「AIの時代」は、ここから本格的に始まっています。</p>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-year">現在</span>
+        <p class="tl-title">日常に広がるAI</p>
+        <p class="tl-what">会話・文章作成・画像生成・要約など、AIは仕事や暮らしのさまざまな場面で使われるようになりました。</p>
+        <p class="tl-why"><b>なぜ重要：</b>70年前の「機械に知能を再現したい」という問いが、いま私たちの手元で、かたちになりつつあります。</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5. まとめ -->
+  <section class="summary">
+    <h2><span class="num">5</span>まとめ</h2>
+    <p>1956年に「AI」と名づけられてから、この分野は期待と停滞をくりかえしながら、着実に歩んで来ました。そして2012年の学び方革命と、2017年・2022年の登場が重なり、今日の「誰にでも使えるAI」につながっています。</p>
+    <p>歴史をひもとけば、いまのAIは突然現れた魔法ではなく、<span class="mark">何世代もの研究者の積み重ねの果て</span>です。その流れを知っておくことが、これからのAIと上手につきあっていく、安心できる土台になります。</p>
+  </section>
+
+  <div class="sources">
+    <h4>主な参考出典（事実確認）</h4>
+    <ul>
+      <li>McCarthy, Minsky, Rochester, Shannon「A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence」1955年（Stanford／マッカーシー本人の史料）</li>
+      <li>Dartmouth College 公式（AI命名の地としての記録）</li>
+      <li>IEEE Spectrum「The Meeting of the Minds That Launched AI」</li>
+      <li>Stanford University「AI100: A Short History of AI」</li>
+      <li>University of Oxford「A history of artificial intelligence」／IBM「The History of Artificial Intelligence」</li>
+    </ul>
+    <p style="margin-top:10px;">※ダートマス会議の提案書は1955年8月、会議は1956年夏（おおよそ6〜8週間）に開催されました。年表の日付は、上記の信頼できる出典にもとづいています。</p>
+  </div>
+
+  <footer class="foot">
+    AI実践会 ・ 導入モジュール「AIの歴史」<br>
+    スマホでご覧になる場合は、そのまま下にスクロールしてお読みください。
+  </footer>
+
+</div>
+
+<button id="toTop" aria-label="ページ上部へ戻る" title="ページ上部へ">↑</button>
+
+<script>
+  (function(){
+    var btn=document.getElementById('toTop');
+    function toggle(){ if(window.scrollY>500){btn.classList.add('show');}else{btn.classList.remove('show');} }
+    window.addEventListener('scroll',toggle,{passive:true});
+    btn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+    toggle();
+  })();
+</script>
+
+</body>
+</html>
