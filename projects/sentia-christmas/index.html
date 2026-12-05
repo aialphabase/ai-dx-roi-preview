@@ -38,13 +38,18 @@
     position:relative;
     min-height:100vh;
   }
-  /* ===== Background: black -> navy radial glow ===== */
+  /* ===== Background: Forge-generated Christmas illumination (main visual) ===== */
+  .bg-photo{
+    position:fixed;inset:0;z-index:-4;
+    background:#000 url("illumination.jpg") center 36%/cover no-repeat;
+  }
+  /* ===== Scrim + vignette over the illumination so text/UI keep strong contrast ===== */
   .bg-glow{
-    position:fixed;inset:0;z-index:-3;
+    position:fixed;inset:0;z-index:-3;pointer-events:none;
     background:
-      radial-gradient(120% 90% at 72% 38%, rgba(16,42,85,.95) 0%, rgba(10,20,48,.75) 38%, rgba(0,0,0,0) 70%),
-      radial-gradient(90% 70% at 20% 90%, rgba(20,10,40,.6) 0%, rgba(0,0,0,0) 60%),
-      #000;
+      radial-gradient(120% 80% at 50% 6%, rgba(2,4,12,.32) 0%, rgba(2,4,12,0) 55%),
+      linear-gradient(180deg, rgba(2,4,12,.76) 0%, rgba(2,4,12,.42) 34%, rgba(2,4,12,.52) 66%, rgba(2,4,12,.88) 100%),
+      radial-gradient(140% 120% at 50% 50%, rgba(0,0,0,0) 50%, rgba(0,0,0,.55) 100%);
   }
   /* ===== Diagonal light beams from the star ===== */
   .beams{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;mix-blend-mode:screen;}
@@ -176,6 +181,7 @@
 </style>
 </head>
 <body>
+<div class="bg-photo"></div>
 <div class="bg-glow"></div>
 <div class="beams">
   <div class="beam cyan"></div>
