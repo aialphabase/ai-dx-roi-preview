@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Sentia活用サポート｜AI実践会 勉強会参加者限定</title>
-<meta name="description" content="勉強会参加者限定。Sentiaの使い方・設定・活用方法の相談を、Telegramで1対1・月額1,000円で受け付けます。">
+<title>Sentia活用サポート｜Telegram 1対1</title>
+<meta name="description" content="AI実践会 会員限定のTelegram 1対1サポート。使い方の指南、おすすめの方法、トラブル対応まで。月額980円・カード決済。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
@@ -87,15 +87,11 @@
     border-radius:24px;padding:38px 26px;text-align:center;box-shadow:0 0 34px rgba(94,234,212,.14);}
   .join .lead{color:#e6f6f1;max-width:540px;margin:0 auto 30px;font-size:1.06rem;line-height:1.85;}
 
-  /* price block */
-  .code-block{margin:0 auto 30px;max-width:420px;background:linear-gradient(135deg,rgba(45,212,191,.16),rgba(15,118,110,.14));
-    border:1px solid rgba(94,234,212,.45);border-radius:20px;padding:26px 22px;box-shadow:0 0 30px rgba(94,234,212,.18);}
-  .code-label{font-size:1rem;color:#cfe2dc;font-weight:700;letter-spacing:.04em;margin-bottom:10px;}
-  .code-num{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;font-weight:900;
-    font-size:clamp(3.4rem,16vw,5rem);line-height:1;color:var(--teal);letter-spacing:.06em;
-    text-shadow:0 0 26px rgba(94,234,212,.6);font-variant-numeric:tabular-nums;}
-  .code-per{font-size:1.15rem;color:var(--muted);font-weight:700;margin-top:4px;letter-spacing:.04em;}
-  .code-hint{margin-top:12px;font-size:.96rem;color:#e6f6f1;}
+  /* mock card — white background, same frame as the QR card */
+  .qr-card{display:inline-block;background:#fff;border:1px solid rgba(94,234,212,.5);border-radius:14px;padding:18px;
+    box-shadow:0 0 30px rgba(94,234,212,.22);}
+  .qr-card svg{display:block;width:240px;height:240px;max-width:100%;}
+  .qr-cap{margin-top:16px;font-size:1rem;color:#d7e6e1;font-weight:500;}
 
   /* steps */
   .steps{display:flex;flex-direction:column;gap:14px;max-width:520px;margin:30px auto 0;text-align:left;}
@@ -105,14 +101,13 @@
   .step .s b{color:var(--teal);font-weight:900;}
 
   /* telegram link button */
-  .tg-link{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:900;font-size:1.08rem;
+  .line-link{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:900;font-size:1.08rem;
     margin-top:30px;padding:16px 36px;border-radius:999px;text-decoration:none;color:#04220f;
     background:linear-gradient(135deg,var(--teal),var(--teal2));
     box-shadow:0 6px 26px rgba(45,212,191,.45),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .15s;}
-  .tg-link:active{transform:scale(.97);}
-  .tg-link .arw{transition:transform .2s;}
-  .tg-link:hover .arw{transform:translateX(4px);}
-  .hint{margin-top:18px;font-size:.92rem;color:#a9bccb;}
+  .line-link:active{transform:scale(.97);}
+  .line-link .arw{transition:transform .2s;}
+  .line-link:hover .arw{transform:translateX(4px);}
 
   /* about */
   .about{background:linear-gradient(160deg,rgba(18,24,40,.92),rgba(13,19,34,.95));border:1px solid var(--line);
@@ -132,7 +127,9 @@
     .hero{padding:40px 0 28px;}
     .sec{padding:42px 0;}
     .join{padding:30px 20px;}
-    .tg-link{width:100%;}
+    .line-link{width:100%;}
+    .qr-card{padding:14px;}
+    .qr-card svg{width:220px;height:220px;}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;}}
 </style>
@@ -150,10 +147,10 @@
 <!-- Hero -->
 <section class="hero">
   <div class="wrap">
-    <span class="eyebrow">Member Support</span>
-    <h1>Sentia<span class="hl">活用サポート</span></h1>
-    <p class="sub"><b>勉強会参加者限定</b> ・ Telegramで1対1</p>
-    <p class="hero-note">勉強会で学んだことを、一人で抱え込まずに。使っている中で困ったことを、気軽に相談できます。</p>
+    <span class="eyebrow">Member Benefit</span>
+    <h1>Sentia活用サポート<br><span class="hl">Telegram 1対1</span></h1>
+    <p class="sub"><b>AI実践会 会員限定</b>・月額980円（カード決済）</p>
+    <p class="hero-note">登録後、1対1のTelegramチャットで使い方の指南からトラブル対応まで、毎日使えるAI活用を一緒に定着させます。</p>
   </div>
 </section>
 
@@ -161,40 +158,61 @@
 <section class="sec" id="join">
   <div class="wrap">
     <div class="join">
-      <p class="lead">勉強会に参加された方は、以下の手順でTelegramサポートをご利用いただけます。</p>
+      <p class="lead">次の手順で、Telegramのサポートチャットをご利用いただけます。スマートフォンからで結構です。</p>
 
-      <div class="code-block">
-        <div class="code-label">月額料金</div>
-        <div class="code-num">1,000円</div>
-        <div class="code-per">/月</div>
-        <div class="code-hint">月額 ・ 解約自由 ・ 勉強会参加者のみ</div>
+      <div class="qr-card">
+        <svg viewBox="0 0 240 240" width="240" height="240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Telegramサポートチャットのイメージ">
+          <rect x="0" y="0" width="240" height="240" rx="18" fill="#0e1621"/>
+          <!-- header -->
+          <path d="M0 18 a18 18 0 0 1 18 -18 h204 a18 18 0 0 1 18 18 v28 h-240 z" fill="#17212b"/>
+          <circle cx="27" cy="23" r="13" fill="#2dd4bf"/>
+          <text x="27" y="28" font-family="'Noto Sans JP',sans-serif" font-size="13" font-weight="900" fill="#04220f" text-anchor="middle">S</text>
+          <text x="47" y="20" font-family="'Noto Sans JP',sans-serif" font-size="12" font-weight="700" fill="#ffffff">MySentiaBot</text>
+          <rect x="47" y="25" width="30" height="13" rx="6.5" fill="#2dd4bf"/>
+          <text x="62" y="34.5" font-family="'Noto Sans JP',sans-serif" font-size="8" font-weight="700" fill="#04220f" text-anchor="middle">bot</text>
+          <!-- sent message bubble (right) -->
+          <rect x="118" y="68" width="102" height="34" rx="12" fill="#14544a"/>
+          <rect x="118" y="68" width="102" height="34" rx="12" fill="none" stroke="#5eead4" stroke-opacity=".55" stroke-width="1"/>
+          <text x="169" y="90" font-family="'Noto Sans JP',sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">サポート</text>
+          <!-- reply bubble (left) -->
+          <rect x="20" y="114" width="156" height="42" rx="12" fill="#17212b"/>
+          <text x="34" y="132" font-family="'Noto Sans JP',sans-serif" font-size="10.5" fill="#a9bccb">使い方をご案内します。</text>
+          <text x="34" y="147" font-family="'Noto Sans JP',sans-serif" font-size="10.5" fill="#a9bccb">お気軽にどうぞ。</text>
+          <!-- input field -->
+          <rect x="16" y="200" width="208" height="28" rx="14" fill="#242f3d"/>
+          <text x="30" y="218" font-family="'Noto Sans JP',sans-serif" font-size="11" fill="#6b7c8c">メッセージ…</text>
+          <circle cx="206" cy="214" r="11" fill="#2dd4bf"/>
+          <path d="M201 209 l9 5 -9 5 z" fill="#04220f"/>
+        </svg>
       </div>
+      <p class="qr-cap">これからTelegramのボットルームを作成します。上記はイメージです。</p>
 
       <div class="steps">
-        <div class="step"><span class="n">1</span><span class="s">Telegramで「<b>@MySentiaBot</b>」を開く</span></div>
-        <div class="step"><span class="n">2</span><span class="s">「<b>サポート</b>」と送るだけ</span></div>
+        <div class="step"><span class="n">1</span><span class="s">Telegramをスマホにインストール（まだの方は）</span></div>
+        <div class="step"><span class="n">2</span><span class="s"><b>@MySentiaBot</b> を検索して開く</span></div>
+        <div class="step"><span class="n">3</span><span class="s">メッセージ欄に「<b>サポート</b>」と送る</span></div>
       </div>
 
-      <a class="tg-link" href="https://t.me/MySentiaBot" target="_blank" rel="noopener">Telegramで「サポート」と送る <span class="arw">→</span></a>
-      <p class="hint">勉強会参加者のみご利用いただけます。</p>
+      <a class="line-link" href="https://t.me/MySentiaBot" target="_blank" rel="noopener">Telegramでサポートを利用 <span class="arw">→</span></a>
     </div>
   </div>
 </section>
 
-<!-- サポート内容 -->
+<!-- このサポートでできること -->
 <section class="sec" id="about">
   <div class="wrap">
     <div class="sec-head">
-      <span class="k">What we cover</span>
-      <h2>サポート内容</h2>
+      <span class="k">About this support</span>
+      <h2>このサポートでできること</h2>
     </div>
     <div class="about">
-      <p>勉強会で学んだことを実際に使う中で、「ここで詰まった」「この場合はどうすればいいのだろう」と感じることがあるかと思います。そんなときに、1対1で相談できるサポートです。遠慮なさらず、わからないことをそのままお書きください。</p>
+      <p>Sentiaを登録したあと、「何から聞けばいいか分からない」「ここがうまくいかない」という壁は誰にでもあります。このサポートでは、1対1のチャットで、その壁を一緒に越えていきます。</p>
+      <p>毎日使うことを前提に、あなたの生活に合ったAI活用方法を一緒に見つけていきましょう。</p>
       <div class="topics">
-        <span>Sentiaの使い方</span>
-        <span>登録・設定・ログイン</span>
-        <span>活用方法の相談</span>
-        <span>「これできる？」の何でも</span>
+        <span>使い方の指南</span>
+        <span>おすすめの方法</span>
+        <span>トラブル対応</span>
+        <span>毎日の定着サポート</span>
       </div>
     </div>
   </div>
@@ -202,8 +220,8 @@
 
 <footer>
   <div class="wrap">
-    <div class="made">学んだことを、一人で抱え込まずに。</div>
-    <div>AI実践会 ・ 勉強会参加者限定</div>
+    <div class="made">毎日使うAI活用を、一緒に定着させましょう。</div>
+    <div>AI実践会 ・ Telegram活用サポート</div>
   </div>
 </footer>
 <script>
