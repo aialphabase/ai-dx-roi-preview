@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Sentia Christmas 2026 — Illumination</title>
+<meta name="description" content="Sentia クリスマス — シネマティックなイルミネーションとWebGLアニメーションツリー。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#05060a; --gold:#f5d442; --gold2:#ffe27a; --green:#39ff8a;
+    --cyan:#2bd9ff; --magenta:#ff3d8a; --white:#ffffff; --ink:#eaf2ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    font-family:"Noto Sans JP",system-ui,sans-serif;
+    background:var(--bg); color:var(--ink);
+    overflow:hidden; position:fixed; inset:0;
+    -webkit-user-select:none; user-select:none;
+  }
+  /* Forge cinematic illumination as the fixed backdrop (same asset as sentia-christmas) */
+  .bg{position:fixed;inset:0;z-index:0;
+    background:#05060a url("illumination.jpg") center 34%/cover no-repeat;}
+  /* scrim + vignette so the glowing tree + text keep strong contrast over the bright photo */
+  .scrim{position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:
+      radial-gradient(120% 95% at 62% 40%, rgba(0,0,0,0) 30%, rgba(0,0,0,.42) 78%, rgba(0,0,0,.72) 100%),
+      linear-gradient(180deg, rgba(5,6,10,.55) 0%, rgba(5,6,10,0) 26%, rgba(5,6,10,0) 60%, rgba(5,6,10,.6) 100%);}
+  /* WebGL tree canvas sits above the photo, below the text */
+  #scene{position:fixed;inset:0;z-index:2;display:block;width:100%;height:100%;touch-action:none;}
+  .topbar{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;justify-content:space-between;
+    align-items:center;padding:16px 20px;padding-top:calc(16px + env(safe-area-inset-top));}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:900;letter-spacing:.05em;color:#fff;
+    font-size:.95rem;text-shadow:0 0 14px rgba(0,0,0,.8),0 0 16px rgba(255,255,255,.3);}
+  .brand .dot{width:11px;height:11px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green);}
+  .caption{position:fixed;left:0;right:0;bottom:0;z-index:6;text-align:center;
+    padding:0 22px calc(30px + env(safe-area-inset-bottom));pointer-events:none;}
+  .caption .eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.74rem;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);margin-bottom:10px;
+    text-shadow:0 0 16px rgba(245,212,66,.9),0 1px 3px rgba(0,0,0,.95);}
+  .caption h1{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;
+    font-size:clamp(1.7rem,7vw,2.9rem);line-height:1.16;color:#fff;letter-spacing:.01em;
+    text-shadow:0 2px 0 #141000,0 0 22px rgba(245,212,66,.5),0 0 50px rgba(43,217,255,.3),0 2px 6px rgba(0,0,0,.95);}
+  .caption h1 .g{color:var(--gold);text-shadow:0 2px 0 #6b5200,0 0 26px rgba(245,212,66,.7),0 2px 6px rgba(0,0,0,.9);}
+  .caption .sub{margin-top:10px;font-weight:700;font-size:clamp(.86rem,3vw,1.02rem);color:#fff;
+    text-shadow:0 1px 6px rgba(0,0,0,.95),0 0 14px rgba(43,217,255,.3);}
+  .hint{position:fixed;top:calc(58px + env(safe-area-inset-top));right:20px;z-index:6;
+    font-size:.72rem;font-weight:700;color:rgba(255,255,255,.78);letter-spacing:.04em;
+    text-shadow:0 1px 4px rgba(0,0,0,.95);}
+  #loader{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--bg);transition:opacity .6s ease;}
+  #loader.hide{opacity:0;pointer-events:none;}
+  #loader .ring{width:46px;height:46px;border-radius:50%;border:3px solid rgba(255,255,255,.15);
+    border-top-color:var(--green);border-right-color:var(--gold);animation:spin 1s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @media (prefers-reduced-motion:reduce){ .hint{display:none;} }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="scrim"></div>
+<canvas id="scene"></canvas>
+
+<header class="topbar">
+  <div class="brand"><span class="dot"></span>Sentia</div>
+</header>
+<div class="hint">ドラッグで回す</div>
+
+<div class="caption">
+  <span class="eyebrow">Christmas 2026</span>
+  <h1>灯すように、<br><span class="g">AIの力を灯す。</span></h1>
+  <p class="sub">Merry Christmas ・ Sentia</p>
+</div>
+
+<div id="loader"><div class="ring"></div></div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const isMobile = Math.min(innerWidth, innerHeight) < 760;
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const canvas = document.getElementById('scene');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true, powerPreference:'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, isMobile ? 1.75 : 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+
+const scene = new THREE.Scene();           // transparent: photo shows through
+const camera = new THREE.PerspectiveCamera(42, innerWidth/innerHeight, 0.1, 100);
+camera.position.set(0, 2.4, 11.5);
+
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.dampingFactor = 0.06; controls.enablePan = false;
+controls.minDistance = 7; controls.maxDistance = 16;
+controls.minPolarAngle = Math.PI*0.30; controls.maxPolarAngle = Math.PI*0.62;
+controls.autoRotate = !REDUCE; controls.autoRotateSpeed = 0.5;
+
+/* place the tree center-right to sit over the photo's tree */
+function layout(){
+  const right = innerWidth > 760 ? 1.7 : 0.9;   // desktop pushes further right
+  controls.target.set(right, 2.1, 0);
+  camera.position.x = right;
+}
+layout();
+
+/* lights */
+scene.add(new THREE.AmbientLight(0x223344, 0.5));
+const key = new THREE.PointLight(0xfff0c0, 55, 40, 2); key.position.set(4, 8, 6); scene.add(key);
+const rim = new THREE.PointLight(0x2bd9ff, 35, 40, 2); rim.position.set(-6, 3, -4); scene.add(rim);
+
+const tree = new THREE.Group();
+tree.position.x = (innerWidth > 760 ? 1.7 : 0.9);
+scene.add(tree);
+
+const foliageMat = new THREE.MeshStandardMaterial({ color:0x0c3a22, roughness:0.85, metalness:0.05, emissive:0x062014, emissiveIntensity:0.6, flatShading:true });
+[ {y:1.05,r:2.55,h:2.4},{y:2.55,r:2.05,h:2.3},{y:3.95,r:1.55,h:2.1},{y:5.25,r:1.05,h:1.9} ].forEach(t=>{
+  const m = new THREE.Mesh(new THREE.ConeGeometry(t.r,t.h,40,1,true), foliageMat); m.position.y=t.y; tree.add(m);
+});
+const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.3,1.1,16), new THREE.MeshStandardMaterial({color:0x2a1a0c,roughness:0.9}));
+trunk.position.y=0.05; tree.add(trunk);
+
+function makeGlowTexture(){
+  const s=64,c=document.createElement('canvas');c.width=c.height=s;const x=c.getContext('2d');
+  const g=x.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);
+  g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(0.25,'rgba(255,255,255,0.85)');
+  g.addColorStop(0.55,'rgba(255,255,255,0.25)');g.addColorStop(1,'rgba(255,255,255,0)');
+  x.fillStyle=g;x.fillRect(0,0,s,s);const t=new THREE.CanvasTexture(c);t.needsUpdate=true;return t;
+}
+const glowTex = makeGlowTexture();
+
+const GAR = isMobile?150:240;
+const garGeo=new THREE.BufferGeometry();
+const gp=new Float32Array(GAR*3),gc=new Float32Array(GAR*3),gs=new Float32Array(GAR),gph=new Float32Array(GAR);
+const palette=[new THREE.Color(0x2bd9ff),new THREE.Color(0xff3d8a),new THREE.Color(0xf5d442),new THREE.Color(0x39ff8a),new THREE.Color(0xffffff)];
+for(let i=0;i<GAR;i++){
+  const t=i/GAR, y=0.7+t*5.4, radius=2.55*(1-t)+0.35, ang=t*Math.PI*2*6.0;
+  gp[i*3]=Math.cos(ang)*radius; gp[i*3+1]=y; gp[i*3+2]=Math.sin(ang)*radius;
+  const col=palette[i%palette.length]; gc[i*3]=col.r; gc[i*3+1]=col.g; gc[i*3+2]=col.b;
+  gs[i]=(isMobile?26:34)*(0.7+Math.random()*0.6); gph[i]=Math.random()*Math.PI*2;
+}
+garGeo.setAttribute('position',new THREE.BufferAttribute(gp,3));
+garGeo.setAttribute('aColor',new THREE.BufferAttribute(gc,3));
+garGeo.setAttribute('aSize',new THREE.BufferAttribute(gs,1));
+garGeo.setAttribute('aPhase',new THREE.BufferAttribute(gph,1));
+const garMat=new THREE.ShaderMaterial({
+  uniforms:{uTime:{value:0},uTex:{value:glowTex},uPix:{value:renderer.getPixelRatio()}},
+  transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+  vertexShader:`attribute vec3 aColor;attribute float aSize;attribute float aPhase;uniform float uTime;uniform float uPix;
+    varying vec3 vColor;varying float vTw;
+    void main(){vColor=aColor;vTw=0.45+0.55*pow(0.5+0.5*sin(uTime*2.2+aPhase),1.6);
+      vec4 mv=modelViewMatrix*vec4(position,1.0);gl_PointSize=aSize*uPix*(1.0/-mv.z);gl_Position=projectionMatrix*mv;}`,
+  fragmentShader:`uniform sampler2D uTex;varying vec3 vColor;varying float vTw;
+    void main(){vec4 t=texture2D(uTex,gl_PointCoord);gl_FragColor=vec4(vColor*(0.7+vTw*1.3),t.a*vTw);}`
+});
+tree.add(new THREE.Points(garGeo,garMat));
+
+const ORN=isMobile?26:40;
+const ornMat=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xffffff,emissiveIntensity:1.4,roughness:0.25,metalness:0.1});
+const ornaments=new THREE.InstancedMesh(new THREE.SphereGeometry(0.13,16,16),ornMat,ORN);
+const dummy=new THREE.Object3D(), ornBase=[];
+for(let i=0;i<ORN;i++){
+  const t=0.12+Math.random()*0.82,y=0.7+t*5.2,radius=2.55*(1-t)+0.32,ang=Math.random()*Math.PI*2;
+  dummy.position.set(Math.cos(ang)*radius,y,Math.sin(ang)*radius);
+  dummy.scale.setScalar(0.8+Math.random()*0.7); dummy.updateMatrix();
+  ornaments.setMatrixAt(i,dummy.matrix);
+  const col=palette[Math.floor(Math.random()*palette.length)].clone();
+  ornBase.push({col,phase:Math.random()*Math.PI*2,speed:1.4+Math.random()*1.6});
+  ornaments.setColorAt(i,col);
+}
+ornaments.instanceMatrix.needsUpdate=true; if(ornaments.instanceColor) ornaments.instanceColor.needsUpdate=true;
+tree.add(ornaments);
+
+const starCore=new THREE.Mesh(new THREE.OctahedronGeometry(0.34,0),new THREE.MeshBasicMaterial({color:0xfff2b0}));
+starCore.position.y=6.55; tree.add(starCore);
+const starSprite=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xffe27a,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));
+starSprite.scale.set(3.4,3.4,1); starSprite.position.y=6.55; tree.add(starSprite);
+
+/* synced falling snow — matches the photo's falling snow, additive so it glows over the bright plaza */
+const SNOW=isMobile?280:560;
+const snowGeo=new THREE.BufferGeometry();
+const sp=new Float32Array(SNOW*3),ss=new Float32Array(SNOW),sph=new Float32Array(SNOW);
+const SPREAD=18,TOP=13,BOT=-1;
+for(let i=0;i<SNOW;i++){
+  sp[i*3]=(Math.random()-0.5)*SPREAD; sp[i*3+1]=BOT+Math.random()*(TOP-BOT); sp[i*3+2]=(Math.random()-0.5)*SPREAD;
+  ss[i]=(isMobile?14:18)*(0.5+Math.random()); sph[i]=Math.random()*Math.PI*2;
+}
+snowGeo.setAttribute('position',new THREE.BufferAttribute(sp,3));
+snowGeo.setAttribute('aSize',new THREE.BufferAttribute(ss,1));
+snowGeo.setAttribute('aPhase',new THREE.BufferAttribute(sph,1));
+const snowMat=new THREE.ShaderMaterial({
+  uniforms:{uTime:{value:0},uTex:{value:glowTex},uPix:{value:renderer.getPixelRatio()}},
+  transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+  vertexShader:`attribute float aSize;attribute float aPhase;uniform float uTime;uniform float uPix;varying float vA;
+    void main(){vec3 p=position;p.x+=sin(uTime*0.5+aPhase)*0.6;
+      float span=14.0; p.y=-1.0+mod((position.y+1.0)-uTime*0.9-aPhase*2.0,span);
+      vA=0.5+0.5*sin(uTime*1.5+aPhase);
+      vec4 mv=modelViewMatrix*vec4(p,1.0);gl_PointSize=aSize*uPix*(1.0/-mv.z);gl_Position=projectionMatrix*mv;}`,
+  fragmentShader:`uniform sampler2D uTex;varying float vA;
+    void main(){vec4 t=texture2D(uTex,gl_PointCoord);gl_FragColor=vec4(vec3(0.9,0.95,1.0),t.a*(0.4+vA*0.45));}`
+});
+scene.add(new THREE.Points(snowGeo,snowMat));
+
+const composer=new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene,camera));
+const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),isMobile?0.85:1.05,0.6,0.15);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+function onResize(){
+  const w=innerWidth,h=innerHeight;
+  camera.aspect=w/h; camera.updateProjectionMatrix();
+  renderer.setSize(w,h); composer.setSize(w,h); bloom.setSize(w,h);
+  const right=w>760?1.7:0.9; controls.target.set(right,2.1,0); tree.position.x=right;
+}
+addEventListener('resize',onResize);
+
+const clock=new THREE.Clock(); const tmpCol=new THREE.Color(); let started=false;
+function tick(){
+  const t=clock.getElapsedTime();
+  garMat.uniforms.uTime.value=t; snowMat.uniforms.uTime.value=t;
+  for(let i=0;i<ORN;i++){const d=ornBase[i];const k=0.55+0.45*Math.pow(0.5+0.5*Math.sin(t*d.speed+d.phase),1.5);
+    tmpCol.copy(d.col).multiplyScalar(0.6+k*1.6); ornaments.setColorAt(i,tmpCol);}
+  if(ornaments.instanceColor) ornaments.instanceColor.needsUpdate=true;
+  const s2=0.85+0.25*Math.sin(t*2.4); starSprite.scale.set(3.2*s2,3.2*s2,1);
+  starCore.rotation.y=t*0.8; starCore.rotation.x=t*0.4;
+  tree.rotation.y=Math.sin(t*0.25)*0.04;
+  controls.update(); composer.render();
+  if(!started){started=true;document.getElementById('loader').classList.add('hide');}
+  requestAnimationFrame(tick);
+}
+tick();
+</script>
+</body>
+</html>
