@@ -54,11 +54,46 @@
   #loader .ring{width:46px;height:46px;border-radius:50%;border:3px solid rgba(255,255,255,.15);
     border-top-color:var(--green);border-right-color:var(--gold);animation:spin 1s linear infinite;}
   @keyframes spin{to{transform:rotate(360deg);}}
+  /* CSS/SVG fallback tree — only shown when WebGL is unavailable */
+  .fallback{position:fixed;top:50%;left:50%;transform:translate(-50%,-54%);z-index:1;
+    width:min(64vw,300px);height:auto;opacity:0;pointer-events:none;
+    filter:drop-shadow(0 0 30px rgba(43,217,255,.42)) drop-shadow(0 0 16px rgba(255,61,138,.28));
+    animation:treeGlow 4s ease-in-out infinite;}
+  .fallback.show{opacity:1;}
+  .fallback .fstar{transform-origin:center;animation:twinkle 2.4s ease-in-out infinite;}
+  .fallback .flights circle{animation:lightBlink 2.2s ease-in-out infinite;}
+  .fallback .flights circle:nth-child(3n){animation-delay:.55s;}
+  .fallback .flights circle:nth-child(3n+1){animation-delay:1.1s;}
+  @keyframes treeGlow{0%,100%{filter:drop-shadow(0 0 20px rgba(43,217,255,.32)) drop-shadow(0 0 10px rgba(255,61,138,.2));}50%{filter:drop-shadow(0 0 38px rgba(43,217,255,.6)) drop-shadow(0 0 18px rgba(255,61,138,.4));}}
+  @keyframes twinkle{0%,100%{opacity:.7;transform:scale(.92);}50%{opacity:1;transform:scale(1.1);}}
+  @keyframes lightBlink{0%,100%{opacity:.5;}50%{opacity:1;}}
   @media (prefers-reduced-motion:reduce){ .hint{display:none;} }
 </style>
 </head>
 <body>
 <canvas id="scene"></canvas>
+<svg id="fallback" class="fallback" viewBox="0 0 240 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <radialGradient id="ftier" cx="50%" cy="36%" r="78%"><stop offset="0" stop-color="#238a52"/><stop offset="55%" stop-color="#0d4a2c"/><stop offset="100%" stop-color="#062018"/></radialGradient>
+    <radialGradient id="fground" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="rgba(43,217,255,.55)"/><stop offset="60%" stop-color="rgba(43,127,255,.18)"/><stop offset="100%" stop-color="rgba(0,0,0,0)"/></radialGradient>
+    <filter id="fglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <ellipse cx="120" cy="292" rx="96" ry="22" fill="url(#fground)"/>
+  <g filter="url(#fglow)" stroke="#4dff7a" stroke-width="2" stroke-linejoin="round">
+    <path d="M120 44 L150 104 Q120 116 90 104 Z" fill="url(#ftier)"/>
+    <path d="M120 84 L166 158 Q120 172 74 158 Z" fill="url(#ftier)"/>
+    <path d="M120 128 L184 214 Q120 230 56 214 Z" fill="url(#ftier)"/>
+    <path d="M120 176 L202 268 Q120 286 38 268 Z" fill="url(#ftier)"/>
+  </g>
+  <rect x="108" y="270" width="24" height="26" rx="4" fill="#2a1a0c" stroke="#d9a441" stroke-width="1.6"/>
+  <g class="flights" filter="url(#fglow)">
+    <circle cx="120" cy="70" r="3" fill="#2bd9ff"/><circle cx="104" cy="96" r="3" fill="#ff3d8a"/><circle cx="136" cy="96" r="3" fill="#f5d442"/>
+    <circle cx="92" cy="140" r="3.2" fill="#2bd9ff"/><circle cx="120" cy="132" r="3.2" fill="#f5d442"/><circle cx="148" cy="140" r="3.2" fill="#ff3d8a"/>
+    <circle cx="78" cy="196" r="3.4" fill="#ff3d8a"/><circle cx="108" cy="188" r="3.4" fill="#2bd9ff"/><circle cx="138" cy="190" r="3.4" fill="#f5d442"/><circle cx="162" cy="200" r="3.4" fill="#2bd9ff"/>
+    <circle cx="60" cy="252" r="3.6" fill="#f5d442"/><circle cx="96" cy="244" r="3.6" fill="#ff3d8a"/><circle cx="128" cy="246" r="3.6" fill="#2bd9ff"/><circle cx="160" cy="250" r="3.6" fill="#f5d442"/><circle cx="184" cy="258" r="3.6" fill="#ff3d8a"/>
+  </g>
+  <g class="fstar" filter="url(#fglow)"><path d="M120 14 L127 38 L152 38 L132 52 L139 76 L120 61 L101 76 L108 52 L88 38 L113 38 Z" fill="#0a2a18" stroke="#39ff8a" stroke-width="2.4" stroke-linejoin="round"/><circle cx="120" cy="46" r="4" fill="#fff"/></g>
+</svg>
 <div class="vignette"></div>
 
 <header class="topbar">
@@ -92,6 +127,20 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const isMobile = Math.min(innerWidth, innerHeight) < 760;
 const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* WebGL availability guard — if WebGL is unavailable, show the CSS/SVG fallback tree and stop */
+function showFallback(){
+  document.getElementById('fallback').classList.add('show');
+  document.getElementById('loader').classList.add('hide');
+  const h=document.querySelector('.hint'); if(h) h.style.display='none';
+}
+function webglOK(){
+  try{ const c=document.createElement('canvas');
+    return !!(window.WebGLRenderingContext && (c.getContext('webgl')||c.getContext('experimental-webgl')));
+  }catch(e){ return false; }
+}
+try {
+if(!webglOK()) throw new Error('no-webgl');
 
 const canvas = document.getElementById('scene');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:false, powerPreference:'high-performance' });
@@ -356,6 +405,9 @@ function tick(){
   requestAnimationFrame(tick);
 }
 tick();
+} catch(err){
+  showFallback();
+}
 </script>
 </body>
 </html>

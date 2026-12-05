@@ -96,6 +96,19 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 const isMobile = Math.min(innerWidth, innerHeight) < 760;
 const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* WebGL availability guard — if WebGL is unavailable, the cinematic photo backdrop + text remain; just stop the loader */
+function hideLoader(){
+  document.getElementById('loader').classList.add('hide');
+  const h=document.querySelector('.hint'); if(h) h.style.display='none';
+}
+function webglOK(){
+  try{ const c=document.createElement('canvas');
+    return !!(window.WebGLRenderingContext && (c.getContext('webgl')||c.getContext('experimental-webgl')));
+  }catch(e){ return false; }
+}
+try {
+if(!webglOK()) throw new Error('no-webgl');
+
 const canvas = document.getElementById('scene');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true, powerPreference:'high-performance' });
 renderer.setPixelRatio(Math.min(devicePixelRatio, isMobile ? 1.75 : 2));
@@ -247,6 +260,9 @@ function tick(){
   requestAnimationFrame(tick);
 }
 tick();
+} catch(err){
+  hideLoader();
+}
 </script>
 </body>
 </html>
