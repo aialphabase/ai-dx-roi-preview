@@ -1,0 +1,336 @@
+/* ===== AIウェルネスクラブ =====
+   手づくりの小さなアプリ。装飾は最小限、文字と色で伝える。
+   色はすべて :root の変数で管理する。
+   ============================== */
+
+:root {
+  --bg: #FFF9F0;
+  --surface: #FFFFFF;
+  --primary: #2D6A4F;        /* 深い緑 */
+  --primary-light: #D8F3DC;
+  --accent: #FF6B35;         /* 暖オレンジ（ストリーク用） */
+  --accent-bg: #FFF3E0;
+  --text: #1A1A1A;
+  --text-secondary: #555;
+  --border: #E8E0D4;
+  --radius-card: 12px;
+  --radius-btn: 8px;
+  --radius-pill: 999px;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --pad: 24px;
+  --footer-color: #999;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== 画面 ===== */
+.screen {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--pad);
+  padding-bottom: 0;
+}
+.screen.is-active {
+  display: flex;
+}
+
+.screen-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-top: 16px;
+}
+.screen-body-center {
+  justify-content: center;
+  text-align: center;
+}
+
+.screen-footer {
+  padding-bottom: 24px;
+}
+/* オンボーディングのCTAは常に全幅（1画面1アクション・大きく） */
+.screen-footer .btn {
+  width: 100%;
+}
+
+/* ===== 見出し・本文 ===== */
+.title {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0 0 20px;
+  letter-spacing: 0.01em;
+}
+.question {
+  font-size: 18px;
+  color: var(--text-secondary);
+  margin: 0 0 28px;
+}
+
+/* ===== 入力 ===== */
+.text-input,
+.text-area {
+  width: 100%;
+  font-family: inherit;
+  font-size: 18px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-btn);
+  padding: 16px;
+  min-height: 56px;
+  transition: border-color 0.2s ease;
+}
+.text-input:focus,
+.text-area:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+.text-area {
+  resize: none;
+  line-height: 1.5;
+}
+.field-label {
+  display: block;
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+/* ===== 選択カード ===== */
+.choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 64px;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 16px 18px;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--text);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.choice-check {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  position: relative;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.choice-text {
+  display: flex;
+  flex-direction: column;
+}
+.choice-label {
+  font-size: 18px;
+  font-weight: 600;
+}
+.choice-desc {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+.choice.is-selected {
+  background: var(--primary-light);
+  border-color: var(--primary);
+}
+.choice.is-selected .choice-check {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+.choice.is-selected .choice-check::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 3px;
+  width: 5px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* ===== ボタン ===== */
+.btn {
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  min-height: 52px;
+  padding: 14px 20px;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+.btn-block {
+  width: 100%;
+}
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+.btn-primary:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.btn-outline {
+  background: var(--surface);
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+  min-height: 48px;
+}
+/* リマインドオプトインボタン */
+.reminder-btn {
+  margin-top: 12px;
+  font-size: 16px;
+}
+.reminder-btn.is-on {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ===== ホーム ===== */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0 20px;
+}
+.greeting {
+  font-size: 18px;
+  font-weight: 600;
+}
+.streak {
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  padding: 22px;
+  margin-bottom: 20px;
+}
+.card-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+.card-text {
+  font-size: 18px;
+  color: var(--text-secondary);
+  margin: 0 0 20px;
+}
+
+/* ===== 質問 ===== */
+.topbar-nav {
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0 16px;
+}
+.back-btn {
+  font-family: inherit;
+  font-size: 17px;
+  color: var(--primary);
+  background: none;
+  border: none;
+  padding: 10px 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.nav-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+}
+#question-send {
+  margin-top: 16px;
+}
+.answer {
+  margin-top: 20px;
+  background: var(--primary-light);
+  border-radius: var(--radius-card);
+  padding: 18px;
+}
+.answer-text {
+  margin: 0;
+  font-size: 17px;
+  color: var(--text);
+}
+
+/* ===== フッター（センティア署名） ===== */
+.footer {
+  font-size: 12px;
+  color: var(--footer-color);
+  text-align: center;
+  padding-bottom: 16px;
+  padding-top: 16px;
+}
+
+/* ===== トースト ===== */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 32px;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--text);
+  color: #fff;
+  font-size: 15px;
+  padding: 12px 20px;
+  border-radius: var(--radius-btn);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  max-width: 88%;
+  text-align: center;
+}
+.toast.is-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}

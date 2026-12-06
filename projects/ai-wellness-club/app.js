@@ -1,0 +1,276 @@
+/* ===== AIウェルネスクラブ app.js =====
+   画面はURLハッシュで管理。オンボーディングは localStorage にフラグを持つ。
+   ============================== */
+(function () {
+  "use strict";
+
+  var STORE = {
+    done: "awc_onboarding_done",
+    name: "awc_name",
+    goal: "awc_goal",
+    level: "awc_level",
+    optin: "notification_optin",
+    streak: "streak_dates",
+    lastNotify: "last_notification_date"
+  };
+
+  var screens = {};
+  document.querySelectorAll("[data-screen]").forEach(function (el) {
+    screens[el.id] = el;
+  });
+
+  var toastTimer = null;
+
+  function showToast(msg) {
+    var t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("is-show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      t.classList.remove("is-show");
+    }, 1800);
+  }
+
+  function show(id) {
+    Object.keys(screens).forEach(function (k) {
+      screens[k].classList.toggle("is-active", k === id);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function getHash() {
+    return (location.hash || "").replace(/^#/, "");
+  }
+
+  function onboardingDone() {
+    return localStorage.getItem(STORE.done) === "true";
+  }
+
+  // ---- 選択カード（Step2 / Step3 共通） ----
+  function bindChoiceList(listId, storeKey, nextBtnId) {
+    var list = document.getElementById(listId);
+    var nextBtn = document.getElementById(nextBtnId);
+    if (!list || !nextBtn) return;
+    list.addEventListener("click", function (e) {
+      var card = e.target.closest(".choice");
+      if (!card) return;
+      list.querySelectorAll(".choice").forEach(function (c) {
+        c.classList.remove("is-selected");
+        c.setAttribute("aria-checked", "false");
+      });
+      card.classList.add("is-selected");
+      card.setAttribute("aria-checked", "true");
+      if (storeKey) localStorage.setItem(storeKey, card.dataset.value);
+      nextBtn.disabled = false;
+    });
+  }
+
+  // ---- ルーティング ----
+  function route() {
+    // オンボーディング中はハッシュで画面を切り替えない（ステップは直接 show() で進む）
+    if (!onboardingDone()) return;
+    var h = getHash();
+    switch (h) {
+      case "home":
+        renderHome();
+        show("screen-home");
+        break;
+      case "question":
+        show("screen-question");
+        break;
+      default:
+        location.hash = "#home";
+    }
+  }
+
+  // 名前がすでに敬称で終わっていれば重ねない
+  function honorific(name) {
+    if (!name) return "";
+    if (/(さん|様|さま|ちゃん|くん|君)$/.test(name)) return name;
+    return name + "さん";
+  }
+
+  function renderHome() {
+    var name = localStorage.getItem(STORE.name) || "";
+    var g = document.getElementById("home-greeting");
+    g.textContent = name ? "こんにちは、" + honorific(name) : "こんにちは";
+    var streak = updateStreak();
+    var badge = document.getElementById("streak-badge");
+    if (badge) badge.textContent = "🔥 " + streak + "日";
+    renderReminderBtn();
+    maybeNotify();
+  }
+
+  // ---- 今日の日付（YYYY-MM-DD、ローカル基準） ----
+  function todayStr() {
+    var d = new Date();
+    var m = d.getMonth() + 1;
+    var day = d.getDate();
+    return (
+      d.getFullYear() +
+      "-" + (m < 10 ? "0" + m : m) +
+      "-" + (day < 10 ? "0" + day : day)
+    );
+  }
+
+  // 2つの YYYY-MM-DD が連続日か
+  function isConsecutive(a, b) {
+    var da = new Date(a + "T00:00:00");
+    var db = new Date(b + "T00:00:00");
+    return (db - da) / 86400000 === 1;
+  }
+
+  // 最長連続日数
+  function longestRun(dates) {
+    if (!dates.length) return 0;
+    var best = 1, cur = 1;
+    for (var i = 1; i < dates.length; i++) {
+      if (isConsecutive(dates[i - 1], dates[i])) {
+        cur++;
+        if (cur > best) best = cur;
+      } else {
+        cur = 1;
+      }
+    }
+    return best;
+  }
+
+  // 今日を streak_dates に登録し、最長連続日数を返す
+  function updateStreak() {
+    var dates;
+    try {
+      dates = JSON.parse(localStorage.getItem(STORE.streak)) || [];
+    } catch (e) {
+      dates = [];
+    }
+    if (!Array.isArray(dates)) dates = [];
+    var today = todayStr();
+    if (dates.indexOf(today) === -1) {
+      dates.push(today);
+      dates.sort();
+      localStorage.setItem(STORE.streak, JSON.stringify(dates));
+    }
+    return longestRun(dates);
+  }
+
+  // ---- リマインドオプトインボタン ----
+  function renderReminderBtn() {
+    var btn = document.getElementById("reminder-toggle");
+    if (!btn) return;
+    var on = localStorage.getItem(STORE.optin) === "true";
+    btn.classList.toggle("is-on", on);
+    btn.textContent = on ? "リマインド: ON" : "リマインドをONにする";
+  }
+
+  // ---- 通知トリガー（ホーム表示時・1日1回） ----
+  function maybeNotify() {
+    if (localStorage.getItem(STORE.optin) !== "true") return;
+    if (typeof Notification === "undefined") return;
+    if (Notification.permission !== "granted") return;
+    var today = todayStr();
+    if (localStorage.getItem(STORE.lastNotify) === today) return;
+    try {
+      new Notification("今日のAIレッスン、やりましたか？");
+      localStorage.setItem(STORE.lastNotify, today);
+    } catch (e) {}
+  }
+
+  // ---- 初期化 ----
+  function init() {
+    // Step1: 名前
+    var nameInput = document.getElementById("name-input");
+    var ob1 = document.getElementById("ob1-next");
+    nameInput.addEventListener("input", function () {
+      ob1.disabled = nameInput.value.trim() === "";
+    });
+    ob1.addEventListener("click", function () {
+      var v = nameInput.value.trim();
+      if (!v) return;
+      localStorage.setItem(STORE.name, v);
+      show("screen-onboarding-2");
+    });
+
+    // Step2 / Step3
+    bindChoiceList("goal-list", STORE.goal, "ob2-next");
+    bindChoiceList("level-list", STORE.level, "ob3-next");
+
+    document.getElementById("ob2-next").addEventListener("click", function () {
+      show("screen-onboarding-3");
+    });
+    document.getElementById("ob3-next").addEventListener("click", function () {
+      var name = localStorage.getItem(STORE.name) || "";
+      document.getElementById("welcome-title").textContent =
+        name ? "ようこそ、" + honorific(name) + "！" : "ようこそ！";
+      show("screen-onboarding-done");
+    });
+
+    // 完了
+    document.getElementById("ob-done").addEventListener("click", function () {
+      localStorage.setItem(STORE.done, "true");
+      location.hash = "#home";
+    });
+
+    // ホーム
+    document.getElementById("lesson-do").addEventListener("click", function () {
+      showToast("準備中です");
+    });
+    document.getElementById("go-question").addEventListener("click", function () {
+      location.hash = "#question";
+    });
+
+    // リマインドオプトイン
+    var reminderBtn = document.getElementById("reminder-toggle");
+    if (reminderBtn) {
+      reminderBtn.addEventListener("click", function () {
+        if (localStorage.getItem(STORE.optin) === "true") {
+          renderReminderBtn();
+          return;
+        }
+        if (typeof Notification === "undefined") {
+          showToast("この端末では通知を使えません");
+          return;
+        }
+        Notification.requestPermission().then(function (perm) {
+          if (perm === "granted") {
+            localStorage.setItem(STORE.optin, "true");
+            renderReminderBtn();
+            showToast("リマインドをONにしました");
+          } else {
+            showToast("通知が許可されませんでした");
+          }
+        });
+      });
+    }
+
+    // 質問
+    document.getElementById("back-home").addEventListener("click", function () {
+      location.hash = "#home";
+    });
+    document.getElementById("question-send").addEventListener("click", function () {
+      var area = document.getElementById("answer-area");
+      area.hidden = false;
+    });
+
+    window.addEventListener("hashchange", route);
+
+    // 起動時
+    if (!onboardingDone()) {
+      show("screen-onboarding-1");
+    } else {
+      route();
+    }
+
+    // Service Worker
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function () {});
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();

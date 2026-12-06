@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2D6A4F">
+  <title>AIウェルネスクラブ</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app" id="app">
+
+    <!-- ===== オンボーディング Step 1: 名前 ===== -->
+    <section class="screen" id="screen-onboarding-1" data-screen>
+      <div class="screen-body">
+        <h1 class="title">はじめまして！</h1>
+        <p class="question">お名前は何ですか？</p>
+        <input type="text" class="text-input" id="name-input" placeholder="例：田中さん" autocomplete="name" maxlength="40">
+      </div>
+      <div class="screen-footer">
+        <button class="btn btn-primary" id="ob1-next" disabled>続ける</button>
+        <div class="footer footer-inline">あなたのためのAI 〜センティア〜</div>
+      </div>
+    </section>
+
+    <!-- ===== オンボーディング Step 2: 目標 ===== -->
+    <section class="screen" id="screen-onboarding-2" data-screen>
+      <div class="screen-body">
+        <h1 class="title">1日にどれくらい<br>使いたいですか？</h1>
+        <div class="choice-list" id="goal-list" role="radiogroup" aria-label="使う時間">
+          <button class="choice" data-value="5" role="radio" aria-checked="false">
+            <span class="choice-check" aria-hidden="true"></span>
+            <span class="choice-text">
+              <span class="choice-label">ちょっとだけ（5分）</span>
+              <span class="choice-desc">AIに1つだけ聞いてみる</span>
+            </span>
+          </button>
+          <button class="choice" data-value="10" role="radio" aria-checked="false">
+            <span class="choice-check" aria-hidden="true"></span>
+            <span class="choice-text">
+              <span class="choice-label">1タスク（10分）</span>
+              <span class="choice-desc">1日1つ、AIにやらせる</span>
+            </span>
+          </button>
+          <button class="choice" data-value="20" role="radio" aria-checked="false">
+            <span class="choice-check" aria-hidden="true"></span>
+            <span class="choice-text">
+              <span class="choice-label">しっかり（20分）</span>
+              <span class="choice-desc">毎日レポート1本</span>
+            </span>
+          </button>
+        </div>
+      </div>
+      <div class="screen-footer">
+        <button class="btn btn-primary" id="ob2-next" disabled>続ける</button>
+        <div class="footer footer-inline">あなたのためのAI 〜センティア〜</div>
+      </div>
+    </section>
+
+    <!-- ===== オンボーディング Step 3: レベル ===== -->
+    <section class="screen" id="screen-onboarding-3" data-screen>
+      <div class="screen-body">
+        <h1 class="title">AIを使ったことは<br>ありますか？</h1>
+        <div class="choice-list" id="level-list" role="radiogroup" aria-label="AIの使用経験">
+          <button class="choice" data-value="none" role="radio" aria-checked="false">
+            <span class="choice-check" aria-hidden="true"></span>
+            <span class="choice-text">
+              <span class="choice-label">まだ使ったことない</span>
+            </span>
+          </button>
+          <button class="choice" data-value="some" role="radio" aria-checked="false">
+            <span class="choice-check" aria-hidden="true"></span>
+            <span class="choice-text">
+              <span class="choice-label">少し使った</span>
+              <span class="choice-desc">AIに質問したことはある</span>
+            </span>
+          </button>
+          <button class="choice" data-value="daily" role="radio" aria-checked="false">
+            <span class="choice-check" aria-hidden="true"></span>
+            <span class="choice-text">
+              <span class="choice-label">毎日使ってる</span>
+            </span>
+          </button>
+        </div>
+      </div>
+      <div class="screen-footer">
+        <button class="btn btn-primary" id="ob3-next" disabled>始める！</button>
+        <div class="footer footer-inline">あなたのためのAI 〜センティア〜</div>
+      </div>
+    </section>
+
+    <!-- ===== オンボーディング 完了 ===== -->
+    <section class="screen" id="screen-onboarding-done" data-screen>
+      <div class="screen-body screen-body-center">
+        <h1 class="title" id="welcome-title">ようこそ！</h1>
+        <p class="question">今日から毎日1つずつ、<br>AIに慣れていきましょう。</p>
+      </div>
+      <div class="screen-footer">
+        <button class="btn btn-primary" id="ob-done">はじめる</button>
+        <div class="footer footer-inline">あなたのためのAI 〜センティア〜</div>
+      </div>
+    </section>
+
+    <!-- ===== ホーム ===== -->
+    <section class="screen" id="screen-home" data-screen>
+      <header class="topbar">
+        <span class="greeting" id="home-greeting">こんにちは</span>
+        <span class="streak" id="streak-badge" title="連続日数">🔥 0日</span>
+      </header>
+      <div class="screen-body">
+        <div class="card lesson-card">
+          <h2 class="card-title">今日のレッスン</h2>
+          <p class="card-text">カリキュラム準備中。まもなく始められます。</p>
+          <button class="btn btn-primary btn-block" id="lesson-do">やる</button>
+        </div>
+        <button class="btn btn-outline btn-block" id="go-question">AIに質問する</button>
+        <button class="btn btn-outline btn-block reminder-btn" id="reminder-toggle">リマインドをONにする</button>
+      </div>
+      <footer class="footer">あなたのためのAI 〜センティア〜</footer>
+    </section>
+
+    <!-- ===== 質問 ===== -->
+    <section class="screen" id="screen-question" data-screen>
+      <header class="topbar topbar-nav">
+        <button class="back-btn" id="back-home" aria-label="戻る">← 戻る</button>
+        <h1 class="nav-title">AIに質問する</h1>
+      </header>
+      <div class="screen-body">
+        <label class="field-label" for="question-input">聞きたいことをどうぞ</label>
+        <textarea class="text-area" id="question-input" rows="2" placeholder="例：AIで何ができていますか？"></textarea>
+        <button class="btn btn-primary btn-block" id="question-send">送る</button>
+        <div class="answer" id="answer-area" hidden>
+          <p class="answer-text">準備中です。まもなく回答が表示されます。</p>
+        </div>
+      </div>
+      <footer class="footer">あなたのためのAI 〜センティア〜</footer>
+    </section>
+
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
