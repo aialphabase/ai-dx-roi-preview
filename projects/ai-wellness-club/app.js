@@ -14,6 +14,22 @@
     lastNotify: "last_notification_date"
   };
 
+  // ---- 質問送信エンドポイント ----
+  // 鍵はクライアント側に埋め込まれる（静的PWAの制約）。サーバ側で
+  // リダイレクト禁止・レート制限・origin チェックを併用すること。
+  var QUESTION_API = {
+    url: "https://aiwellness.biz/api/sentia-question.php",
+    key: "T3Ml1ihTAehI60NKvxucFkWnmqEkWLbgtlMTh3BV8YE"
+  };
+
+  // オンボーディングの保存値を設計書のラベルへ変換する
+  function levelLabel(v) {
+    return v === "daily" ? "上級" : v === "some" ? "中級" : "初級";
+  }
+  function goalLabel(v) {
+    return v === "20" ? "20分" : v === "10" ? "10分" : "5分";
+  }
+
   var screens = {};
   document.querySelectorAll("[data-screen]").forEach(function (el) {
     screens[el.id] = el;
@@ -246,9 +262,55 @@
     document.getElementById("back-home").addEventListener("click", function () {
       location.hash = "#home";
     });
-    document.getElementById("question-send").addEventListener("click", function () {
-      var area = document.getElementById("answer-area");
-      area.hidden = false;
+    var sendBtn = document.getElementById("question-send");
+    sendBtn.addEventListener("click", function () {
+      var input = document.getElementById("question-input");
+      var q = (input.value || "").trim();
+      if (!q) {
+        showToast("質問を入力してください");
+        return;
+      }
+      var payload = {
+        name: localStorage.getItem(STORE.name) || "",
+        question: q,
+        level: levelLabel(localStorage.getItem(STORE.level)),
+        goal: goalLabel(localStorage.getItem(STORE.goal)),
+        timestamp: new Date().toISOString()
+      };
+      var oldLabel = sendBtn.textContent;
+      sendBtn.disabled = true;
+      sendBtn.textContent = "送信中…";
+      var ctrl = new AbortController();
+      var timer = setTimeout(function () {
+        ctrl.abort();
+      }, 10000);
+      fetch(QUESTION_API.url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + QUESTION_API.key
+        },
+        body: JSON.stringify(payload),
+        redirect: "manual",
+        signal: ctrl.signal
+      })
+        .then(function (res) {
+          if (res.status >= 200 && res.status < 300) {
+            input.value = "";
+            showToast("受け取りました。明日届きます。");
+            location.hash = "#home";
+          } else {
+            showToast("送信に失敗しました。後でもう一度お試しください。");
+          }
+        })
+        .catch(function () {
+          showToast("送信に失敗しました。後でもう一度お試しください。");
+        })
+        .then(function () {
+          clearTimeout(timer);
+          sendBtn.disabled = false;
+          sendBtn.textContent = oldLabel;
+        });
     });
 
     window.addEventListener("hashchange", route);
