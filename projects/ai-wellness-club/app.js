@@ -258,6 +258,69 @@
       });
     }
 
+
+    // A receipt belongs to this browser, not to a name or a guessable user number.
+    var receiptStore = "awc_question_receipts_v1";
+    var pendingReceipt = null, pendingQuestion = null;
+    function receipts() {
+      try { return JSON.parse(localStorage.getItem(receiptStore) || "[]").filter(function (v) { return /^[a-f0-9]{64}$/.test(v); }); }
+      catch (_) { return []; }
+    }
+    function questionFetch(data, signal) {
+      return fetch(QUESTION_API.url, {
+        method: "POST",
+        headers: {"Content-Type": "application/json", "Authorization": "Bearer " + QUESTION_API.key},
+        body: JSON.stringify(data), redirect: "error", signal: signal, cache: "no-store"
+      }).then(function (res) {
+        if (!res.ok) throw new Error("question-request-failed");
+        return res.json();
+      });
+    }
+    var answersButton = document.createElement("button");
+    answersButton.type = "button";
+    answersButton.className = "btn btn-outline btn-block";
+    answersButton.textContent = "質問への回答を見る";
+    var answerPanel = document.createElement("div");
+    answerPanel.className = "card";
+    answerPanel.hidden = true;
+    answerPanel.setAttribute("aria-live", "polite");
+    answerPanel.style.overflowWrap = "anywhere";
+    document.getElementById("go-question").after(answersButton, answerPanel);
+    answersButton.addEventListener("click", function () {
+      answerPanel.hidden = false;
+      var codes = receipts();
+      if (!codes.length) {
+        answerPanel.textContent = "この端末から送った質問はまだありません。";
+        return;
+      }
+      answersButton.disabled = true;
+      answerPanel.textContent = "回答を確認しています…";
+      var ctrl = new AbortController();
+      var timer = setTimeout(function () { ctrl.abort(); }, 8000);
+      questionFetch({receipts: codes.slice(0, 20)}, ctrl.signal)
+        .then(function (result) {
+          if (result.status !== "ok" || !Array.isArray(result.items)) throw new Error("bad-response");
+          answerPanel.textContent = "";
+          if (!result.items.length) answerPanel.textContent = "受付済みの質問はまだありません。";
+          result.items.forEach(function (item) {
+            var block = document.createElement("article");
+            var title = document.createElement("h3"), body = document.createElement("p");
+            title.textContent = item.question;
+            body.textContent = item.answer === null ? "受付済み。回答は翌日以降にこちらで確認できます。" : item.answer;
+            body.style.whiteSpace = "pre-wrap";
+            block.append(title, body);
+            answerPanel.append(block);
+          });
+          if (codes.length > 20) {
+            var note = document.createElement("small");
+            note.textContent = "最近の20件を表示しています。";
+            answerPanel.append(note);
+          }
+        }).catch(function () {
+          answerPanel.textContent = "回答を確認できませんでした。しばらくしてから、もう一度お試しください。";
+        }).finally(function () { clearTimeout(timer); answersButton.disabled = false; });
+    });
+
     // 質問
     document.getElementById("back-home").addEventListener("click", function () {
       location.hash = "#home";
@@ -270,7 +333,20 @@
         showToast("質問を入力してください");
         return;
       }
+      try {
+        if (!pendingReceipt || pendingQuestion !== q) {
+          pendingReceipt = Array.from(crypto.getRandomValues(new Uint8Array(32)), function (v) {
+            return v.toString(16).padStart(2, "0");
+          }).join("");
+          pendingQuestion = q;
+        }
+        localStorage.setItem(receiptStore, JSON.stringify([pendingReceipt].concat(receipts().filter(function (v) { return v !== pendingReceipt; }))));
+      } catch (_) {
+        showToast("この端末に受付情報を保存できません。ブラウザーの設定をご確認ください。");
+        return;
+      }
       var payload = {
+        receipt: pendingReceipt,
         name: localStorage.getItem(STORE.name) || "",
         question: q,
         level: levelLabel(localStorage.getItem(STORE.level)),
@@ -284,24 +360,15 @@
       var timer = setTimeout(function () {
         ctrl.abort();
       }, 10000);
-      fetch(QUESTION_API.url, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": "Bearer " + QUESTION_API.key
-        },
-        body: JSON.stringify(payload),
-        redirect: "manual",
-        signal: ctrl.signal
-      })
-        .then(function (res) {
-          if (res.status >= 200 && res.status < 300) {
-            input.value = "";
-            showToast("受け取りました。明日届きます。");
-            location.hash = "#home";
-          } else {
-            showToast("送信に失敗しました。後でもう一度お試しください。");
-          }
+      questionFetch(payload, ctrl.signal)
+        .then(function (result) {
+          if (result.status !== "ok" || !result.id) throw new Error("not accepted");
+          pendingReceipt = null;
+          pendingQuestion = null;
+          input.value = "";
+          answerPanel.hidden = true;
+          showToast("リクエストを受け付けました。回答は翌日以降にアプリで確認できます。");
+          location.hash = "#home";
         })
         .catch(function () {
           showToast("送信に失敗しました。後でもう一度お試しください。");
