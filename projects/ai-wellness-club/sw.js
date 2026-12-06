@@ -1,7 +1,7 @@
 /* ===== Service Worker =====
    基本のキャッシュのみ。コアファイルは cache-first、他は network-first。
    ============================== */
-var CACHE = "awc-v1";
+var CACHE = "awc-v2";
 var CORE = [
   "./",
   "./index.html",
