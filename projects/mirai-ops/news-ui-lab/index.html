@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ミライニュース 画面の比較ラボ</title>
+<style>
+:root{--bg:#0f1216;--surface:#171b21;--line:#2a313a;--ink:#e8ecf1;--sub:#98a4b3;--gold:#c9a227;--accent:#7ec8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;line-height:1.7;word-break:auto-phrase}
+.wrap{max-width:760px;margin:0 auto;padding:20px 14px 50px}
+.eyebrow{font-size:12px;letter-spacing:.2em;color:var(--gold);font-weight:700}
+h1{font-size:22px;margin:4px 0 4px;line-height:1.4}
+.lead{font-size:13.5px;color:var(--sub);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tile:active{border-color:var(--gold)}
+.shot{position:relative;aspect-ratio:1/1;background:#03060c}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;left:8px;top:8px;min-width:34px;height:34px;padding:0 9px;border-radius:17px;background:var(--gold);color:#0f1216;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.cap{padding:10px 11px 12px}
+.cap b{display:block;font-size:15.5px;line-height:1.45}
+.cap span{display:block;font-size:12px;color:var(--sub);line-height:1.6;margin-top:3px}
+.cap i{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--accent);margin-top:7px}
+.note{font-size:12px;color:var(--sub);margin-top:16px;line-height:1.8}
+@media(min-width:700px){h1{font-size:26px}.grid{gap:16px}.cap b{font-size:18px}.cap span{font-size:13.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">ミライテラシー ／ 運営用</div>
+  <h1>ミライニュース 画面の比較ラボ</h1>
+  <p class="lead">中身はどれも同じです。出し方だけが違います。押すと実物が開きます。</p>
+
+  <div class="grid" id="grid"></div>
+
+  <p class="note">
+    優劣ではなく見くらべ用です。案を足すときは、このページの一覧（VERSIONS）に1件足します。<br>
+    スマホで見る想定。パソコンで開くと、A・B・C はどれも左の列にメニューが並びます。
+  </p>
+</div>
+<script>
+/* 案を足すときはここに1件足す（絵は img/ に正方形で置く） */
+var VERSIONS = [
+  {mark:'初版', name:'縦1枚',         desc:'上から順に全部が並ぶ。目次ボタンで飛ぶ', path:'',   img:'img/v0.jpg'},
+  {mark:'A',    name:'下にボタンの列', desc:'行き先がいつも画面の下に見えている',     path:'a/', img:'img/a.jpg'},
+  {mark:'B',    name:'入口カード',     desc:'一覧から選んで開き、「戻る」で帰る',     path:'b/', img:'img/b.jpg'},
+  {mark:'C',    name:'上にタブ',       desc:'見出しの下のタブで切り替える',           path:'c/', img:'img/c.jpg'}
+];
+var BASE = '../../mirai/news/', Q = '?m=mirai2609&src=web-mock';
+document.getElementById('grid').innerHTML = VERSIONS.map(function(v){
+  return '<a class="tile" href="' + BASE + v.path + Q + '">'
+    + '<div class="shot"><img src="' + v.img + '" alt="' + v.name + 'の画面"><span class="badge">' + v.mark + '</span></div>'
+    + '<div class="cap"><b>' + v.name + '</b><span>' + v.desc + '</span><i>開く →</i></div></a>';
+}).join('');
+</script>
+</body>
+</html>
