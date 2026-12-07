@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>ミライカルテ S4｜公開前確認</title>
+<style>
+:root{color-scheme:light;--ink:#192e48;--muted:#4e6276;--line:#dbe3eb;--blue:#183957;--accent:#e8c27d;--paper:#f2f5f8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Hiragino Sans","Yu Gothic",sans-serif}
+.wrap{max-width:1400px;margin:auto;padding:0 32px}.top{background:#122a40;color:white;border-bottom:4px solid var(--accent)}.top .wrap{padding-block:30px 27px}.eyebrow{color:#f6dba9;font-size:.82rem;font-weight:700;letter-spacing:.08em}.top h1{font-size:clamp(1.8rem,4vw,3rem);letter-spacing:.01em;margin:.2em 0 .25em;line-height:1.18}.top p{margin:.2em 0;color:#e0e9f3;max-width:62ch}
+main.wrap{padding-block:23px 40px}a{color:#155b88;text-underline-offset:.18em}a:focus-visible,iframe:focus-visible{outline:3px solid #4883b1;outline-offset:3px}.grid{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(360px,.87fr);gap:24px;align-items:start}
+article section,.preview,.decision{background:white;border:1px solid var(--line);border-radius:13px;padding:19px 22px;margin-bottom:13px}h2{font-size:1.18rem;line-height:1.35;margin:0 0 10px}h3{font-size:1.04rem;margin:.9em 0 .3em}p{margin:.3em 0 .55em}.badge{display:inline-block;background:#eaf0f6;color:#294a67;border-radius:5px;font-weight:700;font-size:.76rem;padding:2px 7px;margin-right:5px;white-space:nowrap}.hot{background:#f9e8dc;color:#82380d}.small{font-size:.85rem;color:var(--muted)}ul,ol{margin:.3em 0 .5em;padding-left:1.35em}li+li{margin-top:.42em}.decision{background:#fff8e9;border-color:#e9d6ae}.preview{position:sticky;top:14px}.preview header{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:8px}.preview h2{margin:0}.button{display:inline-block;background:var(--blue);color:white;border-radius:7px;text-decoration:none;padding:.44em .76em;font-weight:700;font-size:.86rem}.button:hover{text-decoration:underline}iframe{width:100%;height:clamp(420px,69vh,760px);display:block;border:1px solid #b9c9da;border-radius:9px;background:#f7f9fc}.notice{padding:.6rem .75rem;border-left:3px solid #b2894c;background:#faf3e5}.ref{font-size:.85rem}
+@media(max-width:900px){.wrap{padding-inline:16px}.grid{display:flex;flex-direction:column}.grid>*{width:100%}.preview{position:static;order:-1}iframe{height:560px}}
+@media print{body,.top{background:#fff;color:#111}.wrap{max-width:none;padding-inline:0}.top .wrap,main.wrap{padding-block:8px}.top p,.eyebrow{color:#293e54}.grid{display:block}.preview,.button{display:none}article section,.decision{break-inside:avoid;margin-bottom:6px;padding:8px 12px}body{font-size:10pt}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="eyebrow">木原さん向け　｜　公開前レビュー　｜　2026年12月7日</div>
+<h1>ミライカルテ S4｜公開前チェック</h1>
+<p>サトシビジョンのパス購入・登録後に使う会員向けカルテです。入力から3か月の学習提案、初回教材への入口までを確認します。一般向け「お金のカルテ」と販売LPは別審査です。</p>
+</div></header>
+<main class="wrap"><div class="grid">
+<article aria-label="審査項目">
+<section class="decision"><h2>今日判断していただきたいこと</h2><p><strong>①初版の取得項目と保存範囲　②数値・文言の修正条件　③教材に入る前の最終確認</strong></p><p class="small">対象は右のS4（全17画面）。本ページは確認用で、公開承認や本番実装を示すものではありません。</p></section>
+<section><h2><span class="badge">02・04–05・09–13</span> 入力とデータの扱い</h2>
+<p>取得候補は、ニックネーム・年齢等のプロフィール、本人／世帯の手取り・生活費・返済、資産内訳・積立可能額、目標・自由記述、関心・AI利用・理解度。</p>
+<ul><li>結果や教材選びに使う項目だけ残し、必須／任意、不明・回答しない場合の扱いを決める。氏名・口座番号などを自由記述に入れないよう案内する。</li><li>入力前に利用目的とプライバシーポリシーを表示。本番は保存先・期間・閲覧権限・削除窓口、会員ID・メールとの連携、外部AI／委託先への送信有無を確認。</li><li>カルテの提供と講座・イベント告知は別。告知に使う案は、任意選択と配信停止の扱いを別途レビュー。</li></ul>
+<p class="small">S4のHTMLには、入力値をサーバーやブラウザーの永続領域に保存する処理は見当たりません。本番は未確認です。「同期する」の表示も実装に合わせて見直します。</p></section>
+<section><h2><span class="badge hot">優先</span><span class="badge">01・06–08・11・14・17</span> 試算と表現</h2>
+<ul><li><strong>3か月は学習期間、1,000万円は目標。</strong>「BTCの積み立てだけでも資産を増やすことができる」「誰にとっても1,000万円までの差額も超えて」などは成果を約束するように読めないか確認。特定の資産・配分・売買を勧める見え方も確認。</li><li><strong>07は過去、08は将来の仮定。</strong>07はFRED・評価日・対象期間、08は初期0円・月末積立・金利／価格変動の仮定・税や費用を近くに表示。年5％はBTCの予測ではなく、下落条件も同じ重みで示す。11の必要年率は目標からの逆算で、推奨利回りではない。</li><li><strong>数字の連動を修正。</strong>05で月8万円を別の額に変えると、07・08の見出しと08のグラフは入力に連動する一方、表の金額は8万円の例のまま。すべて連動させるか、表・見出しを固定の例として明示する。08で表示する下落条件も表と揃える。</li></ul></section>
+<section><h2><span class="badge">12–17</span> 学びの提案と出口</h2>
+<ul><li>関心・クイズ回答を変えて、学習提案にどの程度反映されるか確認。現状の3か月プランは固定の文言を含むため、実際の個別化に合わせて表現する。</li><li>15の動画、17の教材リンクはS4では画面やメッセージのみ。実動画と教材を接続した版を再確認し、「YES」「今始める」が契約・課金ではなく、教材への移動だと明示する。</li></ul></section>
+<section class="ref"><h2>確認資料</h2><p><a href="https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/">個人情報保護委員会：通則編</a> ／ <a href="https://www.fsa.go.jp/common/law/guide/kinyushohin/07.html">金融庁：投資助言・代理業</a> ／ <a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/">消費者庁：優良誤認表示</a></p></section>
+</article>
+<aside class="preview" aria-label="S4実画面">
+<header><h2>S4 実画面・17ステップ</h2><a class="button" href="s4-spin.html" target="_blank" rel="noopener noreferrer">別タブで全画面表示 ↗</a></header>
+<p class="small notice">初期値は架空のサンプルです。確認には実在の個人情報や資産情報を入れないでください。</p>
+<iframe src="s4-spin.html" title="ミライカルテ S4 確認用プレビュー" referrerpolicy="no-referrer"></iframe>
+<p class="small"><strong>最短の確認順：</strong>02 入力前 → 05 積立額を変更 → 07・08 数値比較 → 11 必要年率 → 15–17 動画・教材への導線。</p>
+</aside>
+</div></main>
+</body>
+</html>
