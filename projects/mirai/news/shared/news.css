@@ -1,0 +1,158 @@
+/* ミライニュース 共通の見た目（初版 index.html と同じ） */
+:root{
+  --bg:#0f1216; --surface:#171b21; --surface2:#1c222b; --line:#2a313a;
+  --ink:#e8ecf1; --sub:#98a4b3; --gold:#c9a227; --accent:#7ec8ff;
+  --up:#6ee7b7; --down:#f87171; --flat:#98a4b3;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;
+  font-size:16px;line-height:1.9;
+  word-break:auto-phrase;line-break:strict;overflow-wrap:anywhere}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--accent)}
+.ph{display:inline-block;text-wrap:balance}
+.nb{white-space:nowrap}
+.mono{font-family:"IBM Plex Mono",monospace}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 70px}
+
+/* 見出しまわり */
+.homelink{font-size:13px;color:var(--sub);text-decoration:none}
+.eyebrow{font-size:12.5px;letter-spacing:.22em;color:var(--gold);font-weight:600;margin-top:14px}
+h1{font-family:"Shippori Mincho",serif;font-size:clamp(28px,6vw,38px);margin:6px 0 4px;line-height:1.35}
+.tagline{color:var(--sub);font-size:14.5px;margin:0 0 4px}
+
+/* ① 市場モニター帯 */
+.monitor{margin:18px 0 0;background:linear-gradient(160deg,#1b2230,#141922);
+  border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:12px 12px 10px}
+.mon-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.mon-head b{font-size:13.5px;letter-spacing:.06em}
+.mon-time{font-size:11.5px;color:var(--sub)}
+.mon-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mon-cell{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:8px;padding:7px 4px 6px;text-align:center;min-width:0}
+.mon-name{font-size:11.5px;color:var(--sub);line-height:1.4;white-space:nowrap}
+.mon-val{font-family:"IBM Plex Mono",monospace;font-size:16px;font-weight:500;line-height:1.35;white-space:nowrap}
+.mon-val small{font-size:10px;color:var(--sub);font-family:inherit;margin-left:1px}
+.mon-pct{font-family:"IBM Plex Mono",monospace;font-size:12px;line-height:1.3;white-space:nowrap}
+.up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--flat)}
+.mon-note{font-size:11.5px;color:var(--sub);margin:8px 2px 0;line-height:1.6}
+.tag-sample{display:inline-block;font-size:10.5px;color:var(--gold);border:1px solid var(--gold);border-radius:3px;padding:0 6px;margin-left:6px;line-height:1.6}
+@media(min-width:700px){.mon-grid{grid-template-columns:repeat(6,1fr)}}
+
+/* 目次 */
+.jump{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 0}
+.jump a{display:block;text-align:center;text-decoration:none;color:var(--ink);font-size:12.5px;line-height:1.4;
+  background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 2px}
+.jump a:active{border-color:var(--accent)}
+
+/* 区画 */
+section{margin-top:38px;scroll-margin-top:12px}
+h2.sec{font-size:13.5px;color:var(--gold);font-weight:700;letter-spacing:.12em;margin:0 0 14px;
+  padding-bottom:9px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+h2.sec .when{font-size:12px;color:var(--sub);font-weight:400;letter-spacing:0;white-space:nowrap}
+h3.title{font-family:"Shippori Mincho",serif;font-size:clamp(20px,5.2vw,27px);line-height:1.5;margin:14px 0 10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px}
+.card + .card{margin-top:12px}
+.figure{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#03060c;text-decoration:none}
+.figcap{font-size:12px;color:var(--sub);text-align:right;margin:5px 2px 0}
+p{margin:0 0 12px}
+.lead{color:#cfd6df}
+.h4{font-size:13px;color:var(--sub);font-weight:700;letter-spacing:.08em;margin:22px 0 10px}
+
+/* 今日のニュース */
+.snap{display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.snap-row{display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:baseline;padding:9px 12px;background:var(--surface)}
+.snap-row + .snap-row{border-top:1px solid var(--line)}
+.snap-name{font-size:14px}
+.snap-val{font-family:"IBM Plex Mono",monospace;font-size:15.5px;text-align:right;white-space:nowrap}
+.snap-note{grid-column:1/-1;font-size:12px;line-height:1.5}
+.point h4{font-size:17px;line-height:1.6;margin:0 0 10px;font-weight:700}
+.point .lbl{display:inline-block;font-size:11.5px;font-weight:700;border-radius:3px;padding:0 7px;line-height:1.8;margin-bottom:4px}
+.lbl.g{color:var(--sub);border:1px solid var(--line)}
+.lbl.k{color:#0f1216;background:var(--gold)}
+.point p:last-child{margin-bottom:0}
+.advice{border-left:3px solid var(--gold);background:linear-gradient(160deg,#1b2230,#141922)}
+.advice .who{font-size:12.5px;color:var(--gold);font-weight:700;margin-bottom:6px}
+.backnow{display:none;margin:0 0 12px;font-size:14px}
+.backnow button{font:inherit;color:var(--accent);background:none;border:1px solid var(--accent);border-radius:8px;padding:8px 14px;cursor:pointer}
+
+/* 今週の指標 */
+.cal-day{font-size:13.5px;font-weight:700;color:var(--ink);margin:16px 0 6px}
+.cal-day:first-child{margin-top:0}
+.cal-row{display:grid;grid-template-columns:58px 1fr;column-gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.cal-time{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--sub);padding-top:2px}
+.cal-name{font-size:15px;line-height:1.6}
+.cal-meta{font-size:12px;color:var(--sub);line-height:1.6;margin-top:2px}
+.stars{color:var(--gold);letter-spacing:1px;white-space:nowrap;font-size:12px}
+.cal-row.big .cal-name{color:var(--gold);font-weight:700}
+.notes{font-size:12.5px;color:var(--sub);margin:12px 0 0;padding:0;list-style:none}
+.notes li{margin-bottom:6px;padding-left:1.1em;text-indent:-1.1em}
+details.fold{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-top:12px}
+details.fold > summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:15.5px;line-height:1.6}
+details.fold > summary::-webkit-details-marker{display:none}
+details.fold > summary::after{content:"開く ＋";flex:none;font-size:12px;font-weight:400;color:var(--accent);border:1px solid var(--accent);border-radius:100px;padding:2px 11px;white-space:nowrap}
+details.fold[open] > summary::after{content:"閉じる −"}
+details.fold .in{padding:0 16px 16px}
+.kv{margin:0;padding:0;list-style:none}
+.kv li{padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.75}
+.kv li b{display:block;font-size:13px;color:var(--gold)}
+.blk-q{font-size:16px;font-weight:700;margin:20px 0 6px;color:var(--ink)}
+.blk-item{margin:14px 0 0;padding-left:12px;border-left:2px solid var(--line)}
+.blk-item b{display:block;font-size:14.5px;margin-bottom:2px}
+.scn{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--surface2)}
+.scn .abc{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;border-radius:3px;padding:0 8px;line-height:1.8;margin-bottom:6px;color:#0f1216;font-weight:500}
+.scn.A .abc{background:var(--up)} .scn.B .abc{background:var(--down)} .scn.C .abc{background:var(--accent)}
+.scn .if{font-size:13.5px;color:var(--sub);line-height:1.75;margin-bottom:6px}
+.scn .then{font-size:15px;line-height:1.8;margin:0}
+.manga-fig{max-width:420px;margin:0 auto}
+
+/* 今週の動画 */
+video{width:100%;display:block;border-radius:10px;border:1px solid var(--line);background:#000;aspect-ratio:16/9}
+.topics{margin:0 0 10px;padding:0;list-style:none}
+.topics li{font-size:14.5px;line-height:1.7;padding-left:1.2em;text-indent:-1.2em;margin-bottom:4px}
+.topics li::before{content:"・";color:var(--gold)}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:16px;line-height:1.5;
+  color:#0f1216;background:var(--gold);border-radius:10px;padding:14px 12px;margin-top:12px}
+.btn.ghost{color:var(--accent);background:none;border:1px solid var(--accent)}
+.small{font-size:12.5px;color:var(--sub);line-height:1.7}
+
+/* ストーリーボード＋アンケート */
+.chip{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--gold);border:1px solid var(--gold);border-radius:3px;padding:1px 9px}
+.poll-q{font-size:17px;font-weight:700;line-height:1.6;margin:0 0 4px}
+.poll-opts{display:grid;gap:8px;margin-top:12px}
+.opt{font:inherit;color:var(--ink);text-align:left;cursor:pointer;width:100%;
+  display:grid;grid-template-columns:38px 1fr;column-gap:12px;align-items:center;
+  background:var(--surface2);border:1.5px solid var(--line);border-radius:10px;padding:12px 12px;transition:border-color .15s,background .15s}
+.opt .k{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--sub);display:flex;align-items:center;justify-content:center;
+  font-family:"IBM Plex Mono",monospace;font-size:17px;color:var(--sub)}
+.opt .n{display:block;font-weight:700;font-size:16px;line-height:1.5}
+.opt .t{display:block;font-size:13px;color:var(--sub);line-height:1.65}
+.opt:active{background:#232b36}
+.opt[aria-pressed="true"]{border-color:var(--gold);background:#22262b}
+.opt[aria-pressed="true"] .k{background:var(--gold);border-color:var(--gold);color:#0f1216}
+.poll-done{display:none;margin-top:12px;padding:12px 14px;border-radius:10px;border:1px solid var(--gold);font-size:14.5px;line-height:1.75}
+.poll-done b{color:var(--gold)}
+
+/* 強弱マップ */
+.mini-frame{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#03060c}
+.mini-frame::before{content:"マップを読み込んでいます…";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#6b7889;font-size:12px;z-index:0}
+.mini-frame iframe{position:absolute;left:0;top:0;border:0;pointer-events:none;transform-origin:0 0;z-index:1;background:#03060c}
+.mini-frame .mm-cover{position:absolute;inset:0;display:block;z-index:2}
+
+/* 言葉の意味 */
+.words{margin:0;padding:0;list-style:none}
+.words li{padding:10px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.75}
+.words li b{display:block;font-size:15.5px;color:var(--ink)}
+.words li span{color:#cfd6df}
+
+/* バックナンバー */
+.back{display:flex;flex-direction:column;gap:8px}
+.back button{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%;
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.back button[aria-current="true"]{border-color:var(--gold)}
+.back .d{display:block;font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--gold)}
+.back .h{display:block;font-size:14.5px;line-height:1.65}
+
+footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:var(--sub);font-size:12px;line-height:1.8}
+.err{color:var(--sub);font-size:13.5px}
