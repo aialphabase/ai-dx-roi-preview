@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>AIウェルネスクラブ — モール＆ギャラリー デザイン叩き</title>
+<style>
+  :root{
+    --bg:#0b0d12;
+    --bg2:#0e1118;
+    --panel:#141824;
+    --panel2:#1a1f2e;
+    --line:rgba(255,255,255,.08);
+    --line2:rgba(255,255,255,.14);
+    --ink:#f4f1ea;
+    --ink-soft:#a7adbd;
+    --ink-dim:#6b7180;
+    --amber:#f5b13d;
+    --coral:#ff6b4a;
+    --coral-soft:#ff8a6b;
+    --glow:0 0 24px rgba(245,177,61,.28);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:
+      radial-gradient(120% 60% at 50% -10%, rgba(245,177,61,.10), transparent 60%),
+      radial-gradient(90% 50% at 100% 0%, rgba(255,107,74,.07), transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",-apple-system,system-ui,sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:.01em;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+
+  /* ---- top bar ---- */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    backdrop-filter:saturate(140%) blur(10px);
+    background:rgba(11,13,18,.72);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:54px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.04em;font-size:.92rem}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--coral);box-shadow:0 0 12px var(--coral)}
+  .brand small{color:var(--ink-dim);font-weight:500;letter-spacing:.12em;font-size:.62rem;display:block}
+  .tag{font-size:.64rem;color:var(--amber);border:1px solid rgba(245,177,61,.4);border-radius:999px;padding:3px 10px;letter-spacing:.1em}
+
+  /* ---- hero ---- */
+  .hero{padding:54px 0 30px}
+  .eyebrow{font-size:.7rem;letter-spacing:.32em;color:var(--amber);text-transform:uppercase;margin-bottom:18px}
+  .hero h1{
+    font-size:clamp(1.7rem,7vw,2.5rem);
+    line-height:1.32;font-weight:800;letter-spacing:.005em;
+    text-shadow:0 2px 30px rgba(0,0,0,.6);
+  }
+  .hero h1 .hl{color:var(--coral-soft)}
+  .hero p{margin-top:18px;color:var(--ink-soft);font-size:.98rem;max-width:34em}
+  .meta{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+  .meta span{font-size:.7rem;color:var(--ink-dim);border:1px solid var(--line);border-radius:8px;padding:5px 11px}
+
+  /* ---- section ---- */
+  .section{padding:42px 0;border-top:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+  .sec-num{font-size:.78rem;font-weight:800;color:var(--amber);letter-spacing:.18em}
+  .sec-head h2{font-size:clamp(1.3rem,5.4vw,1.7rem);font-weight:800;letter-spacing:.01em}
+  .sec-lead{color:var(--ink-soft);font-size:.94rem;margin:6px 0 26px;max-width:36em}
+
+  /* ---- reference chips ---- */
+  .refs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+  .refs b{font-size:.66rem;color:var(--ink-dim);align-self:center;letter-spacing:.1em;margin-right:2px}
+  .refs span{font-size:.72rem;color:var(--ink-soft);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+
+  /* ---- figure card ---- */
+  .fig{
+    background:linear-gradient(180deg,var(--panel),var(--bg2));
+    border:1px solid var(--line);
+    border-radius:20px;
+    overflow:hidden;
+    margin-bottom:30px;
+    box-shadow:0 24px 60px -30px rgba(0,0,0,.8);
+  }
+  .fig .imgwrap{position:relative;background:#07080c;border-bottom:1px solid var(--line)}
+  .fig img{display:block;width:100%;height:auto}
+  .fig .badge{
+    position:absolute;top:14px;left:14px;
+    font-size:.64rem;letter-spacing:.14em;font-weight:700;
+    color:#0b0d12;background:var(--amber);border-radius:7px;padding:4px 10px;
+    box-shadow:var(--glow);
+  }
+  .fig .cap{padding:20px 22px 24px}
+  .fig .cap h3{font-size:1.06rem;font-weight:800;margin-bottom:8px;letter-spacing:.01em}
+  .fig .cap .desc{color:var(--ink-soft);font-size:.9rem;margin-bottom:14px}
+  .dir{
+    border-left:3px solid var(--coral);
+    background:rgba(255,107,74,.07);
+    border-radius:0 10px 10px 0;
+    padding:11px 14px;
+    font-size:.86rem;color:var(--ink);
+  }
+  .dir b{color:var(--coral-soft);font-weight:700}
+
+  /* ---- structure note ---- */
+  .struct{
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:20px 22px;margin-bottom:30px;
+  }
+  .struct h4{font-size:.82rem;letter-spacing:.12em;color:var(--amber);margin-bottom:12px;text-transform:uppercase}
+  .struct ul{list-style:none;display:grid;gap:9px}
+  .struct li{position:relative;padding-left:20px;font-size:.9rem;color:var(--ink-soft)}
+  .struct li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:7px;border-radius:2px;background:var(--coral);box-shadow:0 0 8px rgba(255,107,74,.5)}
+  .struct li b{color:var(--ink);font-weight:700}
+
+  /* ---- footer ---- */
+  footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--ink-dim);font-size:.78rem}
+  footer .note{margin-top:10px;max-width:42em}
+  .disc{margin-top:18px;font-size:.7rem;color:var(--ink-dim);border:1px dashed var(--line2);border-radius:10px;padding:12px 14px}
+
+  @media (max-width:420px){
+    .wrap{padding:0 16px}
+    .fig .cap{padding:18px 16px 20px}
+    .sec-head{gap:10px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span><div>AIウェルネスクラブ<small>DESIGN CONCEPTS</small></div></div>
+    <div class="tag">叩き / 方向性</div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="eyebrow">Mall &amp; Gallery — Design Draft</div>
+    <h1>モールとギャラリー、<br>どんな<span class="hl">顔</span>で見せるか。</h1>
+    <p>AIウェルネスクラブの「AIサービスモール」と「業種別ギャラリー」のデザイン方向性を、画像生成で叩いたラフです。完成UIではなく、色・余白・タイポグラフィの空気感をつかむためのイメージ共有用。</p>
+    <div class="meta">
+      <span>ダークトーン基調</span>
+      <span>モバイル 375px 前提</span>
+      <span>強いコントラスト</span>
+      <span>画像4枚</span>
+    </div>
+  </section>
+
+  <!-- ============ SECTION A ============ -->
+  <section class="section" id="mall">
+    <div class="sec-head"><span class="sec-num">A</span><h2>AIサービスモール</h2></div>
+    <p class="sec-lead">AIサービスを「探す」場所。業種と用途の2軸で絞り込み、カードからワンタップで試せる構成。参考：DomoAI（最小カード）／Lumina（用途ナビ＋導線）。</p>
+
+    <div class="refs">
+      <b>参考構造</b>
+      <span>カード＝名前＋一言＋試す</span>
+      <span>2軸分類ナビ</span>
+      <span>ヒーロー1行</span>
+      <span>ダークトーン</span>
+    </div>
+
+    <figure class="fig">
+      <div class="imgwrap">
+        <span class="badge">A-1 / ヒーロー</span>
+        <img src="images/mall-hero.png" alt="モールのヒーロー部分のデザインモックアップ">
+      </div>
+      <figcaption class="cap">
+        <h3>ヒーロー：何ができるかを一行で</h3>
+        <p class="desc">タイトルは「何ができるか」だけ。直下に業種のフィルタチップ（サロン／飲食／実店舗／フリーランス）を並べ、主ボタンへ。装飾は足さず、見出しの縁取りとグローで視認性を確保。</p>
+        <div class="dir"><b>この方向性で進める場合：</b>ファーストビューは「検索入口」と「業種チップ」の2要素に絞り、スクロール1画面でサービス一覧に到達させる。</div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig">
+      <div class="imgwrap">
+        <span class="badge">A-2 / サービス一覧</span>
+        <img src="images/mall-cards.png" alt="サービスカード一覧のデザインモックアップ">
+      </div>
+      <figcaption class="cap">
+        <h3>サービスカード：名前＋一言＋「試す」</h3>
+        <p class="desc">1枚のカードは「サムネ・サービス名・一言キャッチ・試すボタン」の最小構成。上部に「業界 × 用途」の2軸フィルタを置き、アフィリエイト導線はこの「試す」ボタンに載せる。</p>
+        <div class="dir"><b>この方向性で進める場合：</b>カードは縦スクロールで無限に増える前提。カテゴリタグ（業務効率化／集客／制作など）を色分けして、用途で流し読みしやすくする。</div>
+      </figcaption>
+    </figure>
+
+    <div class="struct">
+      <h4>モールの骨子</h4>
+      <ul>
+        <li><b>ヒーロー</b>：一行キャッチ＋業種チップ＋主ボタン（装飾最小）</li>
+        <li><b>2軸ナビ</b>：業種（サロン／飲食／実店舗／フリーランス）× 用途（集客／制作／運用）</li>
+        <li><b>カード</b>：名前＋一言＋「試す」＝アフィリエイト導線の載せ所</li>
+        <li><b>色</b>：漆黒ベース＋アンバー／コーラルのアクセント、テキストは明色＋縁取り＋グロー</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ SECTION B ============ -->
+  <section class="section" id="gallery">
+    <div class="sec-head"><span class="sec-num">B</span><h2>業種別ギャラリー</h2></div>
+    <p class="sec-lead">「AIがこれを作れる」を、業種別の生成物で見せる場所。タブで業種を切り替え、各業界で何が変わるかを実物イメージで伝える。参考：DomoAI（活用シーンカテゴリ）。</p>
+
+    <div class="refs">
+      <b>参考構造</b>
+      <span>業種タブ</span>
+      <span>生成物プレビュー</span>
+      <span>「この業界で何が変わるか」</span>
+    </div>
+
+    <figure class="fig">
+      <div class="imgwrap">
+        <span class="badge">B-1 / 業種タブ＋一覧</span>
+        <img src="images/gallery-tabs.png" alt="業種タブとギャラリーカード一覧のデザインモックアップ">
+      </div>
+      <figcaption class="cap">
+        <h3>ギャラリー：タブで業種を切り替える</h3>
+        <p class="desc">上部にカテゴリタブ（アクティブはグロー下線で強調）、下に生成物のサムネイルをグリッドで並べる。各サムネにタイトルとタグを添え、「何を作れるか」が一目で伝わるように。</p>
+        <div class="dir"><b>この方向性で進める場合：</b>タブは「サロン／飲食／実店舗／フリーランス」の4業種。タップでその業種の生成物だけに入れ替える。</div>
+      </figcaption>
+    </figure>
+
+    <figure class="fig">
+      <div class="imgwrap">
+        <span class="badge">B-2 / 生成物ハイライト</span>
+        <img src="images/gallery-showcase.png" alt="業種別生成物ハイライトカードのデザインモックアップ">
+      </div>
+      <figcaption class="cap">
+        <h3>生成物ハイライト：1件を大きく見せる</h3>
+        <p class="desc">業種ごとの代表例を1枚大きく提示。プレビュー（例：サロンの販促ポスター）を額縁で縁取り、見出しと説明文、「詳細を見る」ボタンを添える。動画LPのように、まず成果物を見せてから詳細へ。</p>
+        <div class="dir"><b>この方向性で進める場合：</b>各業種の先頭に「代表サンプル」を1枚置き、その下に小さな生成物を並べる。実績の数字ブロックや登録導線はこの下に接続する。</div>
+      </figcaption>
+    </figure>
+
+    <div class="struct">
+      <h4>ギャラリーの骨子</h4>
+      <ul>
+        <li><b>業種タブ</b>：サロン／飲食／実店舗／フリーランス を差し替えで切替</li>
+        <li><b>代表1枚＋一覧</b>：まず成果物を大きく見せ、詳細は後から</li>
+        <li><b>伝わる見出し</b>：「この業界で、何が変わるか」を一行で添える</li>
+        <li><b>色</b>：モールと同じダーク＋アンバー系でシリーズ統一</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div>AIウェルネスクラブ — モール＆ギャラリー デザイン叩き</div>
+    <p class="note">本ページは方向性確認用のラフです。掲載画像は画像生成によるデザインイメージで、最終UI・実装ではありません。色・余白・タイポグラフィのトーンを揃えてシリーズ化しています。</p>
+    <div class="disc">※ 画像は生成による概念イメージです。実在の企業・商標・個人は含まれていません。公開確認用（noindex）。</div>
+  </footer>
+
+</main>
+</body>
+</html>
