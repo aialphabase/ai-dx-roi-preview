@@ -1,0 +1,32 @@
+{
+ "ep": 38,
+ "label": "第38回 ・ 2026年12月第1週まとめ",
+ "published": "2026-12-06",
+ "topics": [
+  "AI関連株とナスダック先物が下落、OpenAIの売上高「目標未達」報道",
+  "ビットコイン急落の底はどこか、5万8000ドル維持か3万ドル台転落かの分水嶺"
+ ],
+ "summary": "OpenAIの売上高をめぐる報道でAI関連株が下げても、株は週ではまだプラス。一方でビットコインは、記事が底の分かれ目に挙げた5万8,000ドルを一気に割った週です。",
+ "free": {
+  "video": "https://utagesystem.s3.ap-northeast-1.wasabisys.com/eURGtpxPrwfJ/ZZ8ZzKQWgsol.mp4",
+  "poster": "img/ep38-thumb.jpg",
+  "length": "約5分"
+ },
+ "full": {
+  "goSrc": "m38full",
+  "length": "約13分半",
+  "note": "AI分析の来週のシナリオA/B/Cのあと、今週のチャート（ドル円・株式・ゴールド・ビットコイン）をまるごと解説しています。"
+ },
+ "storyboard": {"week": "2026-W50", "goSrc": "m38sb"},
+ "poll": {
+  "id": "2026-W50",
+  "question": "来週（FOMCの週）の筋書き、あなたはどれ?",
+  "deadline": "12/9（水）20:00 締切（FOMCの結果の前に）",
+  "answerCheck": "答え合わせは次回のミライニュースと同時に第16話で",
+  "answers": [
+   {"key": "A", "name": "強気", "text": "FOMCが0.25%利上げで次に慎重・10-Qで大きな修正なし・ETFが流入へ"},
+   {"key": "B", "name": "弱気", "text": "FOMCが追加利上げを示唆・10-Qで新たな問題・CPI上振れ・ETF流出"},
+   {"key": "C", "name": "中立", "text": "FOMCは織り込み済み・AIの収益と開示を見極め→どちらにも動かない"}
+  ]
+ }
+}

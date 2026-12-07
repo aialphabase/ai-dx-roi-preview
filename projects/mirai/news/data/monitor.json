@@ -1,0 +1,13 @@
+{
+ "sample": true,
+ "updated": "2026-12-04T14:00:00+09:00",
+ "note": "見本の値です（12/4 14時の投稿の数字）。本番ではサーバーが30分ごとに書き換えます。",
+ "items": [
+  {"key": "nikkei", "name": "日経平均", "value": "60,469", "unit": "円", "pct": -1.85},
+  {"key": "dow", "name": "NYダウ", "value": "51,157", "unit": "ドル", "pct": -0.20},
+  {"key": "usdjpy", "name": "ドル円", "value": "160.81", "unit": "円", "pct": 0.14},
+  {"key": "gold", "name": "ゴールド", "value": "3,770.9", "unit": "ドル", "pct": 2.48},
+  {"key": "btc", "name": "ビットコイン", "value": "51,561", "unit": "ドル", "pct": -12.41},
+  {"key": "wti", "name": "WTI原油", "value": "84.36", "unit": "ドル", "pct": -3.02}
+ ]
+}
