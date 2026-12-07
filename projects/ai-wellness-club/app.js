@@ -1,5 +1,7 @@
 /* ===== AIウェルネスクラブ app.js =====
    画面はURLハッシュで管理。オンボーディングは localStorage にフラグを持つ。
+   SQLite API（sentia-club.php）に接続。サーバー鍵は使わず、
+   サーバー側の Origin 許可リスト（https://aialphabase.github.io）で認証する。
    ============================== */
 (function () {
   "use strict";
@@ -11,12 +13,20 @@
     level: "awc_level",
     optin: "notification_optin",
     streak: "streak_dates",
-    lastNotify: "last_notification_date"
+    lastNotify: "last_notification_date",
+    userId: "awc_user_id",
+    deviceToken: "awc_device_token"
   };
 
-  // ---- 質問送信エンドポイント ----
-  // 鍵はクライアント側に埋め込まれる（静的PWAの制約）。サーバ側で
-  // リダイレクト禁止・レート制限・origin チェックを併用すること。
+  // ---- 新API（SQLite / sentia-club.php）----
+  // 固定URL。鍵は埋め込まない。ブラウザが GitHub Pages の Origin を自動送信し、
+  // サーバー側の許可リストで認証される。
+  var CLUB_API = {
+    base: "https://aiwellness.biz/api/sentia-club.php"
+  };
+
+  // ---- 旧API（sentia-question.php）: 後方互換フォールバック用 ----
+  // 新APIが使えないときだけ使う。鍵は静的PWAの制約上クライアント側に置く。
   var QUESTION_API = {
     url: "https://aiwellness.biz/api/sentia-question.php",
     key: "T3Ml1ihTAehI60NKvxucFkWnmqEkWLbgtlMTh3BV8YE"
@@ -28,6 +38,10 @@
   }
   function goalLabel(v) {
     return v === "20" ? "20分" : v === "10" ? "10分" : "5分";
+  }
+  // レベルをAPI語彙へ（beginner / intermediate / advanced）
+  function levelToApi(v) {
+    return v === "daily" ? "advanced" : v === "some" ? "intermediate" : "beginner";
   }
 
   var screens = {};
@@ -81,6 +95,71 @@
     });
   }
 
+  // ===== 新API 通信ヘルパ =====
+  // 10秒タイムアウト・リダイレクト禁止。Authorization は device_token があれば付与。
+  function clubFetch(action, opts) {
+    opts = opts || {};
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 10000);
+    var headers = { "Content-Type": "application/json" };
+    var token = localStorage.getItem(STORE.deviceToken);
+    if (opts.auth !== false && token) {
+      headers["Authorization"] = "Bearer " + token;
+    }
+    var init = {
+      method: opts.method || "GET",
+      headers: headers,
+      redirect: "manual",
+      signal: ctrl.signal
+    };
+    if (opts.body) init.body = JSON.stringify(opts.body);
+    return fetch(CLUB_API.base + "?action=" + encodeURIComponent(action), init)
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          return { status: res.status, data: data };
+        });
+      })
+      .finally(function () { clearTimeout(timer); });
+  }
+
+  // 32桁小文字hexの request_id を生成（submit の冪等キー）
+  function newRequestId() {
+    var b = new Uint8Array(16);
+    if (window.crypto && crypto.getRandomValues) {
+      crypto.getRandomValues(b);
+    } else {
+      for (var i = 0; i < 16; i++) b[i] = Math.floor(Math.random() * 256);
+    }
+    var s = "";
+    for (var j = 0; j < 16; j++) s += ("0" + b[j].toString(16)).slice(-2);
+    return s;
+  }
+
+  // register を呼び user_id / device_token を保存。成功で device_token を返す。
+  function registerUser() {
+    var body = {
+      name: localStorage.getItem(STORE.name) || "",
+      goal: goalLabel(localStorage.getItem(STORE.goal)),
+      level: levelToApi(localStorage.getItem(STORE.level))
+    };
+    return clubFetch("register", { method: "POST", body: body, auth: false })
+      .then(function (r) {
+        if (r.status >= 200 && r.status < 300 && r.data && r.data.status === "ok" && r.data.device_token) {
+          localStorage.setItem(STORE.userId, r.data.user_id || "");
+          localStorage.setItem(STORE.deviceToken, r.data.device_token);
+          return r.data.device_token;
+        }
+        throw new Error("register_failed");
+      });
+  }
+
+  // device_token があれば返し、無ければ register を再実行して確保する。
+  function ensureToken() {
+    var token = localStorage.getItem(STORE.deviceToken);
+    if (token) return Promise.resolve(token);
+    return registerUser();
+  }
+
   // ---- ルーティング ----
   function route() {
     // オンボーディング中はハッシュで画面を切り替えない（ステップは直接 show() で進む）
@@ -110,11 +189,58 @@
     var name = localStorage.getItem(STORE.name) || "";
     var g = document.getElementById("home-greeting");
     g.textContent = name ? "こんにちは、" + honorific(name) : "こんにちは";
+    // streak はローカル値で即時表示し、APIが返れば上書き
     var streak = updateStreak();
-    var badge = document.getElementById("streak-badge");
-    if (badge) badge.textContent = "🔥 " + streak + "日";
+    setStreakBadge(streak);
     renderReminderBtn();
     maybeNotify();
+    loadLesson();
+  }
+
+  function setStreakBadge(n) {
+    var badge = document.getElementById("streak-badge");
+    if (badge) badge.textContent = "🔥 " + n + "日";
+  }
+
+  // 今日のレッスンをAPIから取得して反映。失敗時は「準備中」表示を維持。
+  function loadLesson() {
+    var textEl = document.getElementById("lesson-text");
+    var answerBox = document.getElementById("lesson-answer");
+    var answerText = document.getElementById("lesson-answer-text");
+    var doBtn = document.getElementById("lesson-do");
+    var doneBtn = document.getElementById("lesson-done");
+    // 取得中は現状（準備中）を維持。回答・やった！は隠す
+    if (answerBox) answerBox.hidden = true;
+    if (doneBtn) doneBtn.hidden = true;
+
+    ensureToken()
+      .then(function () { return clubFetch("lesson", { method: "GET" }); })
+      .then(function (r) {
+        if (!(r.status >= 200 && r.status < 300 && r.data && r.data.status === "ok")) {
+          throw new Error("lesson_failed");
+        }
+        var d = r.data;
+        // streak / date を反映
+        if (typeof d.streak === "number") setStreakBadge(d.streak);
+        if (d.lesson) {
+          if (textEl) textEl.textContent = d.lesson;
+          if (doBtn) doBtn.hidden = false;
+          // 回答があれば「やる」で開けるようにする
+          if (answerText) answerText.textContent = d.answer || "";
+          if (d.answer && answerBox) answerBox.dataset.hasanswer = "1";
+          if (doneBtn) doneBtn.hidden = false;
+        } else {
+          // レッスン未設定 → 準備中表示
+          if (textEl) textEl.textContent = "カリキュラム準備中。まもなく始められます。";
+          if (doBtn) doBtn.hidden = false;
+        }
+      })
+      .catch(function () {
+        // オフライン / APIエラー → 準備中にフォールバック
+        if (textEl) textEl.textContent = "カリキュラム準備中。まもなく始められます。";
+        if (answerBox) answerBox.hidden = true;
+        if (doneBtn) doneBtn.hidden = true;
+      });
   }
 
   // ---- 今日の日付（YYYY-MM-DD、ローカル基準） ----
@@ -151,7 +277,7 @@
     return best;
   }
 
-  // 今日を streak_dates に登録し、最長連続日数を返す
+  // 今日を streak_dates に登録し、最長連続日数を返す（ローカルフォールバック）
   function updateStreak() {
     var dates;
     try {
@@ -167,6 +293,32 @@
       localStorage.setItem(STORE.streak, JSON.stringify(dates));
     }
     return longestRun(dates);
+  }
+
+  // ---- 「やった！」→ POST streak、streak をAPIから取得して反映 ----
+  function markDone(btn) {
+    var oldLabel = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "送信中…";
+    ensureToken()
+      .then(function () { return clubFetch("streak", { method: "POST", body: {} }); })
+      .then(function (r) {
+        if (r.status >= 200 && r.status < 300 && r.data && r.data.status === "ok") {
+          if (typeof r.data.streak === "number") setStreakBadge(r.data.streak);
+          showToast("やった！連続 " + (typeof r.data.streak === "number" ? r.data.streak : "") + "日");
+          btn.textContent = "やりとげました";
+        } else {
+          throw new Error("streak_failed");
+        }
+      })
+      .catch(function () {
+        // API失敗 → ローカルstreakで反映（既存データは消さない）
+        var local = updateStreak();
+        setStreakBadge(local);
+        showToast("やった！");
+        btn.textContent = oldLabel;
+        btn.disabled = false;
+      });
   }
 
   // ---- リマインドオプトインボタン ----
@@ -189,6 +341,22 @@
       new Notification("今日のAIレッスン、やりましたか？");
       localStorage.setItem(STORE.lastNotify, today);
     } catch (e) {}
+  }
+
+  // ---- 旧API（sentia-question.php）へのフォールバック送信 ----
+  function submitLegacy(payload) {
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 10000);
+    return fetch(QUESTION_API.url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + QUESTION_API.key
+      },
+      body: JSON.stringify(payload),
+      redirect: "manual",
+      signal: ctrl.signal
+    }).finally(function () { clearTimeout(timer); });
   }
 
   // ---- 初期化 ----
@@ -220,16 +388,30 @@
       show("screen-onboarding-done");
     });
 
-    // 完了
+    // 完了：ここで register を呼び user_id / device_token を保存する。
+    // 失敗しても画面遷移は止めない（home で再試行＝ensureToken）。
     document.getElementById("ob-done").addEventListener("click", function () {
       localStorage.setItem(STORE.done, "true");
+      registerUser().catch(function () { /* 未登録でも home で再試行 */ });
       location.hash = "#home";
     });
 
     // ホーム
     document.getElementById("lesson-do").addEventListener("click", function () {
-      showToast("準備中です");
+      var answerBox = document.getElementById("lesson-answer");
+      var answerText = document.getElementById("lesson-answer-text");
+      var doneBtn = document.getElementById("lesson-done");
+      if (answerBox && answerBox.dataset.hasanswer === "1" && answerText && answerText.textContent) {
+        answerBox.hidden = false; // 回答を開く
+        if (doneBtn) doneBtn.hidden = false;
+      } else {
+        showToast("準備中です");
+      }
     });
+    var doneBtn = document.getElementById("lesson-done");
+    if (doneBtn) {
+      doneBtn.addEventListener("click", function () { markDone(doneBtn); });
+    }
     document.getElementById("go-question").addEventListener("click", function () {
       location.hash = "#question";
     });
@@ -258,69 +440,6 @@
       });
     }
 
-
-    // A receipt belongs to this browser, not to a name or a guessable user number.
-    var receiptStore = "awc_question_receipts_v1";
-    var pendingReceipt = null, pendingQuestion = null;
-    function receipts() {
-      try { return JSON.parse(localStorage.getItem(receiptStore) || "[]").filter(function (v) { return /^[a-f0-9]{64}$/.test(v); }); }
-      catch (_) { return []; }
-    }
-    function questionFetch(data, signal) {
-      return fetch(QUESTION_API.url, {
-        method: "POST",
-        headers: {"Content-Type": "application/json", "Authorization": "Bearer " + QUESTION_API.key},
-        body: JSON.stringify(data), redirect: "error", signal: signal, cache: "no-store"
-      }).then(function (res) {
-        if (!res.ok) throw new Error("question-request-failed");
-        return res.json();
-      });
-    }
-    var answersButton = document.createElement("button");
-    answersButton.type = "button";
-    answersButton.className = "btn btn-outline btn-block";
-    answersButton.textContent = "質問への回答を見る";
-    var answerPanel = document.createElement("div");
-    answerPanel.className = "card";
-    answerPanel.hidden = true;
-    answerPanel.setAttribute("aria-live", "polite");
-    answerPanel.style.overflowWrap = "anywhere";
-    document.getElementById("go-question").after(answersButton, answerPanel);
-    answersButton.addEventListener("click", function () {
-      answerPanel.hidden = false;
-      var codes = receipts();
-      if (!codes.length) {
-        answerPanel.textContent = "この端末から送った質問はまだありません。";
-        return;
-      }
-      answersButton.disabled = true;
-      answerPanel.textContent = "回答を確認しています…";
-      var ctrl = new AbortController();
-      var timer = setTimeout(function () { ctrl.abort(); }, 8000);
-      questionFetch({receipts: codes.slice(0, 20)}, ctrl.signal)
-        .then(function (result) {
-          if (result.status !== "ok" || !Array.isArray(result.items)) throw new Error("bad-response");
-          answerPanel.textContent = "";
-          if (!result.items.length) answerPanel.textContent = "受付済みの質問はまだありません。";
-          result.items.forEach(function (item) {
-            var block = document.createElement("article");
-            var title = document.createElement("h3"), body = document.createElement("p");
-            title.textContent = item.question;
-            body.textContent = item.answer === null ? "受付済み。回答は翌日以降にこちらで確認できます。" : item.answer;
-            body.style.whiteSpace = "pre-wrap";
-            block.append(title, body);
-            answerPanel.append(block);
-          });
-          if (codes.length > 20) {
-            var note = document.createElement("small");
-            note.textContent = "最近の20件を表示しています。";
-            answerPanel.append(note);
-          }
-        }).catch(function () {
-          answerPanel.textContent = "回答を確認できませんでした。しばらくしてから、もう一度お試しください。";
-        }).finally(function () { clearTimeout(timer); answersButton.disabled = false; });
-    });
-
     // 質問
     document.getElementById("back-home").addEventListener("click", function () {
       location.hash = "#home";
@@ -333,51 +452,61 @@
         showToast("質問を入力してください");
         return;
       }
-      try {
-        if (!pendingReceipt || pendingQuestion !== q) {
-          pendingReceipt = Array.from(crypto.getRandomValues(new Uint8Array(32)), function (v) {
-            return v.toString(16).padStart(2, "0");
-          }).join("");
-          pendingQuestion = q;
-        }
-        localStorage.setItem(receiptStore, JSON.stringify([pendingReceipt].concat(receipts().filter(function (v) { return v !== pendingReceipt; }))));
-      } catch (_) {
-        showToast("この端末に受付情報を保存できません。ブラウザーの設定をご確認ください。");
-        return;
-      }
-      var payload = {
-        receipt: pendingReceipt,
+      var oldLabel = sendBtn.textContent;
+      sendBtn.disabled = true;
+      sendBtn.textContent = "送信中…";
+
+      // 旧APIペイロード（フォールバック用）
+      var legacyPayload = {
         name: localStorage.getItem(STORE.name) || "",
         question: q,
         level: levelLabel(localStorage.getItem(STORE.level)),
         goal: goalLabel(localStorage.getItem(STORE.goal)),
         timestamp: new Date().toISOString()
       };
-      var oldLabel = sendBtn.textContent;
-      sendBtn.disabled = true;
-      sendBtn.textContent = "送信中…";
-      var ctrl = new AbortController();
-      var timer = setTimeout(function () {
-        ctrl.abort();
-      }, 10000);
-      questionFetch(payload, ctrl.signal)
-        .then(function (result) {
-          if (result.status !== "ok" || !result.id) throw new Error("not accepted");
-          pendingReceipt = null;
-          pendingQuestion = null;
-          input.value = "";
-          answerPanel.hidden = true;
-          showToast("リクエストを受け付けました。回答は翌日以降にアプリで確認できます。");
-          location.hash = "#home";
+
+      function onOk() {
+        input.value = "";
+        showToast("受け取りました。明日届きます。");
+        location.hash = "#home";
+      }
+      function onFail() {
+        showToast("送信に失敗しました。後でもう一度お試しください。");
+      }
+      function restore() {
+        sendBtn.disabled = false;
+        sendBtn.textContent = oldLabel;
+      }
+
+      // 新API submit → 失敗時だけ旧APIへフォールバック
+      ensureToken()
+        .then(function () {
+          return clubFetch("submit", {
+            method: "POST",
+            body: { question: q, request_id: newRequestId() }
+          });
+        })
+        .then(function (r) {
+          if (r.status >= 200 && r.status < 300 && r.data && r.data.status === "ok") {
+            onOk();
+          } else {
+            // 新APIがエラー → 旧APIで再試行（後方互換）
+            return submitLegacy(legacyPayload).then(function (res2) {
+              if (res2.status >= 200 && res2.status < 300) onOk();
+              else onFail();
+            });
+          }
         })
         .catch(function () {
-          showToast("送信に失敗しました。後でもう一度お試しください。");
+          // 通信エラー → 旧APIで再試行（後方互換）
+          submitLegacy(legacyPayload)
+            .then(function (res2) {
+              if (res2.status >= 200 && res2.status < 300) onOk();
+              else onFail();
+            })
+            .catch(onFail);
         })
-        .then(function () {
-          clearTimeout(timer);
-          sendBtn.disabled = false;
-          sendBtn.textContent = oldLabel;
-        });
+        .then(restore);
     });
 
     window.addEventListener("hashchange", route);

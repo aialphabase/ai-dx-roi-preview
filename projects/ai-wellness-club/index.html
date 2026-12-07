@@ -150,8 +150,12 @@
         </div>
         <div class="card lesson-card">
           <h2 class="card-title">今日のレッスン</h2>
-          <p class="card-text">カリキュラム準備中。まもなく始められます。</p>
+          <p class="card-text" id="lesson-text">カリキュラム準備中。まもなく始められます。</p>
+          <div class="answer" id="lesson-answer" hidden>
+            <p class="answer-text" id="lesson-answer-text"></p>
+          </div>
           <button class="btn btn-primary btn-block" id="lesson-do">やる</button>
+          <button class="btn btn-outline btn-block" id="lesson-done" hidden>やった！</button>
         </div>
         <button class="btn btn-outline btn-block" id="go-question">AIに質問する</button>
         <button class="btn btn-outline btn-block reminder-btn" id="reminder-toggle">リマインドをONにする</button>
