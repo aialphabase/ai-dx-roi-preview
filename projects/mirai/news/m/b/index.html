@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>ミライニュース｜ミライテラシー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared/news.css?v=1">
+<link rel="stylesheet" href="../../shared/ui.css?v=1">
+<link rel="stylesheet" href="../../shared/motion.css?v=2">
+</head>
+<body data-ui="b" data-base="../../" data-motion="1">
+<!-- 動きあり版 ／ 画面の出し方の比較用：B 入口カード（中身は初版と同じ。作り方は shared/ のREADME） -->
+<div class="shell">
+<aside class="side">
+  <div class="eyebrow">ミライテラシー</div>
+  <div class="name">ミライニュース</div>
+  <nav aria-label="メニュー"></nav>
+  <a class="hub" data-home href="../../../">← 会員トップへ</a>
+</aside>
+<div class="wrap">
+
+  <div class="brand">
+    <div><div class="eyebrow">ミライテラシー</div><h1>ミライニュース</h1></div>
+    <a class="homelink" data-home href="../../../">会員トップ →</a>
+  </div>
+
+  <nav class="tabs" aria-label="メニュー"></nav>
+  <div class="backbar"><button type="button" class="mn-btn" data-go="home">← 一覧へ戻る</button></div>
+
+  <div class="monitor" id="s-monitor" aria-label="市場モニター">
+    <div class="mon-head"><b>市場モニター<span class="tag-sample" id="monSample" hidden>見本</span></b><span class="mon-time" id="monTime">読み込み中…</span></div>
+    <div class="mon-grid" id="monGrid"></div>
+    <p class="mon-note" id="monNote"><span class="ph">30分ごとに更新。</span><span class="ph">先物の値のため、</span><span class="ph">ニュース本文の数字とは</span><span class="ph">少しずれます。</span></p>
+  </div>
+
+  <div class="view" data-view="home" hidden>
+    <nav class="home" aria-label="メニュー"></nav>
+  </div>
+  <div class="view" data-view="news" hidden>
+  <section id="s-today">
+    <h2 class="sec"><span id="todayHead">今日のニュース</span><span class="when" id="todayWhen"></span></h2>
+    <div class="backnow" id="backNow"><button type="button" id="backNowBtn">← 最新のニュースに戻る</button></div>
+    <div id="todayBody"><p class="err">読み込み中…</p></div>
+  </section>
+  <section id="s-back">
+    <h2 class="sec"><span>これまでのニュース</span><span class="when">日付を選ぶ</span></h2>
+    <div class="back" id="backList"></div>
+  </section>
+    <div class="backfoot"><button type="button" class="mn-btn" data-go="home">← 一覧へ戻る</button></div>
+  </div>
+  <div class="view" data-view="fanda" hidden>
+  <section id="s-fanda">
+    <h2 class="sec"><span>今週の指標</span><span class="when" id="fandaWhen"></span></h2>
+    <div id="fandaBody"><p class="err">読み込み中…</p></div>
+  </section>
+    <div class="backfoot"><button type="button" class="mn-btn" data-go="home">← 一覧へ戻る</button></div>
+  </div>
+  <div class="view" data-view="video" hidden>
+  <section id="s-video">
+    <h2 class="sec"><span>今週の動画</span><span class="when" id="videoWhen"></span></h2>
+    <div id="videoBody"><p class="err">読み込み中…</p></div>
+  </section>
+    <div class="backfoot"><button type="button" class="mn-btn" data-go="home">← 一覧へ戻る</button></div>
+  </div>
+  <div class="view" data-view="story" hidden>
+  <section id="s-story">
+    <h2 class="sec"><span>今週の見立てとアンケート</span><span class="when">週間ストーリーボード</span></h2>
+    <div id="storyBody"><p class="err">読み込み中…</p></div>
+    <div id="pollBody"></div>
+  </section>
+    <div class="backfoot"><button type="button" class="mn-btn" data-go="home">← 一覧へ戻る</button></div>
+  </div>
+  <div class="view" data-view="map" hidden>
+  <section id="s-map">
+    <h2 class="sec"><span>強弱マップ</span><span class="when" id="mapWhen"></span></h2>
+    <p class="small" style="margin-bottom:10px"><span class="ph">株・金・暗号資産・金利・ドル・原油の</span><span class="ph">強弱を1枚で。</span><span class="ph">平日の夜に自動で更新されます。</span></p>
+    <div class="mini-frame" id="mmFrame">
+      <iframe id="mmIframe" title="アセットクラス強弱マップ" scrolling="no" loading="lazy"></iframe>
+      <a class="mm-cover" id="mmCover" href="../../../map/?src=web-news" aria-label="アセットクラス強弱マップを開く"></a>
+    </div>
+    <div class="card" style="margin-top:12px" id="mapRead" hidden></div>
+    <a class="btn ghost" id="mapBtn" href="../../../map/?src=web-news">強弱マップを大きく見る →</a>
+  </section>
+    <div class="backfoot"><button type="button" class="mn-btn" data-go="home">← 一覧へ戻る</button></div>
+  </div>
+  <div class="view" data-view="words" hidden>
+  <section id="s-words">
+    <h2 class="sec"><span>言葉の意味</span><span class="when">前提知識ガイド</span></h2>
+    <p class="small" style="margin-bottom:4px"><span class="ph">「この言葉なんだっけ？」と思ったら、</span><span class="ph">ここに戻ってきてください。</span><span class="ph">7つの箱にまとめています。</span></p>
+    <div id="wordsBody"><p class="err">読み込み中…</p></div>
+  </section>
+    <div class="backfoot"><button type="button" class="mn-btn" data-go="home">← 一覧へ戻る</button></div>
+  </div>
+
+  <footer>
+    <span class="ph">出典: 公開市場データ。</span><span class="ph">特定の売買を推奨するものではありません。</span>
+    <div class="compare">見くらべ用（動きあり）：<br><a href="../v/">縦1枚</a><a href="../a/">A 下にボタン</a><a href="../b/" aria-current="true">B 入口カード</a><a href="../c/">C 上にタブ</a></div>
+  </footer>
+</div>
+</div>
+<nav class="bottombar" aria-label="メニュー"></nav>
+
+<script src="../../shared/ui.js?v=2"></script>
+<script src="../../shared/news.js?v=1"></script>
+<script src="../../shared/motion.js?v=2"></script>
+<script src="https://aihukugyou.info/17/track-mirai/t.js" defer></script>
+</body>
+</html>
