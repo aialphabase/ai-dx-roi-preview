@@ -1,0 +1,596 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-visual"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>ミライカルテ｜資産1,000万円への学びと実践</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070d19; --ink:#f4f2e9; --muted:#a5cbd3;
+  --gold:#eac77e; --teal:#8bbdb9; --orange:#e0813c;
+  --card:linear-gradient(140deg,#202b3c,#121e30); --line:#354156;
+  --field:rgba(255,255,255,0.05);
+  --radius:15px; --shadow:0 12px 32px rgba(0,0,0,0.25);
+}
+*{box-sizing:border-box}
+html{font:16px "Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);min-height:100vh;-webkit-text-size-adjust:100%}
+p,h1,h2,h3,ol,ul,table,blockquote{margin:0}
+p,li{line-height:1.7}
+button{font:inherit;cursor:pointer}
+button:disabled{cursor:default;opacity:.4}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+h1,h2{font-family:"Noto Serif JP",serif;font-weight:700}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+.stage{max-width:480px;margin:0 auto;min-height:100vh;min-height:100svh;display:flex;align-items:stretch}
+.app{position:relative;flex:1;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;isolation:isolate;transition:background .6s ease}
+.app.hero{background:
+  radial-gradient(120% 80% at 50% 0%,rgba(139,189,185,.10),transparent 55%),
+  radial-gradient(130% 95% at 50% 112%,rgba(234,199,126,.10),transparent 60%),
+  #070d19}
+#sceneimg{position:absolute;inset:0;z-index:0;pointer-events:none;background-size:cover;background-position:center;opacity:0;transition:opacity .8s ease}
+#scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(7,13,25,.30) 0%,rgba(7,13,25,.55) 48%,rgba(7,13,25,.86) 100%)}
+header,footer{position:relative;z-index:2}
+#screen{z-index:2}
+.scenetext{opacity:1;transition:opacity 1.25s ease}
+
+/* header */
+header{padding:12px 16px 9px;display:grid;gap:7px}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.brand b{font-family:"Noto Serif JP",serif;font-weight:700;letter-spacing:.02em;font-size:1.02rem;white-space:nowrap}
+.brand small{color:var(--muted);font-size:.72rem;letter-spacing:.04em}
+.prog{display:flex;align-items:center;gap:11px}
+.prog .num{font-variant-numeric:tabular-nums;font-weight:700;font-size:.8rem;color:var(--gold);min-width:52px}
+.bar{height:3px;flex:1;background:rgba(255,255,255,0.08);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;border-radius:99px;background:var(--gold);transition:width .4s ease-out}
+.tag{color:var(--teal);font-weight:700;font-size:.78rem;letter-spacing:.06em}
+
+/* screen */
+#screen{position:relative;padding:18px 16px;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;opacity:1;transition:opacity 1.25s ease}
+#screen h1{font-size:clamp(1.22rem,5.4vw,1.5rem);line-height:1.4;color:var(--ink);text-wrap:pretty}
+#screen h2{font-size:1.06rem;line-height:1.5;margin-top:2px}
+#screen h3{font-size:.98rem;line-height:1.5}
+#screen p{margin-top:12px;color:var(--ink)}
+.eyebrow{font-size:.74rem;font-weight:700;letter-spacing:.08em;color:var(--teal);text-transform:none;margin:0}
+.lead{color:var(--muted)!important}
+.display-copy{font-family:"Noto Serif JP",serif;font-weight:700;font-size:clamp(1.08rem,4.9vw,1.28rem);line-height:1.65;color:var(--ink)}
+.fine{font-size:.82rem;color:var(--muted)!important;line-height:1.65}
+.hint{font-size:.74rem;color:var(--muted);line-height:1.5}
+.accent{color:var(--gold);font-weight:700}
+.app.hero .display-copy .accent{animation:glowPulse 3.6s ease-in-out infinite}
+
+/* intro block */
+.step-intro{margin-bottom:4px}
+.step-intro h1{margin-top:6px}
+.step-intro .lead{margin-top:10px}
+.hero-copy{margin-top:14px}
+.hero-copy p{margin-top:12px}
+.desktop-br{display:none}
+
+/* surfaces / boxes */
+.surface,.total-box,.callout,.metric,.answer-summary>div,.month,.quiz-group,.video,.lesson-preview{
+  border:1px solid var(--line);background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow)}
+.surface{padding:15px;margin-top:14px}
+.surface h2{color:var(--ink)}
+.surface p{margin-top:10px}
+.callout{padding:15px;margin-top:14px;border-color:rgba(234,199,126,.4);background:linear-gradient(140deg,rgba(234,199,126,.12),#121e30)}
+.callout h2{color:var(--ink)}
+.callout p{margin-top:8px}
+.notice{border:1px solid rgba(224,129,60,.5);background:rgba(224,129,60,.10);border-radius:var(--radius);padding:13px 15px;margin-top:14px}
+.notice p{margin:0;color:var(--ink)}
+.textbtn{background:none;border:none;color:var(--teal);font-weight:700;text-decoration:underline;padding:6px 0;margin-top:8px;font-size:.9rem}
+
+/* task list */
+.task-list{padding-left:1.3em;margin-top:12px;display:grid;gap:9px}
+.task-list li{line-height:1.6}
+
+/* forms */
+.form-grid{display:grid;gap:12px;margin-top:14px}
+.field{display:grid;gap:6px}
+.field>label{font-size:.86rem;font-weight:700;color:var(--muted)}
+.field .req{font-size:.66rem;color:var(--orange);border:1px solid rgba(224,129,60,.5);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle}
+.field input,.field select,.field textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;height:48px;padding:9px 12px;background:var(--field);color:var(--ink);font:inherit;font-size:.96rem}
+.field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 21px,calc(100% - 13px) 21px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.field textarea{height:auto;min-height:78px;max-height:160px;resize:vertical;line-height:1.6}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);outline:none}
+.field input[aria-invalid="true"],.field select[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:var(--orange)}
+.unit{position:relative;min-width:0}
+.unit input{padding-right:48px!important}
+.unit span{position:absolute;right:12px;top:15px;font-size:.82rem;color:var(--muted);pointer-events:none}
+.unknown-label{display:flex;align-items:center;gap:7px;font-size:.78rem;color:var(--muted);font-weight:500;cursor:pointer}
+.unknown-label input{accent-color:var(--teal);width:16px;height:16px;margin:0}
+.total-box{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;margin-top:14px}
+.total-box span{font-size:.86rem;font-weight:700;color:var(--muted)}
+.total-box strong{font-size:clamp(1.2rem,5.4vw,1.5rem);color:var(--gold);font-variant-numeric:tabular-nums}
+
+/* options */
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.opt{min-height:44px;display:flex;gap:7px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:7px 13px;cursor:pointer;font-size:.88rem;background:var(--field);color:var(--ink);transition:transform .15s ease,background .2s ease,border-color .2s ease}
+.opt:active{transform:scale(.96)}
+.opt:has(:checked){background:rgba(139,189,185,.14);border-color:var(--teal)}
+.opt input{accent-color:var(--teal);margin:0}
+fieldset.question{border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;margin-top:14px;background:var(--card)}
+fieldset.question legend{font-size:.9rem;font-weight:700;color:var(--ink);padding:0 4px;line-height:1.5}
+fieldset.question .hint{display:block;margin-top:2px}
+
+/* tables */
+.table-scroll{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:var(--radius);-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;min-width:360px}
+th,td{font-size:clamp(.74rem,3.2vw,.9rem);padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#16213200}
+thead th{color:var(--muted);font-weight:700;background:rgba(255,255,255,.03)}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+td strong.accent,td .accent{color:var(--gold)}
+.table-hint{font-size:.74rem;color:var(--muted);margin-top:6px}
+
+/* segmented + charts */
+.seg{display:flex;gap:8px}
+.seg button{flex:1;min-height:40px;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:12px;font-weight:700;font-size:.86rem;transition:background .2s ease,border-color .2s ease}
+.seg button[aria-pressed="true"]{background:rgba(139,189,185,.16);border-color:var(--teal);color:var(--teal)}
+.chart-panel{padding:14px;margin-top:14px}
+.chart-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.chart-heading h2{font-size:1rem}
+.chart-heading .seg{flex:1;min-width:180px}
+.chart-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:8px}
+.chart-legend span{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;color:var(--muted)}
+.legend-key{width:14px;height:3px;border-radius:2px;background:var(--series-color);display:inline-block}
+.chart-wrap{position:relative}
+.chart-wrap svg{width:100%;height:auto;display:block}
+.chart-tooltip{position:absolute;top:6px;left:8px;background:rgba(7,13,25,.92);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:.74rem;line-height:1.5;pointer-events:none;max-width:70%}
+.chart-tooltip strong{display:block;color:var(--teal);margin-bottom:2px}
+.chart-tooltip span{display:block;color:var(--ink)}
+.chart-tooltip b{color:var(--gold)}
+.chart-slider{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:.76rem;color:var(--muted)}
+.chart-slider input{flex:1;accent-color:var(--gold)}
+
+/* metric grid */
+.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:14px}
+.metric{padding:13px 14px;display:grid;gap:5px}
+.metric-label{font-size:.76rem;color:var(--muted);font-weight:700}
+.metric-value{font-size:clamp(1.05rem,4.6vw,1.28rem);color:var(--gold);font-variant-numeric:tabular-nums}
+
+/* rate controls */
+.rate-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.rate-controls label{font-size:.82rem;font-weight:700;color:var(--muted);display:grid;gap:6px}
+.rate-controls .unit input{padding-right:40px!important}
+.rate-controls .unit span{top:15px}
+.field-error{color:var(--orange);font-size:.8rem;min-height:18px;margin-top:6px}
+
+/* quiz */
+.quiz-summary{font-size:.86rem;font-weight:700;color:var(--teal);margin-top:12px}
+.quiz-group{padding:14px;margin-top:14px}
+.quiz-group h2{font-size:.98rem;color:var(--gold)}
+.quiz-group .question{margin-top:12px}
+.quiz-group .question:first-of-type{margin-top:10px}
+
+/* result */
+.type-label{display:inline-block;font-size:.86rem;font-weight:700;letter-spacing:.04em;color:var(--gold);border:1px solid rgba(234,199,126,.5);background:rgba(234,199,126,.12);padding:6px 14px;border-radius:99px;margin-top:14px}
+.answer-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.answer-summary>div{padding:12px;display:grid;gap:3px;text-align:center}
+.answer-summary strong{font-size:.86rem;color:var(--ink)}
+.answer-summary span{font-size:.82rem;color:var(--gold);font-weight:700}
+.answer-summary small{font-size:.72rem;color:var(--muted)}
+.learning-path{margin-top:14px;display:grid;gap:11px}
+.learning-path h2{font-size:1rem}
+.month{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:13px 14px;align-items:start}
+.month-number{font-size:.74rem;font-weight:700;color:var(--teal);border:1px solid rgba(139,189,185,.45);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.month h3{margin-top:0}
+.month p{margin-top:5px;font-size:.86rem;color:var(--muted)}
+
+/* video */
+.video{padding:16px;margin-top:14px;overflow:hidden}
+.video-stage{text-align:center;padding:18px 12px;border-radius:12px;background:linear-gradient(160deg,rgba(139,189,185,.12),rgba(255,255,255,.03))}
+.play-symbol{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:50%;background:rgba(139,189,185,.16);border:1px solid rgba(139,189,185,.45);color:var(--teal);font-size:1.4rem;margin-bottom:12px}
+.video-stage h2{font-size:1.05rem}
+.video-stage p{margin-top:8px;color:var(--muted);font-size:.88rem}
+.video-controls{display:flex;align-items:center;gap:10px;margin-top:14px}
+.video-controls button{min-height:40px;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:10px;padding:0 14px;font-weight:700;font-size:.84rem}
+.video-controls button[aria-pressed="true"]{border-color:var(--teal);color:var(--teal)}
+.video-controls #video-time{margin-left:auto;font-variant-numeric:tabular-nums;font-size:.84rem;color:var(--muted)}
+.video-seek{width:100%;margin-top:10px;accent-color:var(--gold)}
+.video-note{margin-top:12px;font-size:.8rem;color:var(--muted)}
+.video-note .textbtn{margin-top:6px}
+.success{color:var(--teal)!important;font-weight:700}
+
+/* quote */
+.quote{font-family:"Noto Serif JP",serif;font-weight:700;font-size:clamp(1.1rem,5vw,1.3rem);line-height:1.6;color:var(--gold);margin-top:8px}
+
+/* lesson preview */
+.lesson-preview{padding:15px;margin-top:14px;border-color:rgba(139,189,185,.5)}
+.lesson-preview h2{margin-top:6px}
+.lesson-preview p{margin-top:8px}
+.secondary{margin-top:12px;min-height:44px;border:1px solid var(--teal);background:rgba(139,189,185,.12);color:var(--teal);border-radius:12px;padding:0 16px;font-weight:700}
+
+/* collapsible */
+details.source-links{border:1px solid var(--line);border-radius:var(--radius);margin-top:14px;background:var(--card);overflow:hidden}
+details.source-links>summary{cursor:pointer;padding:14px 16px;font-weight:700;font-size:.9rem;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--ink)}
+details.source-links>summary::-webkit-details-marker{display:none}
+details.source-links>summary::after{content:"▾";color:var(--muted)}
+details.source-links[open]>summary::after{content:"▴"}
+details.source-links .body{padding:0 16px 14px}
+details.source-links .body p{margin-top:10px;font-size:.82rem;color:var(--muted);line-height:1.6}
+details.source-links .body section{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+details.source-links .body h3{font-size:.88rem;color:var(--ink)}
+
+/* footer */
+footer{padding:8px 16px 14px;background:rgba(255,255,255,0.03);border-top:1px solid var(--line);display:grid;gap:7px}
+.nav{display:grid;grid-template-columns:auto 1fr;gap:10px;min-width:0}
+.btn{border:1px solid #455269;border-radius:12px;background:#202c42;color:#eac77e;font-weight:700;padding:12px 14px;min-height:48px;font-size:.9rem;transition:transform .15s ease,background .2s ease,border-color .2s ease}
+.btn:active{transform:scale(.96)}
+.btn.primary{background:var(--gold);color:#070d19;border-color:transparent;width:100%;box-shadow:0 10px 26px rgba(234,199,126,.28);line-height:1.4;text-wrap:pretty}
+.btn.yes{background:var(--gold);color:#070d19;border-color:transparent;font-size:1.05rem;letter-spacing:.2em}
+
+/* error summary */
+.error-summary{border:1px solid var(--orange);background:rgba(224,129,60,.12);color:var(--ink);border-radius:12px;padding:11px 14px;font-size:.86rem;font-weight:700;margin-bottom:6px}
+
+@media (max-width:480px){#screen p{margin-top:10px}.fine{font-size:.8rem}}
+@media (max-width:360px){.brand small{display:none}.answer-summary{grid-template-columns:1fr}}
+@keyframes glowPulse{0%,100%{text-shadow:0 0 8px rgba(234,199,126,.30)}50%{text-shadow:0 0 20px rgba(234,199,126,.65)}}
+
+/* micro-interactions */
+.skel{position:absolute;inset:0;z-index:6;background:transparent;padding:18px 16px;display:grid;gap:14px;align-content:start;opacity:1;transition:opacity .25s ease}
+.skel.hide{opacity:0}
+.skel-line,.skel-box{display:block;border-radius:10px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.10),rgba(255,255,255,.04));background-size:200% 100%;animation:shimmer 1.2s ease-in-out infinite}
+.skel-line{height:18px}
+.skel-line.w90{width:90%}.skel-line.w80{width:80%}.skel-line.w70{width:70%}.skel-line.w60{width:60%}
+.skel-box{height:96px;border-radius:15px}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+#toast{position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-150%);max-width:440px;width:calc(100% - 32px);background:linear-gradient(140deg,#202b3c,#121e30);border:1px solid var(--teal);color:var(--ink);border-radius:12px;padding:11px 16px;font-size:.86rem;font-weight:700;letter-spacing:.02em;box-shadow:0 12px 32px rgba(0,0,0,.35);opacity:0;transition:transform .35s ease,opacity .35s ease;z-index:50;pointer-events:none;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+@keyframes shake{0%,100%{transform:translateX(0)}15%{transform:translateX(-8px)}30%{transform:translateX(8px)}45%{transform:translateX(-6px)}60%{transform:translateX(6px)}75%{transform:translateX(-3px)}90%{transform:translateX(3px)}}
+.shake{animation:shake .3s ease}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="stage"><main class="app" id="app">
+  <div id="sceneimg" aria-hidden="true"></div>
+  <div id="scrim" aria-hidden="true"></div>
+  <header>
+    <div class="brand"><b id="brand-name">ミライテラシー</b><small>未来への備えを、今日から。</small></div>
+    <div class="prog"><span class="num" id="step-count">01 / 17</span><span class="bar"><i id="progress-fill"></i></span></div>
+    <div class="tag" id="step-label">カルテ作成開始</div>
+  </header>
+  <div id="screen" tabindex="0"></div>
+  <footer>
+    <nav class="nav" aria-label="画面の移動">
+      <button class="btn" id="back">戻る</button>
+      <button class="btn primary" id="next">次へ</button>
+    </nav>
+  </footer>
+</main></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+// Historical monthly-contribution data. JPY amounts, monthly contribution basis JPY 80,000.
+// Reference period ends 2026-10-30. Historical results are not future forecasts.
+window.MIRAI_FINANCE_DATA={"historical":[{"years":3,"months":36,"purchaseStart":"2023-11-30","valuationDate":"2026-10-30","points":[{"month":0,"date":"2023-10-31","principal":0.0,"btc":0.0},{"month":1,"date":"2023-11-30","principal":80000.0,"btc":80000.0},{"month":2,"date":"2023-12-29","principal":160000.0,"btc":164952.7},{"month":3,"date":"2024-01-31","principal":240000.0,"btc":253414.62},{"month":4,"date":"2024-02-29","principal":320000.0,"btc":453370.01},{"month":5,"date":"2024-03-29","principal":400000.0,"btc":602287.7},{"month":6,"date":"2024-04-30","principal":480000.0,"btc":624531.43},{"month":7,"date":"2024-05-31","principal":560000.0,"btc":773119.44},{"month":8,"date":"2024-06-28","principal":640000.0,"btc":787064.31},{"month":9,"date":"2024-07-31","principal":720000.0,"btc":867961.22},{"month":10,"date":"2024-08-30","principal":800000.0,"btc":850760.25},{"month":11,"date":"2024-09-30","principal":880000.0,"btc":938698.19},{"month":12,"date":"2024-10-31","principal":960000.0,"btc":1220832.86},{"month":13,"date":"2024-11-29","principal":1040000.0,"btc":1753715.99},{"month":14,"date":"2024-12-31","principal":1120000.0,"btc":1875268.16},{"month":15,"date":"2025-01-31","principal":1200000.0,"btc":2048001.05},{"month":16,"date":"2025-02-28","principal":1280000.0,"btc":1782484.93},{"month":17,"date":"2025-03-31","principal":1360000.0,"btc":1836234.68},{"month":18,"date":"2025-04-30","principal":1440000.0,"btc":2060106.82},{"month":19,"date":"2025-05-30","principal":1520000.0,"btc":2337700.1},{"month":20,"date":"2025-06-30","principal":1600000.0,"btc":2441347.84},{"month":21,"date":"2025-07-31","principal":1680000.0,"btc":2812056.58},{"month":22,"date":"2025-08-29","principal":1760000.0,"btc":2715893.79},{"month":23,"date":"2025-09-30","principal":1840000.0,"btc":3062830.16},{"month":24,"date":"2025-10-31","principal":1920000.0,"btc":3037369.81},{"month":25,"date":"2025-11-28","principal":2000000.0,"btc":2623858.97},{"month":26,"date":"2025-12-31","principal":2080000.0,"btc":2621033.23},{"month":27,"date":"2026-01-30","principal":2160000.0,"btc":2550769.21},{"month":28,"date":"2026-02-27","principal":2240000.0,"btc":2105182.86},{"month":29,"date":"2026-03-31","principal":2320000.0,"btc":2297126.46},{"month":30,"date":"2026-04-30","principal":2400000.0,"btc":2618027.42},{"month":31,"date":"2026-05-29","principal":2480000.0,"btc":2652395.17},{"month":32,"date":"2026-06-30","principal":2560000.0,"btc":2227459.17},{"month":33,"date":"2026-07-31","principal":2640000.0,"btc":2420244.72},{"month":34,"date":"2026-08-31","principal":2720000.0,"btc":3116126.56},{"month":35,"date":"2026-09-30","principal":2800000.0,"btc":3337979.36},{"month":36,"date":"2026-10-30","principal":2880000.0,"btc":3170746.57}]},{"years":5,"months":60,"purchaseStart":"2021-11-30","valuationDate":"2026-10-30","points":[{"month":0,"date":"2021-10-29","principal":0.0,"btc":0.0},{"month":1,"date":"2021-11-30","principal":80000.0,"btc":80000.0},{"month":2,"date":"2021-12-30","principal":160000.0,"btc":147383.22},{"month":3,"date":"2022-01-31","principal":240000.0,"btc":200312.08},{"month":4,"date":"2022-02-28","principal":320000.0,"btc":304989.79},{"month":5,"date":"2022-03-31","principal":400000.0,"btc":418665.05},{"month":6,"date":"2022-04-29","principal":480000.0,"btc":459916.61},{"month":7,"date":"2022-05-31","principal":560000.0,"btc":455150.1},{"month":8,"date":"2022-06-30","principal":640000.0,"btc":379710.0},{"month":9,"date":"2022-07-29","principal":720000.0,"btc":527691.55},{"month":10,"date":"2022-08-31","principal":800000.0,"btc":541790.32},{"month":11,"date":"2022-09-30","principal":880000.0,"btc":628096.46},{"month":12,"date":"2022-10-31","principal":960000.0,"btc":760230.37},{"month":13,"date":"2022-11-30","principal":1040000.0,"btc":677945.49},{"month":14,"date":"2022-12-30","principal":1120000.0,"btc":700039.74},{"month":15,"date":"2023-01-31","principal":1200000.0,"btc":1043104.88},{"month":16,"date":"2023-02-28","principal":1280000.0,"btc":1171118.86},{"month":17,"date":"2023-03-31","principal":1360000.0,"btc":1486208.77},{"month":18,"date":"2023-04-28","principal":1440000.0,"btc":1647988.95},{"month":19,"date":"2023-05-31","principal":1520000.0,"btc":1651455.55},{"month":20,"date":"2023-06-30","principal":1600000.0,"btc":1990823.35},{"month":21,"date":"2023-07-31","principal":1680000.0,"btc":1958743.83},{"month":22,"date":"2023-08-31","principal":1760000.0,"btc":1860273.43},{"month":23,"date":"2023-09-29","principal":1840000.0,"btc":2060134.63},{"month":24,"date":"2023-10-31","principal":1920000.0,"btc":2771075.73},{"month":25,"date":"2023-11-30","principal":2000000.0,"btc":3025368.57},{"month":26,"date":"2023-12-29","principal":2080000.0,"btc":3292665.41},{"month":27,"date":"2024-01-31","principal":2160000.0,"btc":3541576.02},{"month":28,"date":"2024-02-29","principal":2240000.0,"btc":5298003.14},{"month":29,"date":"2024-03-29","principal":2320000.0,"btc":6183363.28},{"month":30,"date":"2024-04-30","principal":2400000.0,"btc":5670410.77},{"month":31,"date":"2024-05-31","principal":2480000.0,"btc":6373153.13},{"month":32,"date":"2024-06-28","principal":2560000.0,"btc":5908632.55},{"month":33,"date":"2024-07-31","principal":2640000.0,"btc":5995365.79},{"month":34,"date":"2024-08-30","principal":2720000.0,"btc":5403958.66},{"month":35,"date":"2024-09-30","principal":2800000.0,"btc":5534379.79},{"month":36,"date":"2024-10-31","principal":2880000.0,"btc":6806126.02},{"month":37,"date":"2024-11-29","principal":2960000.0,"btc":9410943.1},{"month":38,"date":"2024-12-31","principal":3040000.0,"btc":9713923.96},{"month":39,"date":"2025-01-31","principal":3120000.0,"btc":10274282.08},{"month":40,"date":"2025-02-28","principal":3200000.0,"btc":8620918.66},{"month":41,"date":"2025-03-31","principal":3280000.0,"btc":8573960.35},{"month":42,"date":"2025-04-30","principal":3360000.0,"btc":9325744.9},{"month":43,"date":"2025-05-30","principal":3440000.0,"btc":10300215.26},{"month":44,"date":"2025-06-30","principal":3520000.0,"btc":10484410.31},{"month":45,"date":"2025-07-31","principal":3600000.0,"btc":11812864.01},{"month":46,"date":"2025-08-29","principal":3680000.0,"btc":11152840.82},{"month":47,"date":"2025-09-30","principal":3760000.0,"btc":12329017.28},{"month":48,"date":"2025-10-31","principal":3840000.0,"btc":11984500.62},{"month":49,"date":"2025-11-28","principal":3920000.0,"btc":10117262.91},{"month":50,"date":"2025-12-31","principal":4000000.0,"btc":9877897.51},{"month":51,"date":"2026-01-30","principal":4080000.0,"btc":9391596.96},{"month":52,"date":"2026-02-27","principal":4160000.0,"btc":7536457.08},{"month":53,"date":"2026-03-31","principal":4240000.0,"btc":8017210.0},{"month":54,"date":"2026-04-30","principal":4320000.0,"btc":8937979.36},{"month":55,"date":"2026-05-29","principal":4400000.0,"btc":8862190.26},{"month":56,"date":"2026-06-30","principal":4480000.0,"btc":7255096.69},{"month":57,"date":"2026-07-31","principal":4560000.0,"btc":7702452.49},{"month":58,"date":"2026-08-31","principal":4640000.0,"btc":9742502.49},{"month":59,"date":"2026-09-30","principal":4720000.0,"btc":10266002.19},{"month":60,"date":"2026-10-30","principal":4800000.0,"btc":9585634.29}]},{"years":7,"months":84,"purchaseStart":"2019-11-29","valuationDate":"2026-10-30","points":[{"month":0,"date":"2019-10-31","principal":0.0,"btc":0.0},{"month":1,"date":"2019-11-29","principal":80000.0,"btc":80000.0},{"month":2,"date":"2019-12-31","principal":160000.0,"btc":153336.95},{"month":3,"date":"2020-01-31","principal":240000.0,"btc":279836.11},{"month":4,"date":"2020-02-28","principal":320000.0,"btc":340049.71},{"month":5,"date":"2020-03-31","principal":400000.0,"btc":329758.72},{"month":6,"date":"2020-04-30","principal":480000.0,"btc":520969.0},{"month":7,"date":"2020-05-29","principal":560000.0,"btc":652012.52},{"month":8,"date":"2020-06-30","principal":640000.0,"btc":711442.75},{"month":9,"date":"2020-07-31","principal":720000.0,"btc":949893.22},{"month":10,"date":"2020-08-31","principal":800000.0,"btc":1054932.5},{"month":11,"date":"2020-09-30","principal":880000.0,"btc":1052716.77},{"month":12,"date":"2020-10-30","principal":960000.0,"btc":1392979.22},{"month":13,"date":"2020-11-30","principal":1040000.0,"btc":2099973.8},{"month":14,"date":"2020-12-31","principal":1120000.0,"btc":3134744.25},{"month":15,"date":"2021-01-29","principal":1200000.0,"btc":3839552.06},{"month":16,"date":"2021-02-26","principal":1280000.0,"btc":5364116.83},{"month":17,"date":"2021-03-31","principal":1360000.0,"btc":7141276.63},{"month":18,"date":"2021-04-30","principal":1440000.0,"btc":6994970.06},{"month":19,"date":"2021-05-28","principal":1520000.0,"btc":4440749.93},{"month":20,"date":"2021-06-30","principal":1600000.0,"btc":4472899.37},{"month":21,"date":"2021-07-30","principal":1680000.0,"btc":5406716.84},{"month":22,"date":"2021-08-31","principal":1760000.0,"btc":6130943.91},{"month":23,"date":"2021-09-30","principal":1840000.0,"btc":5865205.16},{"month":24,"date":"2021-10-29","principal":1920000.0,"btc":8607435.06},{"month":25,"date":"2021-11-30","principal":2000000.0,"btc":7880653.11},{"month":26,"date":"2021-12-30","principal":2080000.0,"btc":6717797.03},{"month":27,"date":"2022-01-31","principal":2160000.0,"btc":5563881.67},{"month":28,"date":"2022-02-28","principal":2240000.0,"btc":6329331.4},{"month":29,"date":"2022-03-31","principal":2320000.0,"btc":7108180.59},{"month":30,"date":"2022-04-29","principal":2400000.0,"btc":6530301.72},{"month":31,"date":"2022-05-31","principal":2480000.0,"btc":5406712.01},{"month":32,"date":"2022-06-30","principal":2560000.0,"btc":3640244.56},{"month":33,"date":"2022-07-29","principal":2640000.0,"btc":4371977.33},{"month":34,"date":"2022-08-31","principal":2720000.0,"btc":3905979.09},{"month":35,"date":"2022-09-30","principal":2800000.0,"btc":4031442.48},{"month":36,"date":"2022-10-31","principal":2880000.0,"btc":4446064.47},{"month":37,"date":"2022-11-30","principal":2960000.0,"btc":3576971.85},{"month":38,"date":"2022-12-30","principal":3040000.0,"btc":3351449.88},{"month":39,"date":"2023-01-31","principal":3120000.0,"btc":4690877.86},{"month":40,"date":"2023-02-28","principal":3200000.0,"btc":4986798.34},{"month":41,"date":"2023-03-31","principal":3280000.0,"btc":6067846.16},{"month":42,"date":"2023-04-28","principal":3360000.0,"btc":6481735.66},{"month":43,"date":"2023-05-31","principal":3440000.0,"btc":6260720.77},{"month":44,"date":"2023-06-30","principal":3520000.0,"btc":7323992.35},{"month":45,"date":"2023-07-31","principal":3600000.0,"btc":6991665.71},{"month":46,"date":"2023-08-31","principal":3680000.0,"btc":6434622.02},{"month":47,"date":"2023-09-29","principal":3760000.0,"btc":6929217.81},{"month":48,"date":"2023-10-31","principal":3840000.0,"btc":9131374.42},{"month":49,"date":"2023-11-30","principal":3920000.0,"btc":9785712.08},{"month":50,"date":"2023-12-29","principal":4000000.0,"btc":10471533.45},{"month":51,"date":"2024-01-31","principal":4080000.0,"btc":11088713.18},{"month":52,"date":"2024-02-29","principal":4160000.0,"btc":16417624.8},{"month":53,"date":"2024-03-29","principal":4240000.0,"btc":18993301.07},{"month":54,"date":"2024-04-30","principal":4320000.0,"btc":17251941.86},{"month":55,"date":"2024-05-31","principal":4400000.0,"btc":19226604.42},{"month":56,"date":"2024-06-28","principal":4480000.0,"btc":17663888.24},{"month":57,"date":"2024-07-31","principal":4560000.0,"btc":17764017.29},{"month":58,"date":"2024-08-30","principal":4640000.0,"btc":15854666.15},{"month":59,"date":"2024-09-30","principal":4720000.0,"btc":16082596.6},{"month":60,"date":"2024-10-31","principal":4800000.0,"btc":19625744.17},{"month":61,"date":"2024-11-29","principal":4880000.0,"btc":26986158.04},{"month":62,"date":"2024-12-31","principal":4960000.0,"btc":27705562.24},{"month":63,"date":"2025-01-31","principal":5040000.0,"btc":29155615.35},{"month":64,"date":"2025-02-28","principal":5120000.0,"btc":24316801.88},{"month":65,"date":"2025-03-31","principal":5200000.0,"btc":24038693.87},{"month":66,"date":"2025-04-30","principal":5280000.0,"btc":26002166.9},{"month":67,"date":"2025-05-30","principal":5360000.0,"btc":28576141.14},{"month":68,"date":"2025-06-30","principal":5440000.0,"btc":28945212.05},{"month":69,"date":"2025-07-31","principal":5520000.0,"btc":32471925.41},{"month":70,"date":"2025-08-29","principal":5600000.0,"btc":30517704.25},{"month":71,"date":"2025-09-30","principal":5680000.0,"btc":33597190.17},{"month":72,"date":"2025-10-31","principal":5760000.0,"btc":32520360.99},{"month":73,"date":"2025-11-28","principal":5840000.0,"btc":27316463.46},{"month":74,"date":"2025-12-31","principal":5920000.0,"btc":26534181.51},{"month":75,"date":"2026-01-30","principal":6000000.0,"btc":25092975.03},{"month":76,"date":"2026-02-27","principal":6080000.0,"btc":20002563.99},{"month":77,"date":"2026-03-31","principal":6160000.0,"btc":21146205.14},{"month":78,"date":"2026-04-30","principal":6240000.0,"btc":23443819.67},{"month":79,"date":"2026-05-29","principal":6320000.0,"btc":23115193.59},{"month":80,"date":"2026-06-30","principal":6400000.0,"btc":18794758.33},{"month":81,"date":"2026-07-31","principal":6480000.0,"btc":19826415.3},{"month":82,"date":"2026-08-31","principal":6560000.0,"btc":24951661.01},{"month":83,"date":"2026-09-30","principal":6640000.0,"btc":26167514.37},{"month":84,"date":"2026-10-30","principal":6720000.0,"btc":24309375.49}]}],"sources":["https://fred.stlouisfed.org/series/CBBTCUSD","https://fred.stlouisfed.org/series/DEXJPUS","https://fred.stlouisfed.org/graph/fredgraph.csv?id=CBBTCUSD&cosd=2018-01-01&coed=2026-10-31","https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXJPUS&cosd=2018-01-01&coed=2026-10-31"]};
+
+</script>
+<script>
+(function (global) {
+  'use strict';
+
+  var MAX_MAN = 1000000;
+  var own = Object.prototype.hasOwnProperty;
+
+  function finiteNumber(value) {
+    return typeof value === 'number' && Number.isFinite(value);
+  }
+
+  // Inputs are in 万円. An unknown answer is different from a valid zero.
+  function parseMoney(value, unknown) {
+    if (unknown || value === null || value === undefined) return null;
+    var man;
+    if (typeof value === 'number') {
+      man = value;
+    } else if (typeof value === 'string') {
+      var cleaned = value.normalize('NFKC').trim().replace(/\s*万円$/, '').trim();
+      if (!cleaned) return null;
+      // Permit correctly grouped thousands and decimals, but not exponent notation.
+      if (!/^(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d*)?|\.\d+)$/.test(cleaned)) return null;
+      man = Number(cleaned.replace(/,/g, ''));
+    } else {
+      return null;
+    }
+    if (!finiteNumber(man) || man < 0 || man > MAX_MAN) return null;
+    return man * 10000;
+  }
+
+  function validCashflow(initialYen, monthlyYen, months) {
+    return finiteNumber(initialYen) && initialYen >= 0 &&
+      finiteNumber(monthlyYen) && monthlyYen >= 0 &&
+      finiteNumber(months) && Number.isInteger(months) && months >= 0;
+  }
+
+  // Nominal annual rate r, monthly rate r/12, contributions at month-end.
+  function futureValue(initialYen, monthlyYen, annualRateDecimal, months) {
+    if (!validCashflow(initialYen, monthlyYen, months) ||
+        !finiteNumber(annualRateDecimal) || annualRateDecimal <= -12) return null;
+    if (months === 0) return initialYen;
+    if (initialYen === 0 && monthlyYen === 0) return 0;
+    if (annualRateDecimal === 0) {
+      var zeroValue = initialYen + monthlyYen * months;
+      return Number.isFinite(zeroValue) ? zeroValue : null;
+    }
+    var monthlyRate = annualRateDecimal / 12;
+    // expm1/log1p preserve precision when the rate is very close to zero.
+    var growth = Math.expm1(months * Math.log1p(monthlyRate));
+    var value = initialYen * (growth + 1) + monthlyYen * (growth / monthlyRate);
+    return Number.isFinite(value) && value >= 0 ? value : null;
+  }
+
+  function requiredRate(initialYen, monthlyYen, months, targetYen) {
+    if (targetYen === undefined) targetYen = 10000000;
+    var unavailable = { kind: 'unavailable', rate: null };
+    if (!validCashflow(initialYen, monthlyYen, months) ||
+        !finiteNumber(targetYen) || targetYen < 0) return unavailable;
+    if (initialYen === 0 && monthlyYen === 0) return unavailable;
+    if (initialYen + monthlyYen * months >= targetYen) return { kind: 'reached', rate: 0 };
+    if (months === 0) return unavailable;
+
+    var lo = 0;
+    var hi = 5; // Maximum nominal annual rate: 500%, a calculation bound only.
+    var maximum = futureValue(initialYen, monthlyYen, hi, months);
+    if (maximum !== null && maximum < targetYen) return unavailable;
+    // With these validated nonnegative cashflows, overflow means above the target.
+    for (var i = 0; i < 100; i += 1) {
+      var mid = (lo + hi) / 2;
+      var value = futureValue(initialYen, monthlyYen, mid, months);
+      if (value === null || value >= targetYen) hi = mid;
+      else lo = mid;
+    }
+    return { kind: 'rate', rate: (lo + hi) / 2 };
+  }
+
+  function groupResult(answers, keys, correctAnswers, allowed) {
+    var group = { correct: 0, unknown: 0, answered: 0, total: 2 };
+    keys.forEach(function (key) {
+      var answer = own.call(answers, key) ? answers[key] : undefined;
+      if (typeof answer !== 'string' || allowed.indexOf(answer) === -1) return;
+      // 'u' is a completed answer, separately counted as unknown.
+      group.answered += 1;
+      if (answer === 'u') group.unknown += 1;
+      if (answer === correctAnswers[key]) group.correct += 1;
+    });
+    return group;
+  }
+
+  // These types guide the example learning plan. They assess neither investment
+  // ability nor expected returns, and do not use personal demographic information.
+  function knowledge(answers) {
+    if (!answers || typeof answers !== 'object' || Array.isArray(answers)) answers = {};
+    var correctAnswers = { f1: 'a', f2: 'b', c1: 'b', c2: 'a', d1: 'a', d2: 'a' };
+    var groups = {
+      finance: groupResult(answers, ['f1', 'f2'], correctAnswers, ['a', 'b', 'u']),
+      crypto: groupResult(answers, ['c1', 'c2'], correctAnswers, ['a', 'b', 'u']),
+      defi: groupResult(answers, ['d1', 'd2'], correctAnswers, ['a', 'b', 'c', 'u'])
+    };
+    var display;
+    if (groups.finance.correct < 2) {
+      display = {
+        type: '資産形成・基礎づくりタイプ',
+        title: '資産形成の基本から、判断の土台をつくる',
+        priority: ['資産形成の基礎', '複利とリスク分散', '金融DXの全体像']
+      };
+    } else if (groups.crypto.correct < 2) {
+      display = {
+        type: '金融DX・基礎準備タイプ',
+        title: '新しいお金の仕組みを知り、選択肢を広げる',
+        priority: ['暗号資産の仕組み', 'ステーブルコイン', 'トークン化と権利']
+      };
+    } else if (groups.defi.correct < 2) {
+      display = {
+        type: '金融DX・実践準備タイプ',
+        title: '運用の仕組みとリスクを学び、実践前の準備を進める',
+        priority: ['DeFiの仕組み', '利回りの源泉', '担保・清算と損失条件']
+      };
+    } else {
+      display = {
+        type: '未来金融・比較実践タイプ',
+        title: 'サービスを比較し、自分の判断基準を磨く',
+        priority: ['金融サービスの比較', 'RWA・トークン化', '実践前のリスク点検']
+      };
+    }
+    return {
+      groups: groups,
+      answered: groups.finance.answered + groups.crypto.answered + groups.defi.answered,
+      total: 6,
+      type: display.type,
+      title: display.title,
+      priority: display.priority.slice()
+    };
+  }
+
+  function escapeHTML(value) {
+    if (value === null || value === undefined) return '';
+    var entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+    return String(value).replace(/[&<>"']/g, function (character) { return entities[character]; });
+  }
+
+  global.MiraiCore = Object.freeze({
+    parseMoney: parseMoney,
+    futureValue: futureValue,
+    requiredRate: requiredRate,
+    knowledge: knowledge,
+    escapeHTML: escapeHTML
+  });
+})(typeof window === 'undefined' ? globalThis : window);
+
+</script>
+<script>
+(() => {
+  'use strict';
+  const {parseMoney, futureValue, requiredRate, knowledge, escapeHTML:esc} = window.MiraiCore;
+  const FINANCE = window.MIRAI_FINANCE_DATA;
+
+  const titles = ['カルテ作成開始','カルテの記入','新しいお金と新しい金融について','課題を把握するための現在地','ここから1,000万円への現在地','現在地から考える課題について','例：暗号資産を計画に取り入れた場合','暗号資産を計画に取り入れなかった場合との比較','未来の姿を具体化','行動理由を言葉にする','目標との差を確認','未来に必要な学びをつくる','基礎理解から教材を選ぶ','未来を実現するための具体像','ミライテラシーの活用方法を知る','未来のためのコミットメント','START ミライテラシーWith'];
+  const CTAS = ['私に合う1,000万円への学びをつくる','カルテを作成して、現在地の確認へ','現在地を確認して、カルテを進める','金融資産を確認する','1,000万円への現在地を確認する','暗号資産を計画に取り入れた例を見る','将来の条件と、目標との差を確認する','目標と、叶えたい未来を考える','目標資産額と未来の姿をカルテに同期する','未来への行動理由をカルテに同期する','目標と未来を実現するための学びをつくる','基礎理解を確認する','あなた専用のミライカルテと学びを確認する','ミライテラシーを活用する方法を見る','未来のためのコミットメントへ','YES','ミライテラシーを今始める'];
+  const PREFS = ['北海道','青森県','岩手県','宮城県','秋田県','山形県','福島県','茨城県','栃木県','群馬県','埼玉県','千葉県','東京都','神奈川県','新潟県','富山県','石川県','福井県','山梨県','長野県','岐阜県','静岡県','愛知県','三重県','滋賀県','京都府','大阪府','兵庫県','奈良県','和歌山県','鳥取県','島根県','岡山県','広島県','山口県','徳島県','香川県','愛媛県','高知県','福岡県','佐賀県','長崎県','熊本県','大分県','宮崎県','鹿児島県','沖縄県','海外','回答を控える'];
+  const TOPICS = ['金融基礎','暗号資産','DeFi','実物資産のトークン化','AIによる情報収集'];
+  const PURPOSES = ['家族と仕事の時間を選べる余裕','家族のお金の不安を減らしたい','事業の収入の安定','老後の暮らしに備えたい','新しい機会を自分で選びたい','その他'];
+  const QUIZ = [
+    {id:'f1',group:'金融',question:'手取り収入を、そのまま全額投資に回せますか？',options:[['a','生活費・返済等を先に考える'],['b','全額を使える'],['u','わからない']],correct:'a',explanation:'生活費や返済、必要な備えを確保してから、無理なく継続できる投資原資を考えます。'},
+    {id:'f2',group:'金融',question:'複数の資産を持てば、元本割れはなくなりますか？',options:[['a','なくなる'],['b','なくなるとは限らない'],['u','わからない']],correct:'b',explanation:'分散は特定の資産に偏るリスクを抑えるための考え方です。損失がなくなるとは限りません。'},
+    {id:'c1',group:'暗号資産',question:'自分で鍵を管理するウォレットとは何ですか？',options:[['a','暗号資産取引所で開設した自分の口座'],['b','秘密鍵等を自分で管理し、残高確認・送付を行う道具'],['u','わからない']],correct:'b',explanation:'セルフカストディ型ウォレットでは秘密鍵や復元情報の管理が重要です。このカルテで秘密鍵やシードフレーズを入力することはありません。'},
+    {id:'c2',group:'暗号資産',question:'米ドル連動型ステーブルコインとは何ですか？',options:[['a','米ドルに対する価格の安定を目指すデジタルなトークン'],['b','ビットコインと同じ価値があるコイン'],['u','わからない']],correct:'a',explanation:'米ドル価格の安定を目指す設計です。価格の保証とは別で、価格のずれや円換算時の為替変動も考える必要があります。'},
+    {id:'d1',group:'DeFi',question:'DeFiでできることは何ですか？',options:[['a','対応する仕組みを使い、暗号資産の交換や貸し借りを行う'],['b','どの運用でも元本と利息が保証される'],['c','銀行口座の全取引を自動で代行する'],['u','わからない']],correct:'a',explanation:'DeFiには交換や貸借りなどの仕組みがあります。利用できる条件やリスクは、サービスや仕組みによって異なります。'},
+    {id:'d2',group:'DeFi',question:'DeFiの融資で、正しい説明はどれですか？',options:[['a','担保や返済条件は仕組みにより異なり、損失や清算もあり得る'],['b','すべての融資を無担保で利用できる'],['c','担保があれば、損失や清算は起きない'],['u','わからない']],correct:'a',explanation:'担保の有無、借り手の信用、返済や清算の条件、仕組みのリスクを確認します。無担保融資も存在するため、一律に「提供されていない」とはしません。'}
+  ];
+  // 架空データ（ユウさんの例）。企業識別子は含めません。
+  const blank = () => ({nickname:'',age:'',gender:'回答を控える',region:'',household:'',work:'',income:'',householdIncome:'',living:'',repayment:'',cash:'',stock:'',crypto:'',other:'',monthly:'',goal:'1000',purpose:'',years:'5',life:'',why:'',worry:'',action:'',interests:[],ai:'',answers:{},unknown:{},inputDate:new Date().toISOString()});
+  const demo = () => ({...blank(),nickname:'ユウ',age:'36',region:'大阪府',household:'家族と同居',work:'個人事業主・フリーランス',income:'35',householdIncome:'50',living:'30',repayment:'5',cash:'250',stock:'150',crypto:'0',other:'0',monthly:'8',purpose:PURPOSES[0],life:'収入の波に備え、家族と過ごす',why:'事業の収入の波に備えて、家族を安心させたい',worry:'新しい金融を理解できず、判断を先送りしそう',action:'今日から学び、比較する基準を持つこと',interests:['DeFi','実物資産のトークン化'],ai:'まだ使っていない'});
+
+  let data=demo(), step=1, period=7, modelRate=5, bankRate=.1, chartMonth={}, tutorial={position:0,playing:false,watched:false,captions:true}, lessonStarted=false;
+  let timer=null, toastTimer=null, renderToken=0;
+
+  // S4 のプレミアム・シーン画像（step → scene）
+  const SCENE_IMG={1:'scene1.jpg',2:'scene2.jpg',3:'scene3.jpg',4:'scene4.jpg',5:'scene5.jpg',6:'scene6.jpg',7:'scene7.jpg',8:'scene8.jpg',9:'scene10.jpg',10:'scene11.jpg',11:'scene12.jpg',12:'scene13.jpg',13:'scene14.jpg',14:'scene15.jpg',15:'scene16.jpg',16:'scene17.jpg',17:'scene18.jpg'};
+  const HERO={1:true,14:true,17:true};
+
+  const $ = (s,el=document) => el.querySelector(s);
+  const $$ = (s,el=document) => Array.from(el.querySelectorAll(s));
+  const main=$('#screen'), next=$('#next'), back=$('#back'), app=$('#app'), sceneimg=$('#sceneimg');
+  const money=(v,d=1)=>v===null||!Number.isFinite(v)?'未確認':`${new Intl.NumberFormat('ja-JP',{minimumFractionDigits:d,maximumFractionDigits:d}).format(v/10000)}万円`;
+  const amount=v=>money(v,Number.isInteger(v/10000)?0:1);
+  const monthly=()=>parseMoney(data.monthly,data.unknown.monthly);
+  const assetTotal=()=>{const a=['cash','stock','crypto','other'].map(k=>parseMoney(data[k],data.unknown[k]));return a.every(v=>v!==null)?a.reduce((a,b)=>a+b,0):null;};
+  const name=()=>esc(data.nickname.trim()||'あなた');
+  const goal=()=>parseMoney(data.goal);
+  const inputDate=()=>new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',year:'numeric',month:'long',day:'numeric'}).format(new Date(data.inputDate));
+  const radio=(key,values,selected)=>`<div class="opts">${values.map(([v,label])=>`<label class="opt"><input type="radio" name="${key}" data-key="${key}" value="${esc(v)}" ${selected===v?'checked':''}><span>${esc(label)}</span></label>`).join('')}</div>`;
+  const select=(key,label,values)=>`<div class="field"><label for="${key}">${label}</label><select id="${key}" data-key="${key}"><option value="">選んでください</option>${values.map(v=>`<option value="${esc(v)}" ${data[key]===v?'selected':''}>${esc(v)}</option>`).join('')}</select></div>`;
+  const field=(key,label,opts={})=>`<div class="field"><label for="${key}">${label}${opts.required?' <span class="req">必須</span>':''}</label>${opts.textarea?`<textarea id="${key}" data-key="${key}" maxlength="180" rows="3" ${opts.required?'required':''}>${esc(data[key])}</textarea>`:`<input id="${key}" data-key="${key}" type="${opts.type||'text'}" ${opts.type==='number'?'min="0" max="120" inputmode="numeric"':''} maxlength="${opts.max||80}" value="${esc(data[key])}" ${opts.required?'required':''}>`}${opts.hint?`<p class="hint">${opts.hint}</p>`:''}</div>`;
+  const moneyField=(key,label,hint='')=>`<div class="field money-field"><label for="${key}">${label}</label><div class="unit"><input id="${key}" data-key="${key}" inputmode="decimal" autocomplete="off" type="number" min="0" max="1000000" step="any" value="${esc(data[key])}" ${data.unknown[key]?'disabled':''}><span>万円</span></div>${hint?`<p class="hint">${hint}</p>`:''}<label class="unknown-label"><input type="checkbox" data-unknown="${key}" ${data.unknown[key]?'checked':''}>わからない・未確認</label></div>`;
+  const intro=(h,lead='')=>`<section class="step-intro"><p class="eyebrow">${esc(titles[step-1])}</p><h1 id="page-heading">${h}</h1>${lead?`<p class="lead">${lead}</p>`:''}</section>`;
+  const missing=(what)=>`<div class="notice"><p>${what}が未入力、または「わからない」になっています。0円とは区別して表示しています。</p><button type="button" class="textbtn" data-go="5">金額を確認する</button></div>`;
+  const fmtGap=(value,target=10000000)=>value===null?'未確認':value>=target?'到達済み':money(target-value);
+  const sources=`<details class="source-links"><summary>比較データ・計算条件</summary><div class="body"><p>過去BTC：FREDのBTCドル価格（CBBTCUSD）とドル円（DEXJPUS）の同日の参考値を使用。各月の最終共通日に購入。取得日2026-11-26、評価日2026-10-30。税・手数料・売買スプレッドなし。円換算参考値で、国内取引所での約定価格ではありません。</p><p><a href="https://fred.stlouisfed.org/series/CBBTCUSD" target="_blank" rel="noopener noreferrer">FRED BTC価格</a>　<a href="https://fred.stlouisfed.org/series/DEXJPUS" target="_blank" rel="noopener noreferrer">FRED ドル円</a></p></div></details>`;
+
+  function chartMarkup(id,points,series,{max=null,title='' }={}) {
+    const W=800,H=320,L=63,R=22,T=20,B=42;
+    const values=series.flatMap(s=>points.map(p=>p[s.key]));
+    const raw=Math.max(1,...values.filter(Number.isFinite));
+    const ceiling=max||Math.max(1,Math.ceil(raw/5/10000)*10000*5);
+    const maxMonth=Math.max(1,...points.map(p=>p.month));
+    const X=n=>L+n/maxMonth*(W-L-R),Y=n=>T+(1-n/ceiling)*(H-T-B);
+    let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${id}-chart-title ${id}-chart-desc" data-chart="${id}"><title id="${id}-chart-title">${esc(title)}</title><desc id="${id}-chart-desc">縦軸は万円、横軸は経過月数。グラフと同じ条件の数値を表に掲載しています。</desc>`;
+    for(let i=0;i<=4;i++){const n=ceiling*i/4,y=Y(n);svg+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#354156"/><text x="${L-10}" y="${y+5}" text-anchor="end" fill="#a5cbd3" font-size="14">${new Intl.NumberFormat('ja-JP',{maximumFractionDigits:0}).format(n/10000)}</text>`;}
+    const tick=maxMonth>36?12:6;
+    for(let n=0;n<=maxMonth;n+=tick)svg+=`<text x="${X(n)}" y="${H-12}" text-anchor="middle" fill="#a5cbd3" font-size="14">${n}か月</text>`;
+    series.forEach(s=>{svg+=`<polyline fill="none" stroke="${s.color}" stroke-width="${s.key==='btc'?3:2}" ${s.dash?'stroke-dasharray="7 5"':''} points="${points.map(p=>`${X(p.month).toFixed(2)},${Y(p[s.key]).toFixed(2)}`).join(' ')}"/>`;});
+    const idx=Math.min(chartMonth[id]??points.length-1,points.length-1),p=points[idx];
+    svg+=`<g id="${id}-marker"><line x1="${X(p.month)}" x2="${X(p.month)}" y1="${T}" y2="${H-B}" stroke="#a5cbd3" stroke-dasharray="3 4"/>${series.map(s=>`<circle cx="${X(p.month)}" cy="${Y(p[s.key])}" r="4" fill="${s.color}"/>`).join('')}</g></svg>`;
+    chartRegistry[id]={points,series,ceiling,maxMonth,L,R,T,B,W,H};
+    return `<div class="chart-legend">${series.map(s=>`<span><i class="legend-key" style="--series-color:${s.color}"></i>${esc(s.label)}</span>`).join('')}</div><div class="chart-wrap">${svg}<div class="chart-tooltip" id="${id}-tooltip">${tooltipText(p,series)}</div></div><label class="chart-slider" for="${id}-slider"><span>月ごとの数値を確認</span><input id="${id}-slider" type="range" min="0" max="${points.length-1}" value="${idx}" data-chart-slider="${id}"></label>`;
+  }
+  const chartRegistry={};
+  function tooltipText(p,series){return `<strong>${esc(p.date||`${p.month}か月後`)}</strong>${series.filter(s=>s.key!=='target').map(s=>`<span>${esc(s.short||s.label)} <b>${money(p[s.key])}</b></span>`).join('')}`;}
+  function updateMarker(id,index){const cfg=chartRegistry[id];if(!cfg)return;const i=Math.max(0,Math.min(index,cfg.points.length-1));chartMonth[id]=i;const p=cfg.points[i],x=cfg.L+p.month/cfg.maxMonth*(cfg.W-cfg.L-cfg.R);$(`#${id}-tooltip`).innerHTML=tooltipText(p,cfg.series);$(`#${id}-marker`).innerHTML=`<line x1="${x}" x2="${x}" y1="${cfg.T}" y2="${cfg.H-cfg.B}" stroke="#a5cbd3" stroke-dasharray="3 4"/>${cfg.series.map(s=>`<circle cx="${x}" cy="${cfg.T+(1-p[s.key]/cfg.ceiling)*(cfg.H-cfg.T-cfg.B)}" r="4" fill="${s.color}"/>`).join('')}`;const slider=$(`#${id}-slider`);if(slider)slider.value=i;}
+  function table(label,headers,rows){return `<div class="table-scroll" tabindex="0" role="region" aria-label="${esc(label)}"><table><caption class="sr-only">${esc(label)}</caption><thead><tr>${headers.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map((v,i)=>i===0?`<th scope="row">${v}</th>`:`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;}
+
+  function historyContent(){const m=monthly();if(m===null)return missing('毎月の積立額');const ratio=m/80000;
+    const rows=FINANCE.historical.map(w=>{const z=w.points.at(-1);return[`${w.years}年間`,money(z.principal*ratio),`<strong class="accent">${money(z.btc*ratio)}</strong>`];});
+    const w=FINANCE.historical.find(w=>w.years===period),points=w.points.map(p=>({...p,principal:p.principal*ratio,btc:p.btc*ratio}));
+    return `${table('過去のBTC積立と円積立の比較',['過去の期間','利息0の円積立','BTCの過去評価額'],rows)}<p class="display-copy">過去の検証では、<br>BTCの積立だけでも、評価額が元本を上回る結果が見られます。</p><section class="chart-panel"><div class="chart-heading"><h2>月次の推移をグラフで確認</h2><div class="seg" role="group" aria-label="過去の比較期間">${[3,5,7].map(y=>`<button type="button" data-period="${y}" aria-pressed="${period===y}">${y}年間</button>`).join('')}</div></div>${chartMarkup('history',points,[{key:'btc',label:'過去のBTC積立評価額',color:'#eac77e'},{key:'principal',label:'利息0の円積立',color:'#8bbdb9'}],{title:`過去${period}年間のBTC積立と円積立の比較`})}<p class="fine">${period}年間の開始月：${esc(w.purchaseStart.slice(0,7))}。評価日：${esc(w.valuationDate)}。税・費用・利息なし。過去の結果は将来の成果を示すものではありません。</p></section>${sources}`;
+  }
+  function futureContent(){const m=monthly();if(m===null)return missing('毎月の積立額');const br=bankRate/100,r=modelRate/100;
+    const rows=[3,5,7].map(y=>{const cash=futureValue(0,m,br,y*12),btc=futureValue(0,m,r,y*12);return[`${y}年後`,money(m*y*12),money(cash),`<strong class="accent">${money(btc)}</strong>`,money(btc-cash),fmtGap(btc)];});
+    const points=Array.from({length:85},(_,i)=>({month:i,btc:futureValue(0,m,r,i),bank:futureValue(0,m,br,i),down:futureValue(0,m,-.1,i),target:10000000}));
+    const diff=Number((modelRate-bankRate).toFixed(1));
+    return `<p class="fine">初期元本0円、新規積立だけの比較。現在お持ちの資産は含みません。月末積立、税・費用なし。</p>${table('新規積立の将来条件比較',['期間','積立元本',`預金<br>仮定${bankRate}％`,`BTC条件例<br>仮定${modelRate}％`,'残高の差','新規積立の<br>1,000万円への不足'],rows)}<p class="table-hint">横にスクロールして全ての列を確認できます。</p><div class="callout"><h2>仮定年率の差は <span class="accent">${diff}ポイント</span>。</h2><p>ミライテラシーで、その差を理解し、目標へ向けて活用する方法を学ぶところから。誰もが自分の現在地から、資産1,000万円を目指すための学びを始められます。</p></div><section class="chart-panel"><div class="chart-heading"><h2>将来の条件をグラフで比較</h2><span class="fine">縦軸：万円</span></div>${chartMarkup('future',points,[{key:'btc',label:`BTC積立例 年${modelRate}％（仮定）`,short:'BTC条件例',color:'#eac77e'},{key:'bank',label:`預金 仮定年${bankRate}％`,short:'預金条件例',color:'#8bbdb9'},{key:'down',label:'下落条件 年−10％',color:'#e0813c'},{key:'target',label:'目標1,000万円',color:'#a5adbc',dash:true}],{title:'新規積立の将来仮定比較'})}<p class="fine">年率は比較用の仮定です。年${modelRate}％はBTCの将来予測ではありません。一定率の線は実際の価格経路や損失の下限を示しません。預金0.1％を現在の市場平均として示すものでもありません。</p></section>`;
+  }
+  function gapContent(){const a=assetTotal(),m=monthly(),months=Number(data.years)*12,target=10000000;
+    if(a===null||m===null)return missing('金融資産や毎月の積立額');
+    const flat=futureValue(a,m,0,months),bank=futureValue(a,m,bankRate/100,months),req=requiredRate(a,m,months,target);
+    const rate=req.kind==='reached'?'運用損益0％でも到達する条件':req.kind==='rate'?`計算上の必要年率 <span class="accent">${(req.rate*100).toFixed(2)}％</span>`:'原資・積立額・期間の見直しが必要です';
+    return `<div class="surface"><h2>まず1,000万円を、${esc(data.years)}年後に目指す場合</h2><p>運用損益0の仮定では、<br>${amount(a)}＋月${amount(m)}×${months}か月＝<strong class="accent">${money(flat)}</strong>。</p><p class="display-copy">${flat>=target?'この条件なら、目標1,000万円に到達します。':`目標との差は <span class="accent">${money(target-flat)}</span>。`}</p><p class="fine">現在の金融資産を含む計算です。08の新規積立だけの比較とは区別しています。</p></div><div class="metric-grid"><div class="metric"><span class="metric-label">預金仮定 年${bankRate}％の場合</span><strong class="metric-value">${money(bank)}</strong></div><div class="metric"><span class="metric-label">預金条件での目標との差</span><strong class="metric-value">${fmtGap(bank)}</strong></div></div><div class="callout"><h2>${rate}</h2><p class="fine">必要年率は目標から逆算した条件です。この年率を獲得できる商品や、達成を保証するものではありません。初期資産に一律の仮定年率を適用した説明例です。</p></div><p>原資と収入機会、資産配分、金融DXを見極める力。この課題を整理し、「${esc(data.purpose||'あなたが選びたい未来')}」へ進みましょう。</p><p>ミライテラシーで、目標に必要な年率や差額を理解し、積立額・期間・活用方法を比較する力を学びます。<strong class="accent">いま知らなくても、あなたの現在地から始められます。</strong></p>`;
+  }
+  function quizContent(){return `<p class="notice">いま知らなくても大丈夫です。「わからない」も、学ぶ順番を組み立てるための大切な回答です。</p><p class="quiz-summary" id="quiz-summary" aria-live="polite">${Object.keys(data.answers).length} / 6問 回答済み</p>${['金融','暗号資産','DeFi'].map(group=>`<section class="quiz-group"><h2>${group}の基礎理解</h2>${QUIZ.filter(q=>q.group===group).map((q,i)=>`<fieldset class="question" id="q-${q.id}"><legend>${group}${i+1}　${esc(q.question)}</legend><div class="opts">${q.options.map(([id,label])=>`<label class="opt"><input type="radio" name="${q.id}" data-answer="${q.id}" value="${id}" ${data.answers[q.id]===id?'checked':''}><span>${esc(label)}</span></label>`).join('')}</div></fieldset>`).join('')}</section>`).join('')}`;}
+  function resultContent(){const k=knowledge(data.answers),a=assetTotal(),m=monthly();
+    const lessons={finance:'生活資金と投資原資、分散の基本',crypto:'ウォレットと鍵、ステーブルコイン',defi:'DeFiの交換・貸借り、担保と清算の条件'};
+    const groupNames={finance:'金融',crypto:'暗号資産',defi:'DeFi'};
+    const priorities=Object.entries(k.groups).filter(([,g])=>g.correct<2).map(([key])=>lessons[key]);
+    const monthOne=priorities.length?priorities.slice(0,2).join('、'):'現在の収支と資産配分、目標条件の整理';
+    return `<p class="type-label">${esc(k.type)}</p><p>金融の基礎を土台に、DeFiとトークン化を学び、自分の資産形成へ取り入れる条件を比較していきましょう。</p><div class="surface"><h2>あなたの目標と、叶えたい未来</h2><p class="display-copy">資産${amount(goal())}<br><span class="accent">${esc(data.purpose||'自分らしい未来')}</span></p><p>「${esc(data.life||'これから具体化していく暮らし')}」</p><p class="fine">現在地：金融資産${amount(a)}、毎月${amount(m)}の積立条件。</p></div><div class="answer-summary">${Object.entries(k.groups).map(([key,g])=>`<div><strong>${groupNames[key]}</strong><span>${g.correct} / 2問を確認</span><small>わからない ${g.unknown}問</small></div>`).join('')}</div><p class="fine">理解度は教材の順番に使います。投資能力や将来の利益を判定するものではありません。</p><section class="learning-path"><h2>あなたの3か月の学び</h2><article class="month"><span class="month-number">1か月目</span><div><h3>基礎と現在地</h3><p>${esc(monthOne)}を、あなたの現在地から確認します。</p></div></article><article class="month"><span class="month-number">2か月目</span><div><h3>DeFi・トークン化</h3><p>${data.interests.includes('実物資産のトークン化')?'実物資産のトークン化を起点に、権利・収益・換金の条件を比較。':'DeFiの仕組みと活用条件を学び、利回りの源泉や損失の条件を比較。'}</p></div></article><article class="month"><span class="month-number">3か月目</span><div><h3>比較と行動計画</h3><p>原資・期間・配分を整理し、${esc(data.purpose||'目標の未来')}に向けた行動計画をつくる。</p></div></article></section><p>ミライテラシーの学びと、Satoshi Visionコミュニティーの伴走で実行へ。</p><details class="source-links"><summary>6問の答えと解説を確認する</summary><div class="body">${QUIZ.map(q=>`<section><h3>${esc(q.question)}</h3><p>あなたの回答：${esc(q.options.find(x=>x[0]===data.answers[q.id])?.[1]||'未回答')}</p><p>正答：${esc(q.options.find(x=>x[0]===q.correct)[1])}</p><p>${esc(q.explanation)}</p></section>`).join('')}</div></details>`;
+  }
+  const time=n=>`${Math.floor(n/60).toString().padStart(2,'0')}:${Math.floor(n%60).toString().padStart(2,'0')}`;
+  const chapters=[['新しいお金と金融の変化','暗号資産、ステーブルコイン、DeFi、トークン化。仕組みを知ることから始めます。'],['あなたの目標と現在地','いまの収支と資産、叶えたい未来を一つの計画へ。'],['ミライテラシーの活用方法','With、オンデマンド、M式セミナー、コミュニティーの役割を確認。'],['最初の学びを、今日から','あなたに必要な順番で、3か月の学びと実践を始めましょう。']];
+  function videoContent(){const chapter=chapters[Math.min(3,Math.floor(tutorial.position/150))];return `<div class="video"><div class="video-stage"><span class="play-symbol" aria-hidden="true">${tutorial.playing?'Ⅱ':'▶'}</span><h2>共通チュートリアル動画</h2><p id="video-chapter">${esc(chapter[0])}</p><p id="video-caption" ${tutorial.captions?'':'hidden'}>${esc(chapter[1])}</p></div><div class="video-controls"><button type="button" data-action="video-play">${tutorial.playing?'一時停止':'再生'}</button><span id="video-time">${time(tutorial.position)} / 10:00</span><button type="button" data-action="captions" aria-pressed="${tutorial.captions}">字幕</button></div><label class="sr-only" for="video-seek">動画の再生位置</label><input class="video-seek" type="range" id="video-seek" data-video-seek min="0" max="600" value="${tutorial.position}"><div class="video-note"><p>動画素材は未接続のため、ここでは再生・字幕・再開・視聴完了の動作を確認できます。</p><button type="button" class="textbtn" data-action="video-finish">視聴完了を確認する</button></div><p id="video-complete" class="${tutorial.watched?'success':'fine'}">${tutorial.watched?'視聴完了を確認しました。次の画面へ進めます。':'視聴完了後、未来のためのコミットメントへ進みます。'}</p></div>`;}
+
+  const views = {
+    1:()=>`${intro('資産<span class="accent">1,000万円</span>への<br>学びと実践')}<div class="hero-copy"><p class="display-copy">金融の基礎、暗号資産、DeFi、<br>実物資産のトークン化。</p><p>あなたがまだ知らない金融を、<br>あなたに必要な学びへ。</p><p>ミライテラシーが、ここから資産1,000万円を目指すための<br class="desktop-br">最初の3か月の学びと実行を組み立てます。</p></div><p class="fine">入力内容をもとに、あなたの現在地と学ぶ順番を整理します。</p>`,
+    2:()=>`${intro('まずは、あなたのことを<br>教えてください。')}<div class="form-grid">${field('age','現在の年齢',{type:'number',required:true})}${select('gender','性別',['男性','女性','その他','回答を控える'])}${select('region','お住まいの地域',PREFS)}${select('household','世帯構成',['単身','夫婦・パートナーと同居','家族と同居','親と同居','三世代同居','その他','回答を控える'])}${select('work','現在の働き方',['会社員','公務員','個人事業主・フリーランス','会社経営・役員','パート・アルバイト','学生','専業主婦・主夫','求職中','退職後','その他','回答を控える'])}${field('nickname','ニックネーム',{required:true,max:24,hint:'診断結果や学習プランに表示するお名前です。'})}</div><p class="fine">このカルテは入力内容を外部に送信しません。ブラウザに一時保存する場合だけ、この端末に保存します。</p>`,
+    3:()=>`${intro('金融が変わる今、<br>あなたの選択肢も変わります。')}<p class="display-copy accent">いま知ることが、<br>これから選べる準備になる。</p><p>暗号資産やステーブルコイン、DeFiなどを理解し、日常や資産形成への活用を考えること。このカルテでは、その学びと実践を「金融DX」と呼びます。</p><p class="lead">知らないままでは、活用できる機会なのか判断できません。まず自分の現在地を確かめます。</p>`,
+    4:()=>`${intro('毎月のお金の流れを<br>整理しましょう。')}<div class="form-grid">${moneyField('income','本人の手取り月収')}${moneyField('householdIncome','世帯の手取り月収')}${moneyField('living','月間生活費（返済・積立を除く）')}${moneyField('repayment','借入の毎月返済額')}</div><p class="fine">世帯の手取りは本人分を含みます。概算・小数で入力できます。未確認の場合は「わからない・未確認」を選んでください。</p>`,
+    5:()=>`${intro('資産1,000万円に向けた<br>現在地を確認します。')}<div class="form-grid">${moneyField('cash','現預金')}${moneyField('stock','株式・投信')}${moneyField('crypto','暗号資産')}${moneyField('other','その他の資産','合計に含める金融資産の評価額を入力します。')}</div><div class="total-box"><span>金融資産の合計（自動計算）</span><strong id="asset-total">${amount(assetTotal())}</strong></div>${moneyField('monthly','毎月積み立てられる額','現実的に継続可能な額。0円も入力できます。')}<p class="fine">不明な金額を0円として計算しません。借入残高を差し引いた純資産の診断ではありません。</p>`,
+    6:()=>{const a=assetTotal(),m=monthly(),crypto=parseMoney(data.crypto,data.unknown.crypto),stock=parseMoney(data.stock,data.unknown.stock),other=parseMoney(data.other,data.unknown.other);const concentrated=crypto!==null&&crypto>0&&stock===0&&other===0;return `${intro(`${name()}さん。<br>${concentrated?'暗号資産の経験を、さらに広い判断力へ。':'金融DXを取り入れる力を育てていきましょう。'}`)}<p class="fine">${inputDate()}現在</p><p class="display-copy">金融資産 <span class="accent">${amount(a)}</span>。<br>毎月の積立可能額は ${amount(m)}。</p>${a===null||m===null?missing('資産や積立額'):''}<div class="surface"><h2>これから確認する、三つの課題</h2><ol class="task-list"><li>原資づくりと収入機会</li><li>資産配分の考え方</li><li>${concentrated?'株式・不動産・金などのトークン化を、権利や換金条件から学ぶ':'暗号資産・DeFiを、計画に取り入れる'}</li></ol>${concentrated?'<p class="fine">現預金以外の資産が暗号資産に集中しています。異なる資産を比較する学びを加えます。</p>':''}</div>`;},
+    7:()=>`${intro(`毎月${amount(monthly())}を、<br>過去にBTCとして積み立てていた場合。`)}<div id="history-content">${historyContent()}</div>`,
+    8:()=>`${intro('同じ積立額で、現状の姿と<br>金融DXを検討する条件の差を確かめましょう。','毎月の積立額から、仮定年率を変えた未来の残高を比べます。')}<div class="rate-controls"><label for="bank-rate">預金の仮定年率<div class="unit"><input id="bank-rate" data-setting="bank" type="number" min="0" max="10" step="0.1" value="${bankRate}"><span>％</span></div></label><label for="model-rate">BTC条件例の仮定年率<div class="unit"><input id="model-rate" data-setting="model" type="number" min="-50" max="50" step="0.5" value="${modelRate}"><span>％</span></div></label></div><p class="hint">0.1％と5％は比較用の仮定です。入力すると、同じ画面内の表とグラフが更新されます。</p><div id="rate-error" class="field-error" role="status"></div><div id="future-content">${futureContent()}</div>`,
+    9:()=>`${intro('目標の資産で、<br>どんな未来を選びたいですか？')}<div class="form-grid">${select('goal','目標とする資産額',['1000','2000','3000','5000','10000']).replace(/>(1000|2000|3000|5000|10000)<\/option>/g,(_,v)=>`>${Number(v).toLocaleString('ja-JP')}万円</option>`)}${select('purpose','最も大切にしたい目的',PURPOSES)}<div class="field"><label for="years">1,000万円を目指す期限</label><select id="years" data-key="years">${[1,3,5,7,10].map(v=>`<option value="${v}" ${Number(data.years)===v?'selected':''}>${v}年後</option>`).join('')}</select></div>${field('life','そのとき、どんな暮らしをしたいですか？',{textarea:true,required:true})}</div><p class="fine">資産額：1,000万円〜1億円。期限：1年後・3年後・5年後等から選択。まず1,000万円への計画を、現在地から考えます。</p>`,
+    10:()=>`${intro('その未来に向けて、<br>行動する理由は何ですか？')}${field('why','この目標を大切にしたい理由は？',{textarea:true,required:true})}${field('worry','今の状況が続くと、何が一番気になりますか？',{textarea:true,required:true})}${field('action','実現させるために必要なことは何だと考えますか？',{textarea:true,required:true})}`,
+    11:()=>`${intro(`${name()}さんの未来に向けて、<br>いま整理すべきことがあります。`)}${gapContent()}`,
+    12:()=>`${intro('これからの金融で、<br>何を深く知りたいですか？')}<fieldset class="question" id="interests-question"><legend>深く知りたいテーマを選んでください。<span class="hint">複数選択できます。</span></legend><div class="opts">${TOPICS.map(v=>`<label class="opt"><input type="checkbox" data-interest value="${esc(v)}" ${data.interests.includes(v)?'checked':''}><span>${esc(v)}</span></label>`).join('')}</div></fieldset><fieldset class="question" id="ai-question"><legend>現在、AIを情報収集や学習に使っていますか？</legend>${radio('ai',['まだ使っていない','時々使う','日常的に使う'].map(v=>[v,v]),data.ai)}</fieldset>`,
+    13:()=>`${intro('いまの理解に合わせて、<br>学ぶ順番を組み立てます。')}${quizContent()}`,
+    14:()=>`${intro(`${name()}さん専用のカルテと、<br>3か月の学びが完成しました。`)}${resultContent()}`,
+    15:()=>`${intro('ミライテラシーの使い方を、<br>10分で確認しましょう。')}${videoContent()}`,
+    16:()=>`${intro('未来を実現するために、<br>今日から学び始めますか？')}<div class="surface"><p class="fine">${name()}さんが選んだ未来</p><blockquote class="quote">「${esc(data.life||'あなたが選びたい未来')}」</blockquote></div><p class="display-copy">これから3か月。</p><p>ミライテラシーを活用し、必要な学びと実践を始めましょう。</p>`,
+    17:()=>`${intro('資産1,000万円を目指す、<br>今日を最初の一日に。')}<p class="display-copy">${name()}さん。<br>目標資産<span class="accent">${amount(goal())}</span>と、<br>${esc(data.purpose||'あなたの望む未来')}へ。</p><div class="surface"><p class="fine">最初の学び</p><h2>はじめの教材（チュートリアル）</h2><p>ミライテラシーWithで、今日、最初の教材へ進みましょう。</p></div>${lessonStarted?lessonContent():''}`
+  };
+  function lessonContent(){return `<section class="lesson-preview success" id="lesson-started" tabindex="-1"><p class="eyebrow">学習開始</p><h2>最初の一歩を、踏み出しました。</h2><p>はじめの教材（チュートリアル）を開きました。</p><p class="fine">この画面は教材への接続を確認する表示です。実際のWith・教材は未接続です。</p><button type="button" class="secondary" data-go="14">あなたの3か月の学びを確認する</button></section>`;}
+
+  function announce(text){const el=$('#toast');el.textContent=text;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600);}
+  function clearError(){const el=$('#error-summary');if(el)el.remove();$$('[aria-invalid="true"]',main).forEach(el=>el.removeAttribute('aria-invalid'));}
+  function error(message,id){clearError();const el=document.createElement('div');el.id='error-summary';el.className='error-summary';el.setAttribute('role','alert');el.textContent=message;main.prepend(el);const target=$(`#${id}`,main);if(target){const input=target.matches('input,select,textarea')?target:$('input,select,textarea',target);if(input){input.setAttribute('aria-invalid','true');input.focus();input.scrollIntoView({block:'center',behavior:'smooth'});}}}
+  function validate(){
+    if(step===2){if(data.age===''||!Number.isInteger(Number(data.age))||Number(data.age)<0||Number(data.age)>120)return ['年齢を0〜120の整数で入力してください。','age'];if(!data.nickname.trim())return ['ニックネームを入力してください。','nickname'];for(const k of ['region','household','work'])if(!data[k])return ['選択されていない項目があります。',k];}
+    if(step===4||step===5){const keys=step===4?['income','householdIncome','living','repayment']:['cash','stock','crypto','other','monthly'];for(const k of keys){if(!data.unknown[k]&&parseMoney(data[k])===null)return ['金額を0以上で入力するか、「わからない・未確認」を選んでください。',k];}}
+    if(step===8){const bank=$('#bank-rate'),model=$('#model-rate');if(bank.value===''||!Number.isFinite(Number(bank.value))||Number(bank.value)<0||Number(bank.value)>10)return ['預金の仮定年率を0〜10％の範囲で入力してください。','bank-rate'];if(model.value===''||!Number.isFinite(Number(model.value))||Number(model.value)<-50||Number(model.value)>50)return ['BTC条件例の仮定年率を−50〜50％の範囲で入力してください。','model-rate'];}
+    if(step===9){for(const k of ['goal','purpose','life'])if(!String(data[k]).trim())return ['目標と未来の項目を入力してください。',k];}
+    if(step===10){for(const k of ['why','worry','action'])if(!data[k].trim())return ['あなたの考えをひと言で入力してください。',k];}
+    if(step===12){if(!data.interests.length)return ['深く知りたいテーマを1つ以上選んでください。','interests-question'];if(!data.ai)return ['AIの利用状況を選んでください。','ai-question'];}
+    if(step===13){const unanswered=QUIZ.find(q=>!data.answers[q.id]);if(unanswered)return ['6問すべてに回答してください。「わからない」も選べます。',`q-${unanswered.id}`];}
+    if(step===15&&!tutorial.watched)return ['動画の視聴完了を確認してから進みます。動画未接続のため「視聴完了を確認する」を利用できます。','video-seek'];
+    return null;
+  }
+  function render(focus=true){
+    clearInterval(timer);timer=null;
+    $('#step-label').textContent=titles[step-1];$('#step-count').textContent=`${String(step).padStart(2,'0')} / 17`;$('#progress-fill').style.width=`${step/17*100}%`;
+    $('#brand-name').textContent=step===1?'ミライテラシー':'ミライカルテ';
+    app.classList.toggle('hero',!!HERO[step]);
+    const token=++renderToken;
+    main.innerHTML=`<div class="scenetext">${views[step]()}</div>`;
+    const txt=main.querySelector('.scenetext');
+    main.scrollTop=0;
+    next.textContent=lessonStarted&&step===17?'学習開始を確認しました':CTAS[step-1];
+    next.classList.toggle('yes',step===16);
+    next.disabled=step===17&&lessonStarted;back.disabled=step===1;
+    const hash=`#step-${String(step).padStart(2,'0')}`;if(location.hash!==hash)history.replaceState({step},'',hash);
+    if(focus){main.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});}
+    if(step===15&&tutorial.playing)startTimer();
+    // S4 premium: scene image fade + skeleton + text fade
+    const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const img=SCENE_IMG[step];const bg=img?('url("images/'+img+'")'):'none';
+    if(reduce){sceneimg.style.transition='none';sceneimg.style.backgroundImage=bg;sceneimg.style.opacity=img?'0.22':'0';txt.style.transition='none';txt.style.opacity='1';return;}
+    sceneimg.style.transition='none';sceneimg.style.backgroundImage=bg;sceneimg.style.opacity='0';void sceneimg.offsetWidth;
+    sceneimg.style.transition='opacity .8s ease';sceneimg.style.opacity=img?'0.22':'0';
+    txt.style.transition='none';txt.style.opacity='0';void txt.offsetWidth;
+    const ov=document.createElement('div');ov.className='skel';ov.setAttribute('aria-hidden','true');
+    ov.innerHTML='<span class="skel-line w80"></span><span class="skel-line w60"></span><span class="skel-box"></span><span class="skel-line w90"></span><span class="skel-line w70"></span>';
+    main.appendChild(ov);
+    setTimeout(()=>{if(token!==renderToken)return;ov.classList.add('hide');setTimeout(()=>{if(ov.parentNode)ov.parentNode.removeChild(ov);},260);txt.style.transition='opacity 1.25s ease';txt.style.opacity='1';},800);
+  }
+  function go(n){if(n<1||n>17)return;step=n;render();}
+  function nextStep(){const err=validate();if(err){error(...err);return;}if(step===17){lessonStarted=true;render(false);$('#lesson-started').focus();$('#lesson-started').scrollIntoView({block:'center',behavior:'smooth'});announce('はじめの教材を開く動作を確認しました。');return;}if(step===16)announce('今日からの学習開始を確認しました。');go(step+1);}
+  function startTimer(){clearInterval(timer);timer=setInterval(()=>{tutorial.position=Math.min(600,tutorial.position+1);if(tutorial.position>=600){tutorial.watched=true;tutorial.playing=false;render(false);}else updateVideo();},1000);}
+  function updateVideo(){const timeEl=$('#video-time');if(!timeEl)return;timeEl.textContent=`${time(tutorial.position)} / 10:00`;$('#video-seek').value=tutorial.position;const c=chapters[Math.min(3,Math.floor(tutorial.position/150))];$('#video-chapter').textContent=c[0];$('#video-caption').textContent=c[1];}
+
+  document.addEventListener('click',e=>{const el=e.target.closest('button');if(!el)return;if(el.dataset.go){go(Number(el.dataset.go));return;}if(el.dataset.period){period=Number(el.dataset.period);$('#history-content').innerHTML=historyContent();return;}switch(el.dataset.action){case'video-play':if(tutorial.position>=600)tutorial.position=0;tutorial.playing=!tutorial.playing;render(false);break;case'captions':tutorial.captions=!tutorial.captions;el.setAttribute('aria-pressed',String(tutorial.captions));$('#video-caption').hidden=!tutorial.captions;break;case'video-finish':tutorial.position=600;tutorial.watched=true;tutorial.playing=false;render(false);announce('視聴完了の状態を確認しました。');break;}});
+  main.addEventListener('input',e=>{const el=e.target;clearError();if(el.dataset.key){data[el.dataset.key]=el.value;if(step===5)$('#asset-total').textContent=amount(assetTotal());}if(el.dataset.answer){data.answers[el.dataset.answer]=el.value;$('#quiz-summary').textContent=`${Object.keys(data.answers).length} / 6問 回答済み`;}if(el.hasAttribute('data-interest'))data.interests=$$('[data-interest]:checked',main).map(x=>x.value);if(el.dataset.setting){const v=Number(el.value),min=el.dataset.setting==='bank'?0:-50,max=el.dataset.setting==='bank'?10:50;if(el.value===''||!Number.isFinite(v)||v<min||v>max){$('#rate-error').textContent=`仮定年率は${min}〜${max}％の範囲で入力してください。`;return;}$('#rate-error').textContent='';if(el.dataset.setting==='bank')bankRate=v;else modelRate=v;chartMonth.future=84;$('#future-content').innerHTML=futureContent();}if(el.dataset.chartSlider)updateMarker(el.dataset.chartSlider,Number(el.value));if(el.hasAttribute('data-video-seek')){tutorial.position=Number(el.value);if(tutorial.position>=600)tutorial.watched=true;updateVideo();if(tutorial.watched){$('#video-complete').textContent='視聴完了を確認しました。次の画面へ進めます。';$('#video-complete').className='success';}}});
+  main.addEventListener('change',e=>{const el=e.target;if(el.dataset.unknown){data.unknown[el.dataset.unknown]=el.checked;const input=$(`#${el.dataset.unknown}`);input.disabled=el.checked;clearError();if(step===5)$('#asset-total').textContent=amount(assetTotal());}});
+  main.addEventListener('pointermove',e=>{const svg=e.target.closest('svg[data-chart]');if(!svg)return;const cfg=chartRegistry[svg.dataset.chart],rect=svg.getBoundingClientRect();const x=(e.clientX-rect.left)/rect.width*cfg.W;const month=Math.max(0,Math.min(cfg.maxMonth,(x-cfg.L)/(cfg.W-cfg.L-cfg.R)*cfg.maxMonth));const idx=Math.round(month/cfg.maxMonth*(cfg.points.length-1));updateMarker(svg.dataset.chart,idx);});
+  next.addEventListener('click',nextStep);back.addEventListener('click',()=>go(step-1));
+  window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#step-(\d+)$/);if(m){const n=Number(m[1]);if(n>=1&&n<=17&&n!==step)go(n);}});
+  const hashStep=Number(location.hash.match(/^#step-(\d+)$/)?.[1]);if(hashStep>=1&&hashStep<=17)step=hashStep;
+  render(false);
+})();
+
+</script>
+</body></html>
