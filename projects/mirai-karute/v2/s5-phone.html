@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ミライカルテ S5 スマホの画面で見る</title>
+<style>
+:root{--bg:#0f1216;--surface:#171b21;--line:#2a313a;--ink:#e8ecf1;--sub:#98a4b3;--gold:#c9a227;--accent:#7ec8ff}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;display:flex;flex-direction:column;align-items:center}
+.bar{width:100%;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--surface)}
+.bar a.back{color:var(--accent);text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}
+.lbl{font-size:12px;color:var(--sub);white-space:nowrap}
+.stage{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;padding:14px 0}
+.phone{height:100%;max-height:860px;aspect-ratio:390/844;background:#000;border:10px solid #23282f;border-radius:44px;box-shadow:0 0 0 1px #3a424d,0 18px 50px rgba(0,0,0,.6);overflow:hidden;position:relative}
+.phone::before{content:"";position:absolute;left:50%;top:7px;width:84px;height:22px;margin-left:-42px;border-radius:12px;background:#000;z-index:2;pointer-events:none}
+.phone iframe{width:390px;height:844px;border:0;display:block;transform-origin:0 0;background:#0f1216}
+.open{font-size:12px;color:var(--sub);padding:0 0 10px}
+.open a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="bar">
+  <a class="back" href="s5-spin.html">← S5に直接開く</a>
+  <span class="lbl">ミライカルテ S5</span>
+</div>
+<div class="stage"><div class="phone" id="phone"><iframe id="ifr" title="スマホの画面"></iframe></div></div>
+<div class="open"><a id="direct" href="s5-spin.html">この画面をそのまま開く</a></div>
+<script>
+var TARGET = 's5-spin.html';
+/* スマホで開いたときは枠を出さず、そのまま本物の画面へ */
+if (window.innerWidth < 600) location.replace(TARGET);
+var ifr = document.getElementById('ifr'), phone = document.getElementById('phone');
+function fit(){
+  var s = phone.clientWidth / 390;
+  ifr.style.transform = 'scale(' + s + ')';
+  ifr.style.height = Math.round(phone.clientHeight / s) + 'px';
+}
+window.addEventListener('resize', fit);
+ifr.src = TARGET; fit();
+</script>
+</body>
+</html>
