@@ -1,186 +1,239 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#086456">
-  <meta name="description" content="AIウェルネスクラブの毎日AIレッスン。毎日1つずつ、AIに慣れていきましょう。">
-  <title>AIウェルネスクラブ</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>AIウェルネスクラブ｜AI初心者のはじめの一歩</title>
+<meta name="description" content="AIがちょっと気になる人のための場所。あなたの仕事に合うAIサービスを探すモールと、業種別に「AIで作れるもの」を見せるギャラリーで、はじめの一歩を応援します。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AIウェルネスクラブ｜AI初心者のはじめの一歩">
+<meta property="og:description" content="あなたの仕事に合うAIを探す。モールとギャラリーで、はじめの一歩を。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://aiwellness.biz/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"AIウェルネスクラブ",
+  "alternateName":"AI Wellness Club",
+  "url":"https://aiwellness.biz/",
+  "description":"AI初心者向けに、仕事に合うAIサービス探しの入口と業種別の作例を提供するコミュニティ。"
+}
+</script>
+<style>
+  :root{
+    --bg:#0b0d12;
+    --bg2:#0e1118;
+    --panel:#141824;
+    --panel2:#1a1f2e;
+    --line:rgba(255,255,255,.08);
+    --line2:rgba(255,255,255,.14);
+    --ink:#f4f1ea;
+    --ink-soft:#b6bccb;
+    --ink-dim:#6b7180;
+    --amber:#f5b13d;
+    --coral:#ff6b4a;
+    --coral-soft:#ff8a6b;
+    --glow:0 0 24px rgba(245,177,61,.28);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(120% 60% at 50% -10%, rgba(245,177,61,.10), transparent 60%),
+      radial-gradient(90% 50% at 100% 0%, rgba(255,107,74,.07), transparent 55%),
+      var(--bg);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",-apple-system,system-ui,sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:.01em;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  a{color:inherit;text-decoration:none}
+
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    backdrop-filter:saturate(140%) blur(10px);
+    background:rgba(11,13,18,.72);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:54px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.04em;font-size:.92rem}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--coral);box-shadow:0 0 12px var(--coral)}
+  .brand small{color:var(--ink-dim);font-weight:500;letter-spacing:.12em;font-size:.62rem;display:block}
+  .nav{display:flex;gap:16px;font-size:.78rem;color:var(--ink-soft)}
+  .nav a{transition:color .2s}
+  .nav a:hover{color:var(--amber)}
+
+  .hero{padding:64px 0 34px;text-align:left}
+  .eyebrow{font-size:.7rem;letter-spacing:.32em;color:var(--amber);text-transform:uppercase;margin-bottom:18px}
+  .hero h1{font-size:clamp(1.95rem,7.8vw,2.85rem);line-height:1.32;font-weight:800;letter-spacing:.005em;text-shadow:0 2px 30px rgba(0,0,0,.6)}
+  .hero h1 .hl{color:var(--coral-soft);text-shadow:0 0 22px rgba(255,107,74,.4)}
+  .hero p{margin-top:20px;color:var(--ink-soft);font-size:1rem;max-width:34em}
+  .hero .lead{color:var(--ink);font-size:1.02rem}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:700;letter-spacing:.02em;
+    color:#0b0d12;background:linear-gradient(180deg,var(--amber),#e09a2c);border:none;border-radius:12px;padding:13px 22px;cursor:pointer;
+    box-shadow:var(--glow);transition:transform .15s,box-shadow .2s}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 0 30px rgba(245,177,61,.42)}
+  .btn .arw{font-size:1.05em;line-height:1}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line2);box-shadow:none}
+  .btn-ghost:hover{border-color:var(--amber);color:var(--amber);box-shadow:none}
+  .cta-row{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+
+  /* ---- intro points ---- */
+  .section{padding:42px 0;border-top:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+  .sec-num{font-size:.78rem;font-weight:800;color:var(--amber);letter-spacing:.18em}
+  .sec-head h2{font-size:clamp(1.3rem,5.4vw,1.7rem);font-weight:800;letter-spacing:.01em}
+  .sec-lead{color:var(--ink-soft);font-size:.94rem;margin:6px 0 26px;max-width:36em}
+  .points{display:grid;gap:14px}
+  .point{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px}
+  .point .no{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    font-size:.8rem;font-weight:800;color:#0b0d12;background:linear-gradient(140deg,var(--amber),var(--coral))}
+  .point h3{font-size:.98rem;font-weight:800;margin-bottom:4px}
+  .point p{font-size:.88rem;color:var(--ink-soft)}
+
+  /* ---- two big nav cards ---- */
+  .navcards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .navcard{
+    position:relative;display:block;background:linear-gradient(180deg,var(--panel),var(--bg2));
+    border:1px solid var(--line);border-radius:20px;overflow:hidden;padding:24px 22px 22px;min-height:190px;
+    box-shadow:0 24px 60px -34px rgba(0,0,0,.8);transition:transform .18s,border-color .2s;
+  }
+  .navcard:hover{transform:translateY(-3px);border-color:var(--line2)}
+  .navcard .kicker{font-size:.66rem;letter-spacing:.18em;color:var(--amber);text-transform:uppercase;margin-bottom:10px}
+  .navcard h3{font-size:1.2rem;font-weight:800;margin-bottom:8px;letter-spacing:.01em}
+  .navcard p{font-size:.88rem;color:var(--ink-soft);margin-bottom:16px}
+  .navcard .go{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;font-weight:700;color:var(--coral-soft)}
+  .navcard .go .arw{transition:transform .18s}
+  .navcard:hover .go .arw{transform:translateX(4px)}
+  .navcard .deco{position:absolute;right:-30px;bottom:-30px;width:130px;height:130px;border-radius:50%;
+    background:radial-gradient(circle,rgba(245,177,61,.16),transparent 70%);pointer-events:none}
+
+  /* ---- testimonial strip ---- */
+  .voices{display:grid;gap:14px}
+  .voice{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px;position:relative}
+  .voice::before{content:"“";position:absolute;top:2px;left:16px;font-size:3.4rem;line-height:1;color:rgba(245,177,61,.22);font-family:Georgia,serif}
+  .voice p{font-size:.94rem;color:var(--ink);margin:14px 0 14px;position:relative;z-index:1}
+  .voice .who{display:flex;align-items:center;gap:10px}
+  .voice .ava{width:34px;height:34px;border-radius:50%;flex:none;background:linear-gradient(140deg,var(--amber),var(--coral));display:grid;place-items:center;font-size:.72rem;font-weight:800;color:#0b0d12}
+  .voice .who span{font-size:.78rem;color:var(--ink-soft)}
+
+  /* ---- footer (white / Mincho) ---- */
+  footer{margin-top:48px;background:#f4f1ea;color:#1c1c1c;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Songti SC",serif;padding:40px 0 56px}
+  footer .wrap{display:flex;flex-direction:column;gap:14px}
+  .fbrand{font-size:1.15rem;font-weight:700;letter-spacing:.06em}
+  .fbrand .en{display:block;font-size:.72rem;letter-spacing:.28em;color:#8a8270;margin-top:4px;text-transform:uppercase}
+  .fnote{font-size:.82rem;color:#5c574c;line-height:1.9;max-width:40em}
+  .flinks{display:flex;flex-wrap:wrap;gap:18px;font-size:.82rem;color:#5c574c}
+  .flinks a{border-bottom:1px solid transparent;transition:border-color .2s,color .2s}
+  .flinks a:hover{color:#1c1c1c;border-color:#c9a24a}
+  .fcopy{font-size:.72rem;color:#9a9384;border-top:1px solid rgba(0,0,0,.08);padding-top:16px;margin-top:6px}
+
+  @media (max-width:560px){
+    .navcards{grid-template-columns:1fr}
+    .nav{gap:12px}
+  }
+  @media (max-width:420px){
+    .wrap{padding:0 16px}
+    .hero{padding:48px 0 26px}
+  }
+</style>
 </head>
 <body>
-  <!-- ===== マスコット「わかば」スプライト（手描きSVG） ===== -->
-  <svg class="sprite" aria-hidden="true" focusable="false">
-    <symbol id="mascot" viewBox="0 0 120 124">
-      <defs>
-        <linearGradient id="wb-body" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#cdeede"/>
-          <stop offset="1" stop-color="#9ed4bd"/>
-        </linearGradient>
-      </defs>
-      <!-- 芽（頭の上の双葉） -->
-      <path d="M60 30 C 57 17, 67 8, 79 11 C 77 25, 69 31, 60 30 Z" fill="#5fae8f"/>
-      <path d="M60 30 C 62 21, 59 14, 52 11" fill="none" stroke="#3f8f72" stroke-width="2.6" stroke-linecap="round"/>
-      <!-- からだ -->
-      <ellipse cx="60" cy="70" rx="41" ry="39" fill="url(#wb-body)" stroke="#7cc0a4" stroke-width="1.5"/>
-      <ellipse cx="60" cy="79" rx="27" ry="23" fill="#f1fff9" opacity="0.55"/>
-      <!-- 足 -->
-      <ellipse cx="49" cy="107" rx="7.5" ry="4.2" fill="#4f9d80"/>
-      <ellipse cx="71" cy="107" rx="7.5" ry="4.2" fill="#4f9d80"/>
-      <!-- 目（少しだけ左右ちがう＝おっちょこちょい） -->
-      <circle cx="47" cy="63" r="9.4" fill="#fff"/>
-      <circle cx="74" cy="62" r="8.6" fill="#fff"/>
-      <circle cx="48" cy="64" r="4.7" fill="#173231"/>
-      <circle cx="73" cy="63" r="4.3" fill="#173231"/>
-      <circle cx="49.6" cy="61.8" r="1.7" fill="#fff"/>
-      <circle cx="74.6" cy="60.8" r="1.5" fill="#fff"/>
-      <!-- ほっぺ -->
-      <ellipse cx="38" cy="75" rx="5.4" ry="3.2" fill="#f6a98f" opacity="0.65"/>
-      <ellipse cx="84" cy="74" rx="5.4" ry="3.2" fill="#f6a98f" opacity="0.65"/>
-      <!-- くち（少し傾いた笑顔） -->
-      <path d="M53 77 Q 60.5 84 68 76.5" fill="none" stroke="#173231" stroke-width="2.5" stroke-linecap="round"/>
-    </symbol>
-  </svg>
 
-  <div class="app" id="app">
-
-    <!-- ===== オンボーディング Step 1: 名前 ===== -->
-    <section class="screen" id="screen-onboarding-1" data-screen>
-      <div class="screen-body">
-        <svg class="mascot mascot-lg" role="img" aria-label="マスコットのわかば"><use href="#mascot"/></svg>
-        <h1 class="title">はじめまして！</h1>
-        <p class="question">お名前は何ですか？</p>
-        <input type="text" class="text-input" id="name-input" placeholder="例：田中さん" autocomplete="name" maxlength="40">
-      </div>
-      <div class="screen-footer">
-        <button class="btn btn-primary" id="ob1-next" disabled>続ける</button>
-      </div>
-    </section>
-
-    <!-- ===== オンボーディング Step 2: 目標 ===== -->
-    <section class="screen" id="screen-onboarding-2" data-screen>
-      <div class="screen-body">
-        <svg class="mascot mascot-sm" role="img" aria-label="マスコットのわかば"><use href="#mascot"/></svg>
-        <h1 class="title">1日にどれくらい<br>使いたいですか？</h1>
-        <div class="choice-list" id="goal-list" role="radiogroup" aria-label="使う時間">
-          <button class="choice" data-value="5" role="radio" aria-checked="false">
-            <span class="choice-check" aria-hidden="true"></span>
-            <span class="choice-text">
-              <span class="choice-label">ちょっとだけ（5分）</span>
-              <span class="choice-desc">AIに1つだけ聞いてみる</span>
-            </span>
-          </button>
-          <button class="choice" data-value="10" role="radio" aria-checked="false">
-            <span class="choice-check" aria-hidden="true"></span>
-            <span class="choice-text">
-              <span class="choice-label">1タスク（10分）</span>
-              <span class="choice-desc">1日1つ、AIにやらせる</span>
-            </span>
-          </button>
-          <button class="choice" data-value="20" role="radio" aria-checked="false">
-            <span class="choice-check" aria-hidden="true"></span>
-            <span class="choice-text">
-              <span class="choice-label">しっかり（20分）</span>
-              <span class="choice-desc">毎日レポート1本</span>
-            </span>
-          </button>
-        </div>
-      </div>
-      <div class="screen-footer">
-        <button class="btn btn-primary" id="ob2-next" disabled>続ける</button>
-      </div>
-    </section>
-
-    <!-- ===== オンボーディング Step 3: レベル ===== -->
-    <section class="screen" id="screen-onboarding-3" data-screen>
-      <div class="screen-body">
-        <svg class="mascot mascot-sm" role="img" aria-label="マスコットのわかば"><use href="#mascot"/></svg>
-        <h1 class="title">AIを使ったことは<br>ありますか？</h1>
-        <div class="choice-list" id="level-list" role="radiogroup" aria-label="AIの使用経験">
-          <button class="choice" data-value="none" role="radio" aria-checked="false">
-            <span class="choice-check" aria-hidden="true"></span>
-            <span class="choice-text">
-              <span class="choice-label">まだ使ったことない</span>
-            </span>
-          </button>
-          <button class="choice" data-value="some" role="radio" aria-checked="false">
-            <span class="choice-check" aria-hidden="true"></span>
-            <span class="choice-text">
-              <span class="choice-label">少し使った</span>
-              <span class="choice-desc">AIに質問したことはある</span>
-            </span>
-          </button>
-          <button class="choice" data-value="daily" role="radio" aria-checked="false">
-            <span class="choice-check" aria-hidden="true"></span>
-            <span class="choice-text">
-              <span class="choice-label">毎日使ってる</span>
-            </span>
-          </button>
-        </div>
-      </div>
-      <div class="screen-footer">
-        <button class="btn btn-primary" id="ob3-next" disabled>始める！</button>
-      </div>
-    </section>
-
-    <!-- ===== オンボーディング 完了 ===== -->
-    <section class="screen" id="screen-onboarding-done" data-screen>
-      <div class="screen-body screen-body-center">
-        <svg class="mascot mascot-lg" role="img" aria-label="マスコットのわかば"><use href="#mascot"/></svg>
-        <h1 class="title" id="welcome-title">ようこそ！</h1>
-        <p class="question">今日から毎日1つずつ、<br>AIに慣れていきましょう。</p>
-      </div>
-      <div class="screen-footer">
-        <button class="btn btn-primary" id="ob-done">はじめる</button>
-      </div>
-    </section>
-
-    <!-- ===== ホーム ===== -->
-    <section class="screen" id="screen-home" data-screen>
-      <header class="topbar">
-        <span class="greeting" id="home-greeting">こんにちは</span>
-        <span class="streak" id="streak-badge" title="連続日数">🔥 0日</span>
-      </header>
-      <div class="screen-body">
-        <div class="hello-row">
-          <svg class="mascot mascot-md" role="img" aria-label="マスコットのわかば"><use href="#mascot"/></svg>
-          <p class="hello-speech" id="home-speech">今日もひとつ、一緒にやってみましょう。</p>
-        </div>
-        <div class="card lesson-card">
-          <h2 class="card-title">今日のレッスン</h2>
-          <p class="card-text" id="lesson-text">カリキュラム準備中。まもなく始められます。</p>
-          <div class="answer" id="lesson-answer" hidden>
-            <p class="answer-text" id="lesson-answer-text"></p>
-          </div>
-          <button class="btn btn-primary btn-block" id="lesson-do">やる</button>
-          <button class="btn btn-outline btn-block" id="lesson-done" hidden>やった！</button>
-        </div>
-        <button class="btn btn-outline btn-block" id="go-question">AIに質問する</button>
-        <button class="btn btn-outline btn-block reminder-btn" id="reminder-toggle">リマインドをONにする</button>
-      </div>
-      <footer class="footer">AIウェルネスクラブ</footer>
-    </section>
-
-    <!-- ===== 質問 ===== -->
-    <section class="screen" id="screen-question" data-screen>
-      <header class="topbar topbar-nav">
-        <button class="back-btn" id="back-home" aria-label="戻る">← 戻る</button>
-        <h1 class="nav-title">AIに質問する</h1>
-      </header>
-      <div class="screen-body">
-        <label class="field-label" for="question-input">聞きたいことをどうぞ</label>
-        <textarea class="text-area" id="question-input" rows="2" placeholder="例：AIで何ができていますか？"></textarea>
-        <button class="btn btn-primary btn-block" id="question-send">送る</button>
-      </div>
-      <footer class="footer">AIウェルネスクラブ</footer>
-    </section>
-
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="dot"></span><div>AIウェルネスクラブ<small>AI WELLNESS CLUB</small></div></a>
+    <nav class="nav">
+      <a href="mall.html">モール</a>
+      <a href="gallery.html">ギャラリー</a>
+    </nav>
   </div>
+</div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<main class="wrap">
 
-  <script src="app.js"></script>
+  <section class="hero">
+    <div class="eyebrow">AI Wellness Club</div>
+    <h1>AIは、むずかしい。<br>だから、<span class="hl">一緒に</span>はじめる。</h1>
+    <p class="lead">AIウェルネスクラブは、AIがちょっと気になる人のための場所です。</p>
+    <p>むずかしい言葉は使いません。まずは「あなたの仕事に合うAIを探す」ことと、「AIが何を作れるかを見る」こと。この二つから、はじめの一歩を踏み出せます。</p>
+    <div class="cta-row">
+      <a href="mall.html" class="btn">AIを探す <span class="arw">→</span></a>
+      <a href="gallery.html" class="btn btn-ghost">作れるものを見る</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><span class="sec-num">01</span><h2>ここでの進め方</h2></div>
+    <p class="sec-lead">一度に全部やる必要はありません。気になる一歩からで十分です。</p>
+    <div class="points">
+      <div class="point"><div class="no">1</div><div><h3>業種で探す</h3><p>サロン・飲食・実店舗・フリーランス。あなたの仕事に合うAIを、用途で絞り込めます。</p></div></div>
+      <div class="point"><div class="no">2</div><div><h3>見本で確かめる</h3><p>「AIで作れるもの」を、業種別のサンプルで実際に目にして確かめられます。</p></div></div>
+      <div class="point"><div class="no">3</div><div><h3>一つだけ試す</h3><p>いちばん気になる一つを、その場でワンタップ。小さく始めて、少しずつ広げます。</p></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><span class="sec-num">02</span><h2>ふたつの入口</h2></div>
+    <p class="sec-lead">探す場所と、見る場所。どちらから入っても大丈夫です。</p>
+    <div class="navcards">
+      <a class="navcard" href="mall.html">
+        <div class="deco"></div>
+        <div class="kicker">Service Mall</div>
+        <h3>AIサービスモール</h3>
+        <p>業種と用途の2軸で、今日から使えるAIを探して、そのまま試せます。</p>
+        <span class="go">モールへ <span class="arw">→</span></span>
+      </a>
+      <a class="navcard" href="gallery.html">
+        <div class="deco"></div>
+        <div class="kicker">Industry Gallery</div>
+        <h3>業種別ギャラリー</h3>
+        <p>あなたの業界で、AIが実際に何を作れるか。見本で確かめられます。</p>
+        <span class="go">ギャラリーへ <span class="arw">→</span></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><span class="sec-num">03</span><h2>はじめての声</h2></div>
+    <p class="sec-lead">AIをまったく触ったことがなかった方たちが、最初に感じたこと。</p>
+    <div class="voices">
+      <div class="voice">
+        <p>予約の電話に出られなくて困っていたのが、AIが全部対応してくれるようになった。</p>
+        <div class="who"><span class="ava">50</span><span>50代・美容院オーナー</span></div>
+      </div>
+      <div class="voice">
+        <p>Excelが苦手だったのに、数字を入力するだけで見積書ができた。</p>
+        <div class="who"><span class="ava">60</span><span>60代・個人事業主</span></div>
+      </div>
+      <div class="voice">
+        <p>Instagramに投稿する文章が作れなくて、毎回1時間かかっていたのが10分になった。</p>
+        <div class="who"><span class="ava">40</span><span>40代・サロンオーナー</span></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand">AIウェルネスクラブ<span class="en">AI Wellness Club</span></div>
+    <p class="fnote">AIがちょっと気になる、というところから始められる場所です。むずかしい言葉は使わず、あなたの仕事に合う道具を、一緒にひとつずつ選んでいきます。</p>
+    <div class="flinks">
+      <a href="mall.html">AIサービスモール</a>
+      <a href="gallery.html">業種別ギャラリー</a>
+      <a href="index.html">トップへ</a>
+    </div>
+    <div class="fcopy">© 2026 AI Wellness Club</div>
+  </div>
+</footer>
+
 </body>
 </html>

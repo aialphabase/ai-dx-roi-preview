@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>業種別ギャラリー｜AIで作れるもの｜AIウェルネスクラブ</title>
+<meta name="description" content="サロン・飲食・実店舗・フリーランスの業種別に、AIが実際に作れるものをサンプルで展示。あなたの業界で、AIが何を変えてくれるのかを実物イメージで確かめられます。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="業種別ギャラリー｜AIで作れるもの｜AIウェルネスクラブ">
+<meta property="og:description" content="あなたの業界で、AIが何を作るか。業種別の生成サンプルを展示。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://aiwellness.biz/gallery.html">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"CollectionPage",
+  "name":"業種別ギャラリー",
+  "description":"サロン・飲食・実店舗・フリーランス別に、AIが作れるサンプルを展示するギャラリー。",
+  "about":[
+    {"@type":"Thing","name":"サロン"},
+    {"@type":"Thing","name":"飲食"},
+    {"@type":"Thing","name":"実店舗"},
+    {"@type":"Thing","name":"フリーランス"}
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#0b0d12;
+    --bg2:#0e1118;
+    --panel:#141824;
+    --panel2:#1a1f2e;
+    --line:rgba(255,255,255,.08);
+    --line2:rgba(255,255,255,.14);
+    --ink:#f4f1ea;
+    --ink-soft:#b6bccb;
+    --ink-dim:#6b7180;
+    --amber:#f5b13d;
+    --coral:#ff6b4a;
+    --coral-soft:#ff8a6b;
+    --glow:0 0 24px rgba(245,177,61,.28);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(120% 60% at 50% -10%, rgba(245,177,61,.10), transparent 60%),
+      radial-gradient(90% 50% at 100% 0%, rgba(255,107,74,.07), transparent 55%),
+      var(--bg);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",-apple-system,system-ui,sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:.01em;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  a{color:inherit;text-decoration:none}
+
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    backdrop-filter:saturate(140%) blur(10px);
+    background:rgba(11,13,18,.72);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:54px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.04em;font-size:.92rem}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--coral);box-shadow:0 0 12px var(--coral)}
+  .brand small{color:var(--ink-dim);font-weight:500;letter-spacing:.12em;font-size:.62rem;display:block}
+  .nav{display:flex;gap:16px;font-size:.78rem;color:var(--ink-soft)}
+  .nav a{transition:color .2s}
+  .nav a:hover{color:var(--amber)}
+  .nav a.on{color:var(--ink)}
+
+  .hero{padding:50px 0 26px}
+  .eyebrow{font-size:.7rem;letter-spacing:.32em;color:var(--amber);text-transform:uppercase;margin-bottom:18px}
+  .hero h1{font-size:clamp(1.85rem,7.4vw,2.7rem);line-height:1.3;font-weight:800;letter-spacing:.005em;text-shadow:0 2px 30px rgba(0,0,0,.6)}
+  .hero h1 .hl{color:var(--coral-soft);text-shadow:0 0 22px rgba(255,107,74,.4)}
+  .hero p{margin-top:18px;color:var(--ink-soft);font-size:.98rem;max-width:34em}
+
+  /* ---- tabs ---- */
+  .tabs{position:sticky;top:54px;z-index:15;display:flex;gap:6px;background:rgba(11,13,18,.88);backdrop-filter:blur(8px);
+    border:1px solid var(--line);border-radius:14px;padding:8px;margin:26px 0 8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tab{
+    flex:1;min-width:78px;text-align:center;font-size:.82rem;font-weight:600;color:var(--ink-soft);
+    padding:9px 6px;border-radius:9px;cursor:pointer;transition:all .18s;white-space:nowrap;user-select:none;
+  }
+  .tab:hover{color:var(--ink)}
+  .tab.on{color:var(--ink);background:var(--panel2);box-shadow:inset 0 -2px 0 var(--amber),0 0 18px rgba(245,177,61,.18)}
+
+  .panel{display:none;padding-top:22px}
+  .panel.on{display:block;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .change{font-size:clamp(1.15rem,4.6vw,1.4rem);font-weight:800;letter-spacing:.01em;margin-bottom:6px}
+  .change .hl{color:var(--amber)}
+  .change-lead{color:var(--ink-soft);font-size:.92rem;margin-bottom:22px;max-width:36em}
+
+  /* ---- showcase (representative) ---- */
+  .show{
+    background:linear-gradient(180deg,var(--panel),var(--bg2));
+    border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:22px;
+    box-shadow:0 24px 60px -30px rgba(0,0,0,.8);
+  }
+  .show .frame{position:relative;height:230px;background:#07080c;border-bottom:1px solid var(--line);overflow:hidden}
+  .show .badge{position:absolute;top:14px;left:14px;z-index:4;font-size:.62rem;letter-spacing:.14em;font-weight:700;
+    color:#0b0d12;background:var(--amber);border-radius:7px;padding:4px 10px;box-shadow:var(--glow)}
+  .show .cap{padding:20px 22px 24px}
+  .show .cap h3{font-size:1.12rem;font-weight:800;margin-bottom:8px;letter-spacing:.01em}
+  .show .cap .desc{color:var(--ink-soft);font-size:.9rem;margin-bottom:16px}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-size:.86rem;font-weight:700;color:#0b0d12;
+    background:linear-gradient(180deg,var(--amber),#e09a2c);border:none;border-radius:11px;padding:11px 20px;cursor:pointer;
+    box-shadow:var(--glow);transition:transform .15s,box-shadow .2s}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 0 30px rgba(245,177,61,.42)}
+  .btn .arw{font-size:1.05em;line-height:1}
+
+  /* ---- output grid ---- */
+  .grid-title{font-size:.72rem;letter-spacing:.16em;color:var(--ink-dim);text-transform:uppercase;margin:6px 0 14px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .item{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .18s,border-color .2s}
+  .item:hover{transform:translateY(-3px);border-color:var(--line2)}
+  .item .thumb{position:relative;height:96px;background:#07080c;border-bottom:1px solid var(--line);overflow:hidden}
+  .item .ic{padding:13px 14px 15px}
+  .item .ic h4{font-size:.92rem;font-weight:700;margin-bottom:4px}
+  .item .ic p{font-size:.78rem;color:var(--ink-soft);line-height:1.55}
+
+  /* ---- CSS-only motifs ---- */
+  .m{position:absolute;inset:0}
+  .m-cal{background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/100% 22px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/26px 100%,linear-gradient(160deg,#141824,#0b0d12)}
+  .m-cal::before{content:"";position:absolute;top:0;left:0;right:0;height:24px;background:linear-gradient(90deg,rgba(245,177,61,.85),rgba(245,177,61,.35))}
+  .m-cal::after{content:"";position:absolute;top:36px;left:14px;width:32px;height:20px;border-radius:6px;background:var(--coral);box-shadow:0 0 16px rgba(255,107,74,.55),50px 0 0 rgba(245,177,61,.5),100px 24px 0 rgba(255,255,255,.12)}
+  .m-doc{background:linear-gradient(150deg,#171b28,#0b0d12)}
+  .m-doc::before{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:110px;height:78px;border-radius:8px;background:#f4f1ea;box-shadow:0 12px 30px -8px rgba(0,0,0,.7)}
+  .m-doc::after{content:"";position:absolute;top:30px;left:50%;transform:translateX(-50%);width:78px;height:8px;border-radius:4px;background:var(--coral);box-shadow:0 15px 0 rgba(0,0,0,.18),0 28px 0 rgba(0,0,0,.12),0 41px 0 rgba(0,0,0,.1)}
+  .m-chat{background:radial-gradient(120% 90% at 20% 0%,rgba(255,107,74,.16),transparent 60%),linear-gradient(160deg,#141824,#0b0d12)}
+  .m-chat::before{content:"";position:absolute;top:22px;left:16px;width:92px;height:24px;border-radius:14px 14px 14px 4px;background:var(--panel2);border:1px solid var(--line2);box-shadow:0 38px 0 -1px rgba(245,177,61,.22),0 38px 0 0 var(--line2)}
+  .m-chat::after{content:"";position:absolute;top:60px;right:18px;width:66px;height:22px;border-radius:14px 14px 4px 14px;background:linear-gradient(180deg,var(--amber),#e09a2c)}
+  .m-chart{background:linear-gradient(160deg,#141824,#0b0d12)}
+  .m-chart::before{content:"";position:absolute;bottom:20px;left:22px;width:16px;height:32px;border-radius:4px 4px 0 0;background:rgba(245,177,61,.55);box-shadow:26px 12px 0 rgba(245,177,61,.4),52px -10px 0 var(--coral),78px 6px 0 rgba(255,255,255,.16)}
+  .m-chart::after{content:"";position:absolute;top:22px;left:22px;right:22px;height:1px;background:var(--line2)}
+  .m-tag{background:radial-gradient(120% 90% at 80% 10%,rgba(245,177,61,.16),transparent 60%),linear-gradient(160deg,#141824,#0b0d12)}
+  .m-tag::before{content:"";position:absolute;top:26px;left:24px;width:60px;height:42px;border-radius:8px 18px 18px 8px;background:linear-gradient(180deg,var(--amber),#e09a2c);transform:rotate(-8deg);box-shadow:var(--glow)}
+  .m-tag::after{content:"";position:absolute;top:40px;left:35px;width:11px;height:11px;border-radius:50%;background:#0b0d12}
+  .m-map{background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/100% 28px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/32px 100%,linear-gradient(160deg,#141824,#0b0d12)}
+  .m-map::before{content:"";position:absolute;top:24px;left:50%;transform:translateX(-50%);width:24px;height:24px;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--coral);box-shadow:0 0 18px rgba(255,107,74,.6)}
+  .m-map::after{content:"";position:absolute;top:31px;left:50%;transform:translateX(-50%);width:7px;height:7px;border-radius:50%;background:#0b0d12}
+  .m-menu{background:linear-gradient(150deg,#171b28,#0b0d12)}
+  .m-menu::before{content:"";position:absolute;top:16px;left:50%;transform:translateX(-50%);width:120px;height:80px;border-radius:8px;background:#f4f1ea;box-shadow:0 12px 30px -8px rgba(0,0,0,.7)}
+  .m-menu::after{content:"";position:absolute;top:28px;left:50%;transform:translateX(-50%);width:60px;height:7px;border-radius:4px;background:var(--amber);box-shadow:0 16px 0 rgba(0,0,0,.16),0 32px 0 rgba(0,0,0,.12),0 48px 0 rgba(0,0,0,.08)}
+  .m-photo{background:radial-gradient(120% 100% at 30% 20%,rgba(245,177,61,.22),transparent 55%),linear-gradient(160deg,#141824,#0b0d12)}
+  .m-photo::before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:66px;border-radius:8px;border:2px solid var(--line2);background:linear-gradient(140deg,rgba(245,177,61,.3),rgba(255,107,74,.2))}
+  .m-photo::after{content:"";position:absolute;top:34px;left:calc(50% - 30px);width:18px;height:18px;border-radius:50%;background:var(--amber);box-shadow:var(--glow)}
+
+  /* ---- testimonials ---- */
+  .section{padding:40px 0;border-top:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+  .sec-num{font-size:.78rem;font-weight:800;color:var(--amber);letter-spacing:.18em}
+  .sec-head h2{font-size:clamp(1.3rem,5.4vw,1.7rem);font-weight:800;letter-spacing:.01em}
+  .sec-lead{color:var(--ink-soft);font-size:.94rem;margin:6px 0 24px;max-width:36em}
+  .voices{display:grid;gap:14px}
+  .voice{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px;position:relative}
+  .voice::before{content:"“";position:absolute;top:2px;left:16px;font-size:3.4rem;line-height:1;color:rgba(245,177,61,.22);font-family:Georgia,serif}
+  .voice p{font-size:.94rem;color:var(--ink);margin:14px 0 14px;position:relative;z-index:1}
+  .voice .who{display:flex;align-items:center;gap:10px}
+  .voice .ava{width:34px;height:34px;border-radius:50%;flex:none;background:linear-gradient(140deg,var(--amber),var(--coral));display:grid;place-items:center;font-size:.72rem;font-weight:800;color:#0b0d12}
+  .voice .who span{font-size:.78rem;color:var(--ink-soft)}
+
+  /* ---- stats + register ---- */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 12px;text-align:center}
+  .stat .n{font-size:1.5rem;font-weight:800;color:var(--amber);letter-spacing:.02em;text-shadow:0 0 18px rgba(245,177,61,.3)}
+  .stat .l{font-size:.72rem;color:var(--ink-soft);margin-top:4px}
+  .close{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:20px;padding:30px 24px;text-align:center}
+  .close h2{font-size:clamp(1.25rem,5vw,1.6rem);font-weight:800;margin-bottom:10px}
+  .close p{color:var(--ink-soft);font-size:.92rem;margin-bottom:20px}
+
+  /* ---- footer (white / Mincho) ---- */
+  footer{margin-top:48px;background:#f4f1ea;color:#1c1c1c;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Songti SC",serif;padding:40px 0 56px}
+  footer .wrap{display:flex;flex-direction:column;gap:14px}
+  .fbrand{font-size:1.15rem;font-weight:700;letter-spacing:.06em}
+  .fbrand .en{display:block;font-size:.72rem;letter-spacing:.28em;color:#8a8270;margin-top:4px;text-transform:uppercase}
+  .fnote{font-size:.82rem;color:#5c574c;line-height:1.9;max-width:40em}
+  .flinks{display:flex;flex-wrap:wrap;gap:18px;font-size:.82rem;color:#5c574c}
+  .flinks a{border-bottom:1px solid transparent;transition:border-color .2s,color .2s}
+  .flinks a:hover{color:#1c1c1c;border-color:#c9a24a}
+  .fcopy{font-size:.72rem;color:#9a9384;border-top:1px solid rgba(0,0,0,.08);padding-top:16px;margin-top:6px}
+
+  @media (max-width:560px){
+    .grid{grid-template-columns:1fr}
+    .nav{gap:12px}
+    .stats{grid-template-columns:1fr;gap:10px}
+    .stat{display:flex;align-items:baseline;justify-content:center;gap:10px;padding:14px}
+    .stat .l{margin-top:0}
+  }
+  @media (max-width:420px){
+    .wrap{padding:0 16px}
+    .hero{padding:40px 0 22px}
+    .show .cap{padding:18px 16px 20px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="dot"></span><div>AIウェルネスクラブ<small>INDUSTRY GALLERY</small></div></a>
+    <nav class="nav">
+      <a href="mall.html">モール</a>
+      <a href="gallery.html" class="on">ギャラリー</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="eyebrow">Industry Gallery</div>
+    <h1>あなたの業界で、<br><span class="hl">何が変わるか</span>。</h1>
+    <p>「AIで何ができるの？」に、言葉ではなく見本でおこたえます。業種を選ぶと、その仕事で実際に作れるものが並びます。</p>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="業種">
+    <div class="tab on" role="tab" data-t="salon" aria-selected="true">サロン</div>
+    <div class="tab" role="tab" data-t="food" aria-selected="false">飲食</div>
+    <div class="tab" role="tab" data-t="shop" aria-selected="false">実店舗</div>
+    <div class="tab" role="tab" data-t="free" aria-selected="false">フリーランス</div>
+  </div>
+
+  <!-- ===== サロン ===== -->
+  <section class="panel on" id="p-salon" role="tabpanel">
+    <h2 class="change">サロンの、<span class="hl">予約と集客</span>が変わる。</h2>
+    <p class="change-lead">電話に出られない時間も、投稿に悩む時間も。店まわりの細かい作業をAIが肩代わりします。</p>
+
+    <div class="show">
+      <div class="frame"><span class="badge">代表サンプル</span><span class="m m-photo"></span></div>
+      <div class="cap">
+        <h3>季節のキャンペーン告知ポスター</h3>
+        <p class="desc">撮りためた写真と一言から、SNSと店頭で使える販促ポスターを一枚に仕上げた例です。デザインソフトは不要。色違いのバリエーションもその場で出せます。</p>
+        <a class="btn" href="mall.html">このつくり方を見る <span class="arw">→</span></a>
+      </div>
+    </div>
+
+    <div class="grid-title">この業種で作れたもの</div>
+    <div class="grid">
+      <div class="item"><div class="thumb"><span class="m m-cal"></span></div><div class="ic"><h4>予約台帳</h4><p>電話とネットをひとつに、もれなく管理。</p></div></div>
+      <div class="item"><div class="thumb"><span class="m m-chat"></span></div><div class="ic"><h4>口コミ返信文</h4><p>トーンを揃えた返信を、ひと手間かけて。</p></div></div>
+      <div class="item"><div class="thumb"><span class="m m-doc"></span></div><div class="ic"><h4>メニュー表</h4><p>料金とコースを見やすく整えた一枚。</p></div></div>
+      <div class="item"><div class="thumb"><span class="m m-photo"></span></div><div class="ic"><h4>Instagram投稿</h4><p>写真に添える一文を、店の口調で。</p></div></div>
+    </div>
+  </section>
+
+  <!-- ===== 飲食 ===== -->
+  <section class="panel" id="p-food" role="tabpanel">
+    <h2 class="change">飲食の、<span class="hl">メニューと発信</span>が変わる。</h2>
+    <p class="change-lead">次の一品のアイデアも、今日の投稿も。手が回らないところから少しずつ。</p>
+
+    <div class="show">
+      <div class="frame"><span class="badge">代表サンプル</span><span class="m m-menu"></span></div>
+      <div class="cap">
+        <h3>季節のおすすめメニュー表</h3>
+        <p class="desc">手持ちの食材からご提案した一品を、店頭に出せるメニュー表に整えた例です。値付けの相談もいっしょにできます。</p>
+        <a class="btn" href="mall.html">このつくり方を見る <span class="arw">→</span></a>
+      </div>
+    </div>
+
+    <div class="grid-title">この業種で作れたもの</div>
+    <div class="grid">
+      <div class="item"><div class="thumb"><span class="m m-menu"></span></div><div class="ic"><h4>日替わり提案</h4><p>残りの食材から一品をひらめかせる。</p></div></div>
+      <div class="item"><div class="thumb"><span class="m m-chat"></span></div><div class="ic"><h4>投稿文作成</h4><p>「何書こう」で止まらない一文を。</p></div></div>
+      <div class="item"><div class="thumb"><span class="m m-chart"></span></div><div class="ic"><h4>在庫ダッシュボード</h4><p>残量と発注タイミングをひとめで。</p></div></div>
+      <div class="item"><div class="thumb"><span class="m m-cal"></span></div><div class="ic"><h4>予約台帳</h4><p>重複やもれを出しにくくまとめる。</p></div></div>
+      <div class="item"><div class="thumb"><span class="m m-doc"></span></div><div class="ic"><h4>イベント告知</h4><p>期間限定の案内を一枚に。</p></div></div>
+    </div>
+  </section>
+
+  <!-- ===== 実店舗 ===== -->
+  <section class="panel" id="p-shop" role="tabpanel">
+    <h2 class="change">実店舗の、<span class="hl">見せ方と判断</span>が変わる。</h2>
+    <p class="change-lead">店の顔をつくるのも、値付けや立地の判断も。感覚だけだったところに材料をそろえます。</p>
+
+    <div class="show">
+      <div class="frame"><span class="badge">代表サンプル</span><span class="m m-doc"></span></div>
+      <div class="cap">
+        <h3>新店舗の看板・のぼりデザイン</h3>
+        <p class="desc">店名と雰囲気を伝える看板とのぼりのたたき台を、数パターンつくった例です。印刷業者に渡す前に、その場で比較して選べます。</p>
+        <a class="btn" href="mall.html">このつくり方を見る <span class="arw">→</span></a>
+      </div>
+    </div>
+
+    <div class="grid-title">この業種で作れたもの</div>
+    <div class="grid">
+      <div class="item"><div class="thumb"><span class="m m-doc"></span></div><div class="ic"><h4>販促チラシ</h4><p>セールや新着を伝える一枚を。</p></div></div>
+      <div class="item"><div class="thumb"><span class="m m-tag"></span></div><div class="ic"><h4>値付けシミュレーション</h4><p>原価と相場から判断材料を。</p></div></div>
+      <div class="item"><div class="thumb"><span class="m m-map"></span></div><div class="ic"><h4>立地レポート</h4><p>人の流れと周辺環境を整理。</p></div></div>
+      <div class="item"><div class="thumb"><span class="m m-chart"></span></div><div class="ic"><h4>売上まとめ</h4><p>日々の数字をひとめで把握。</p></div></div>
+    </div>
+  </section>
+
+  <!-- ===== フリーランス ===== -->
+  <section class="panel" id="p-free" role="tabpanel">
+    <h2 class="change">フリーランスの、<span class="hl">事務と提案</span>が変わる。</h2>
+    <p class="change-lead">見積もりも請求も提案書も。作業者に取られる時間を、本来の仕事に戻します。</p>
+
+    <div class="show">
+      <div class="frame"><span class="badge">代表サンプル</span><span class="m m-doc"></span></div>
+      <div class="cap">
+        <h3>数字を入れるだけの見積書</h3>
+        <p class="desc">単価と数量を入力するだけで、見栄えの見積書ができた例です。Excelが苦手でも、フォーマットに悩まなくて済みます。</p>
+        <a class="btn" href="mall.html">このつくり方を見る <span class="arw">→</span></a>
+      </div>
+    </div>
+
+    <div class="grid-title">この業種で作れたもの</div>
+    <div class="grid">
+      <div class="item"><div class="thumb"><span class="m m-doc"></span></div><div class="ic"><h4>提案書スライド</h4><p>伝えたいことを届く構成へ。</p></div></div>
+      <div class="item"><div class="thumb"><span class="m m-chart"></span></div><div class="ic"><h4>請求管理表</h4><p>入金予定をならべて管理。</p></div></div>
+      <div class="item"><div class="thumb"><span class="m m-chat"></span></div><div class="ic"><h4>やり取りの文面</h4><p>依頼や報告のメールを下書き。</p></div></div>
+      <div class="item"><div class="thumb"><span class="m m-doc"></span></div><div class="ic"><h4>契約書ドラフト</h4><p>よくある取引のひな形を。</p></div></div>
+    </div>
+  </section>
+
+  <!-- ===== testimonials ===== -->
+  <section class="section">
+    <div class="sec-head"><span class="sec-num">02</span><h2>はじめての声</h2></div>
+    <p class="sec-lead">AIをまったく触ったことがなかった方たちが、最初に感じたこと。</p>
+    <div class="voices">
+      <div class="voice">
+        <p>予約の電話に出られなくて困っていたのが、AIが全部対応してくれるようになった。</p>
+        <div class="who"><span class="ava">50</span><span>50代・美容院オーナー</span></div>
+      </div>
+      <div class="voice">
+        <p>Excelが苦手だったのに、数字を入力するだけで見積書ができた。</p>
+        <div class="who"><span class="ava">60</span><span>60代・個人事業主</span></div>
+      </div>
+      <div class="voice">
+        <p>Instagramに投稿する文章が作れなくて、毎回1時間かかっていたのが10分になった。</p>
+        <div class="who"><span class="ava">40</span><span>40代・サロンオーナー</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== stats + register ===== -->
+  <section class="section">
+    <div class="sec-head"><span class="sec-num">03</span><h2>はじめの一歩</h2></div>
+    <div class="stats">
+      <div class="stat"><div class="n">4</div><div class="l">対応業種</div></div>
+      <div class="stat"><div class="n">16</div><div class="l">掲載サービス</div></div>
+      <div class="stat"><div class="n">10分</div><div class="l">最初のひとつ完成まで</div></div>
+    </div>
+    <div class="close">
+      <h2>まずは、一つだけ試す。</h2>
+      <p>全部を一度にやる必要はありません。あなたの業界のサンプルを、ひとつ覗いてみませんか。</p>
+      <a href="mall.html" class="btn">サービスを探しに行く <span class="arw">→</span></a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand">AIウェルネスクラブ<span class="en">AI Wellness Club</span></div>
+    <p class="fnote">AIがちょっと気になる、というところから始められる場所です。むずかしい言葉は使わず、あなたの仕事に合う道具を、一緒にひとつずつ選んでいきます。</p>
+    <div class="flinks">
+      <a href="mall.html">AIサービスモール</a>
+      <a href="gallery.html">業種別ギャラリー</a>
+      <a href="index.html">トップへ</a>
+    </div>
+    <div class="fcopy">© 2026 AI Wellness Club</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var tabs=Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var panels={salon:'p-salon',food:'p-food',shop:'p-shop',free:'p-free'};
+  tabs.forEach(function(tab){
+    tab.addEventListener('click',function(){
+      tabs.forEach(function(t){t.classList.remove('on');t.setAttribute('aria-selected','false');});
+      tab.classList.add('on');tab.setAttribute('aria-selected','true');
+      Object.keys(panels).forEach(function(k){
+        document.getElementById(panels[k]).classList.toggle('on',k===tab.getAttribute('data-t'));
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
