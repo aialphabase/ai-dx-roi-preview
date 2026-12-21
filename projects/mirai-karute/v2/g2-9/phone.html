@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ミライカルテ G2.9｜PC用スマートフォン表示</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#f5f0e7;color:#0e2445;font:16px/1.55 system-ui,sans-serif}
+main{min-height:100%;display:grid;justify-items:center;align-content:start;gap:.65rem;padding:1rem 0}
+header{width:min(100%,390px);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.4rem .8rem;padding-inline:.25rem}
+h1{font-size:1rem;margin:0}
+a{font-size:.875rem;color:#0e2445;text-underline-offset:.2em}
+iframe{display:block;width:min(100%,390px);height:min(844px,calc(100vh - 80px));height:min(844px,calc(100dvh - 80px));min-height:280px;background:#fff;border:0;border-radius:18px;box-shadow:0 0 0 1px #d8d1c4,0 10px 30px rgba(14,36,69,.12)}
+@media(max-width:420px){header{padding-inline:1rem}iframe{border-radius:0;box-shadow:none}}
+</style>
+</head>
+<body><main>
+<header><h1>G2.9 スマホ表示</h1><a href="./">通常表示を開く</a></header>
+<iframe title="ミライカルテ G2.9 本編" src="./" referrerpolicy="no-referrer"></iframe>
+</main><script>if(/^#step-(?:0[1-9]|1[0-8])$/.test(location.hash)){const example=new URLSearchParams(location.search).get('tutorial')==='sample'?'?tutorial=sample':'';document.querySelector('iframe').src='./'+example+location.hash;document.querySelector('header a').href='./'+example+location.hash;}</script></body></html>
