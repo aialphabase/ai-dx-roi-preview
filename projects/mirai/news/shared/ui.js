@@ -57,7 +57,7 @@
   /* 見くらべ用のリンクに、会員キーを引き継ぐ */
   var key = new URLSearchParams(location.search).get('m');
   q('.compare a').forEach(function(a){
-    var src = document.body.hasAttribute('data-motion') ? 'web-mock-m' : 'web-mock';
+    var src = document.body.hasAttribute('data-theme') ? 'web-mock-t' : document.body.hasAttribute('data-motion') ? 'web-mock-m' : 'web-mock';
     a.href += (key ? '?m=' + encodeURIComponent(key) + '&' : '?') + 'src=' + src;
   });
 })();

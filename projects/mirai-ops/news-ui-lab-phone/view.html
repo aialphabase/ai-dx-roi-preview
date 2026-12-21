@@ -30,23 +30,24 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"H
 <div class="bar">
   <a class="back" href="./">← ラボに戻る</a>
   <div class="grp"><span class="lbl">画面</span><div class="seg" id="segV"></div></div>
+  <div class="grp"><span class="lbl">デザイン</span><div class="seg" id="segT"></div></div>
   <div class="grp"><span class="lbl">動き</span><div class="seg" id="segM"></div></div>
 </div>
 <div class="stage"><div class="phone" id="phone"><iframe id="ifr" title="スマホの画面"></iframe></div></div>
 <div class="open"><a id="direct" href="#">この画面をそのまま開く</a></div>
 <script>
 var VERSIONS = [
-  {id:'v', name:'縦1枚', plain:'', motion:'m/v/'},
-  {id:'a', name:'A 下にボタン', plain:'a/', motion:'m/a/'},
-  {id:'b', name:'B 入口カード', plain:'b/', motion:'m/b/'},
-  {id:'c', name:'C 上にタブ', plain:'c/', motion:'m/c/'}
+  {id:'v', name:'縦1枚', plain:'', motion:'m/v/', mirai:'t/v/'},
+  {id:'a', name:'A 下にボタン', plain:'a/', motion:'m/a/', mirai:'t/a/'},
+  {id:'b', name:'B 入口カード', plain:'b/', motion:'m/b/', mirai:'t/b/'},
+  {id:'c', name:'C 上にタブ', plain:'c/', motion:'m/c/', mirai:'t/c/'}
 ];
 var BASE = '../../mirai/news/';
 var p = new URLSearchParams(location.search);
-var cur = p.get('v') || 'v', mo = p.get('mo') === '1';
+var cur = p.get('v') || 'v', th = p.get('th') === 't', mo = th || p.get('mo') === '1';
 function url(){
   var v = VERSIONS.filter(function(x){return x.id === cur;})[0] || VERSIONS[0];
-  return BASE + (mo ? v.motion : v.plain) + '?m=mirai2609&src=' + (mo ? 'web-mock-pc-m' : 'web-mock-pc');
+  return BASE + (th ? v.mirai : mo ? v.motion : v.plain) + '?m=mirai2609&src=' + (th ? 'web-mock-pc-t' : mo ? 'web-mock-pc-m' : 'web-mock-pc');
 }
 /* スマホで開いたときは枠を出さず、そのまま本物の画面へ */
 if (window.innerWidth < 600) location.replace(url());
@@ -64,11 +65,13 @@ function seg(el, items, on, pick){
 }
 function draw(){
   seg(document.getElementById('segV'), VERSIONS.map(function(v){return {k:v.id, t:v.name};}), cur, function(k){cur = k; go();});
-  seg(document.getElementById('segM'), [{k:'0', t:'なし'}, {k:'1', t:'あり'}], mo ? '1' : '0', function(k){mo = k === '1'; go();});
+  seg(document.getElementById('segT'), [{k:'d', t:'ディスコード版'}, {k:'t', t:'ミラテラ版'}], th ? 't' : 'd', function(k){th = k === 't'; if (th) mo = true; go();});
+  /* ミラテラ版は動きありだけ。動きを「なし」にしたらディスコード版に戻す */
+  seg(document.getElementById('segM'), [{k:'0', t:'なし'}, {k:'1', t:'あり'}], mo ? '1' : '0', function(k){mo = k === '1'; if (!mo) th = false; go();});
   document.getElementById('direct').href = url();
 }
 function go(){
-  history.replaceState(null, '', '?v=' + cur + '&mo=' + (mo ? 1 : 0));
+  history.replaceState(null, '', '?v=' + cur + '&mo=' + (mo ? 1 : 0) + (th ? '&th=t' : ''));
   ifr.src = url(); draw();
 }
 window.addEventListener('resize', fit);

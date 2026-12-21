@@ -1,0 +1,91 @@
+/* ミラテラ版の配色（ミライテラシーのLP・ミライカルテと同じ 生成り×紺×金）。
+   body[data-theme="mirai"] のページだけが読み込む。何も付けないページは「ディスコード版」（暗い地）のまま */
+body[data-theme="mirai"]{
+  --bg:#f8f3e9; --surface:#fffdf7; --surface2:#fbf6ea; --line:#e1d8c8;
+  --ink:#152644; --sub:#43516a; --gold:#8a6417; --accent:#244b70;
+  --up:#1c7a55; --down:#b23a2a; --flat:#5d6b80;
+  --gold-fill:#edc45f; --gold-line:#dcb352; --navy:#1f3a5c;
+  color-scheme:light;
+}
+body[data-theme="mirai"] h1,
+body[data-theme="mirai"] h3.title,
+body[data-theme="mirai"] .side .name{color:#142b4b}
+
+/* 見出しの左に金の線（カルテの小見出しと同じ） */
+body[data-theme="mirai"] h2.sec{border-bottom-color:var(--line)}
+body[data-theme="mirai"] h2.sec > :first-child::before,
+body[data-theme="mirai"] h2.sec:not(:has(> *))::before{content:none}
+body[data-theme="mirai"] h2.sec::before{content:"";flex:none;align-self:center;width:22px;height:1.5px;background:var(--gold-line);margin-right:-2px}
+body[data-theme="mirai"] h2.sec{justify-content:flex-start}
+body[data-theme="mirai"] h2.sec .when{margin-left:auto}
+
+/* 箱：白に近い紙＋やわらかい影 */
+body[data-theme="mirai"] .card,
+body[data-theme="mirai"] details.fold,
+body[data-theme="mirai"] .back button,
+body[data-theme="mirai"] .jump a,
+body[data-theme="mirai"] .home .mn-btn{border-radius:16px;box-shadow:0 6px 18px rgba(21,38,68,.06)}
+body[data-theme="mirai"] .jump a{border-radius:12px;box-shadow:none}
+body[data-theme="mirai"] .monitor{background:linear-gradient(150deg,#fffdf7,#f5f8f6);border-top-color:var(--gold-line);border-radius:16px;box-shadow:0 6px 18px rgba(21,38,68,.06)}
+body[data-theme="mirai"] .mon-cell{background:#fff;border-radius:10px}
+body[data-theme="mirai"] .lead,
+body[data-theme="mirai"] .words li span{color:#2c3b55}
+body[data-theme="mirai"] .lbl.k{color:#152644;background:var(--gold-fill)}
+body[data-theme="mirai"] .advice{background:linear-gradient(150deg,#fffaf0,#f6f1e2);border-left-color:var(--gold-line)}
+body[data-theme="mirai"] .tag-sample,
+body[data-theme="mirai"] .chip{border-color:var(--gold-line)}
+body[data-theme="mirai"] .stars{color:#c9982c}
+body[data-theme="mirai"] .scn .abc{color:#fff}
+body[data-theme="mirai"] .topics li::before{color:var(--gold-line)}
+
+/* 押すところ：紺の丸いボタン（カルテの「次へ」と同じ） */
+body[data-theme="mirai"] .btn{color:#fff;background:var(--navy);border-radius:100px;box-shadow:0 8px 20px rgba(31,58,92,.22)}
+body[data-theme="mirai"] .btn.ghost{color:var(--navy);background:#fff;border:1px solid #b7ac99;box-shadow:none}
+body[data-theme="mirai"] .backnow button,
+body[data-theme="mirai"] .backbar .mn-btn,
+body[data-theme="mirai"] .backfoot .mn-btn{color:var(--navy);background:#fff;border-color:#b7ac99;border-radius:12px}
+body[data-theme="mirai"] details.fold > summary::after{color:var(--navy);border-color:#b7ac99;background:#fff}
+
+/* アンケート */
+body[data-theme="mirai"] .opt{background:#fff;border-radius:14px}
+body[data-theme="mirai"] .opt:active{background:#f6efdf}
+body[data-theme="mirai"] .opt[aria-pressed="true"]{border-color:var(--gold-line);background:#fff8e6}
+body[data-theme="mirai"] .opt[aria-pressed="true"] .k{background:var(--gold-fill);border-color:var(--gold-line);color:#152644}
+body[data-theme="mirai"] .poll-done{border-color:var(--gold-line);background:#fffaf0}
+body[data-theme="mirai"] .opt .ck path{stroke:#b4893c}
+body[data-theme="mirai"] .back button[aria-current="true"]{border-color:var(--gold-line);background:#fff8e6}
+
+/* 画像と埋め込みは元の暗い絵のまま、枠だけ合わせる */
+body[data-theme="mirai"] .figure,
+body[data-theme="mirai"] .mini-frame{border-radius:14px;border-color:#d8cfbe}
+body[data-theme="mirai"] .mini-frame::before{color:#98a4b3}
+
+/* 下のボタンの列・上のタブ・戻るの帯：白い帯 */
+body[data-theme="mirai"][data-ui="a"] .bottombar,
+body[data-theme="mirai"][data-ui="c"] .tabs,
+body[data-theme="mirai"][data-ui="b"] .backbar{background:rgba(255,255,255,.97)}
+body[data-theme="mirai"][data-ui="a"] .bottombar{box-shadow:0 -4px 16px rgba(21,38,68,.06)}
+body[data-theme="mirai"] .bottombar .mn-btn[aria-current="true"],
+body[data-theme="mirai"] .tabs .mn-btn[aria-current="true"]{color:#142b4b}
+body[data-theme="mirai"] .bottombar .mn-btn[aria-current="true"]::before{background:var(--gold-line)}
+body[data-theme="mirai"] .tabs .mn-btn[aria-current="true"]{border-bottom-color:var(--gold-line)}
+body[data-theme="mirai"] .home .mn-btn{border-left-color:var(--gold-line)}
+body[data-theme="mirai"] .home .mn-btn:active{background:#f6efdf}
+body[data-theme="mirai"] .home .go{color:#b4893c}
+body[data-theme="mirai"] .compare a[aria-current="true"]{border-color:var(--gold-line);color:var(--ink);background:#fff8e6}
+
+/* 動き */
+body[data-theme="mirai"] .rip{background:rgba(220,179,82,.35)}
+body[data-theme="mirai"] .sk i{background:linear-gradient(100deg,#efe7d6 30%,#faf5e9 50%,#efe7d6 70%);background-size:300% 100%}
+body[data-theme="mirai"] .toast{background:#152644;color:#fff;box-shadow:0 10px 30px rgba(21,38,68,.28)}
+body[data-theme="mirai"] .has-badge::after{background:#d9482f}
+body[data-theme="mirai"] .sheet-bg{background:rgba(21,38,68,.45)}
+body[data-theme="mirai"] .sheet{background:#fffdf7}
+body[data-theme="mirai"] .sheet .grab{background:#d8cfbe}
+body[data-theme="mirai"] .sheet .bar button{color:var(--navy);border-color:#b7ac99;background:#fff}
+
+@media(min-width:900px){
+  body[data-theme="mirai"] .side{background:#fffdf7}
+  body[data-theme="mirai"] .side .mn-btn:hover{background:#f6efdf}
+  body[data-theme="mirai"] .side .mn-btn[aria-current="true"]{background:#fff8e6;color:#142b4b;box-shadow:inset 3px 0 0 var(--gold-line)}
+}
