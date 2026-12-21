@@ -23,6 +23,8 @@ h1{font-size:22px;margin:4px 0 4px;line-height:1.4}
 .cap b{display:block;font-size:15.5px;line-height:1.45}
 .cap span{display:block;font-size:12px;color:var(--sub);line-height:1.6;margin-top:3px}
 .cap i{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--accent);margin-top:7px}
+a.main{display:block;color:inherit;text-decoration:none}
+a.frame{display:block;margin:0 11px 12px;padding:7px 8px;text-align:center;font-size:12.5px;font-weight:700;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:100px;background:var(--bg)}
 a.sw{display:inline-block;color:var(--accent);text-decoration:none;border:1px solid var(--accent);border-radius:100px;padding:5px 14px;font-weight:700}
 .moves{margin:18px 0 0;padding:0;list-style:none;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .moves li{padding:10px 13px;border-top:1px solid var(--line);font-size:13px;line-height:1.65}
@@ -54,7 +56,8 @@ h2{font-size:14px;color:var(--gold);letter-spacing:.08em;margin:26px 0 0}
   </ul>
   <p class="note">
     優劣ではなく見くらべ用です。案を足すときは、このページの一覧（VERSIONS）に1件足します。<br>
-    スマホで見る想定。パソコンで開くと、A・B・C はどれも左の列にメニューが並びます。
+    スマホで見る想定。パソコンで開くと、A・B・C はどれも左の列にメニューが並びます。<br>
+    パソコンでスマホの形のまま見たいときは、各カードの「スマホの枠で開く」から。
   </p>
 </div>
 <script>
@@ -67,9 +70,11 @@ var VERSIONS = [
 ];
 var BASE = '../../mirai/news/t/', Q = '?m=mirai2609&src=web-mock-t';
 document.getElementById('grid').innerHTML = VERSIONS.map(function(v){
-  return '<a class="tile" href="' + BASE + v.path + Q + '">'
+  var id = v.path.replace('/', '');
+  return '<div class="tile"><a class="main" href="' + BASE + v.path + Q + '">'
     + '<div class="shot"><img src="' + v.img + '" alt="' + v.name + 'の画面"><span class="badge">' + v.mark + '</span></div>'
-    + '<div class="cap"><b>' + v.name + '</b><span>' + v.desc + '</span><i>開く →</i></div></a>';
+    + '<div class="cap"><b>' + v.name + '</b><span>' + v.desc + '</span><i>開く →</i></div></a>'
+    + '<a class="frame" href="../news-ui-lab-phone/view.html?v=' + id + '&th=t">スマホの枠で開く →</a></div>';
 }).join('');
 </script>
 </body>

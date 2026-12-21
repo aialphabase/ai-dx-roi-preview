@@ -50,7 +50,7 @@ function url(){
   return BASE + (th ? v.mirai : mo ? v.motion : v.plain) + '?m=mirai2609&src=' + (th ? 'web-mock-pc-t' : mo ? 'web-mock-pc-m' : 'web-mock-pc');
 }
 /* スマホで開いたときは枠を出さず、そのまま本物の画面へ */
-if (window.innerWidth < 600) location.replace(url());
+if (window.innerWidth < 480) location.replace(url());
 var ifr = document.getElementById('ifr'), phone = document.getElementById('phone');
 function fit(){
   var s = phone.clientWidth / 390;
