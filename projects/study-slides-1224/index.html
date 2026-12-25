@@ -88147,7 +88147,7 @@ const bw=(i,x,y,z,o=new V())=>o.copy(P[i]).addScaledVector(LX(i),x).addScaledVec
 const cam=new THREE.PerspectiveCamera(FOV0,1,.1,600);
 let DIST=3;const C=[];
 const DM=i=>1;
-function camPos(i){const a=YAW[i]+OFF[i],d=DIST*DM(i);return new V(P[i].x+Math.sin(a)*d,EYE+.06,P[i].z+Math.cos(a)*d)}
+function camPos(i){const d=DIST*DM(i);return new V(P[i].x,EYE+.06,P[i].z+d)}
 function fitDist(){const tv=Math.tan(THREE.MathUtils.degToRad(FOV0/2)),th=tv*cam.aspect;DIST=Math.max((W/2)/(th*.88),(H/2)/(tv*.88));C.length=0;for(let i=0;i<N;i++)C.push(camPos(i))}
 const chOf=i=>STEPS[i].ch;
 const zoneOf=c=>{const ix=STEPS.map((s,k)=>s.ch===c?k:-1).filter(k=>k>=0);return {i0:ix[0],i1:ix[ix.length-1],z0:P[ix[0]].z+4,z1:P[ix[ix.length-1]].z-4}};
@@ -88667,9 +88667,9 @@ function step(dt,now){
       if(!mv.fired&&u>.16){mv.fired=true;const p=new V(0,3.55,(P[mv.i0].z+P[mv.i1].z)/2);confettiBurst(p.clone().setX(-1.9),LIGHT?20:60,1);confettiBurst(p.clone().setX(1.9),LIGHT?20:60,-1)}}
     else lookNow.lerpVectors(mv.l0,mv.l1,sm(.05,.8,u));
     roll=mv.bank*Math.sin(Math.PI*u);fovNow=FOV0+mv.fov*Math.sin(Math.PI*u);if(u>=1){mv=null;roll=0;fovNow=FOV0}}
-  else if(!SHOT&&!LIGHT){idleT+=dt;const c=C[cur];cam.position.set(c.x+Math.sin(idleT*.35)*.05,c.y+Math.sin(idleT*.5)*.03,c.z)}
+  else if(!SHOT&&!LIGHT){idleT+=dt;const c=C[cur];cam.position.set(c.x,c.y,c.z)}
   if(shake>0){if(!LIGHT){cam.position.x+=(Math.random()-.5)*shake*.1;cam.position.y+=(Math.random()-.5)*shake*.08}shake=Math.max(0,shake-dt*2.4)}
-  cam.lookAt(lookNow);if(roll)cam.rotateZ(roll);
+  if(mv)cam.lookAt(lookNow);else cam.lookAt(P[cur]);if(roll)cam.rotateZ(roll);
   if(Math.abs(cam.fov-fovNow)>.01){cam.fov=fovNow;cam.updateProjectionMatrix()}
   for(const gt of gates){const f=gt.userData.f;let want=0,big=1;if(mv){const lo=Math.min(mv.i0,mv.i1),hi=Math.max(mv.i0,mv.i1);if(lo<f&&f<=hi){want=1;if(mv.st==='fly')big=1.75}}
     const k=LERP(3,dt);gt.userData.o+=(want-gt.userData.o)*k;gt.userData.s+=(big-gt.userData.s)*LERP(4,dt);
