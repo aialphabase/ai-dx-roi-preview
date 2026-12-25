@@ -88627,6 +88627,19 @@ function ojUpdate(dt,now){}
 // ---------- 移動 ----------
 let mv=null,lookNow=new V(),idleT=0,shake=0,roll=0,fovNow=FOV0;
 function bez(a,b,c,d,t){const s=1-t;return new V().addScaledVector(a,s*s*s).addScaledVector(b,3*s*s*t).addScaledVector(c,3*s*t*t).addScaledVector(d,t*t*t)}
+function placeCameraFrontal(i){
+  scene.updateMatrixWorld(true);
+  const board=boards[i].face,worldPos=board.getWorldPosition(new THREE.Vector3());
+  const normal=new THREE.Vector3(0,0,1).applyQuaternion(board.getWorldQuaternion(new THREE.Quaternion()));
+  cam.position.copy(worldPos).addScaledVector(normal,DIST);
+  cam.up.set(0,1,0);cam.lookAt(worldPos);cam.updateMatrixWorld(true);lookNow.copy(worldPos);
+  return worldPos;
+}
+function snapCameraToBoard(i){
+  const b=boards[i];b.upT0=-1;setUp(b,1);const worldPos=placeCameraFrontal(i);roll=0;shake=0;
+  window.__cameraQA={pos:cam.position.clone(),lookAt:worldPos.clone(),up:cam.up.clone(),boardRot:boards[i].face.rotation.clone()};
+  console.log('cameraQA',JSON.stringify({slide:i+1,pos:cam.position.toArray(),lookAt:worldPos.toArray(),up:cam.up.toArray(),boardRot:boards[i].face.rotation.toArray()}));
+}
 function go(n,instant){
   n=Math.max(0,Math.min(N-1,n));if(n===cur&&!instant)return;
   const i0=cur,fwd=n>i0,far=Math.abs(n-i0)>1,chg=chOf(n)!==chOf(i0),now=T();
@@ -88634,7 +88647,7 @@ function go(n,instant){
   keepNear(n);hud(n);boards.forEach((b,k)=>{b.glow.material.opacity=k===n?.34:.14;b.live=false});LATER.length=0;
   for(let k=0;k<n;k++)if(boards[k].up<1){boards[k].upT0=-1;setUp(boards[k],1)}
   const b=boards[n];
-  if(instant){cam.up.set(0,1,0);cam.rotateZ(0);const _yaw=YAW[n],_d=DIST*DM(n);cam.position.set(P[n].x+Math.sin(_yaw)*_d,EYE+0.06,P[n].z+Math.cos(_yaw)*_d);lookNow.copy(P[n]);cam.lookAt(lookNow);mv=null;roll=0;fovNow=FOV0;b.t0=-1e9;b.tt0=-1e9;b.cs=b.clip?'done':null;if(b.up<1){b.upT0=-1;setUp(b,1)}ojGo(n,true);return}
+  if(instant){mv=null;roll=0;fovNow=FOV0;b.t0=-1e9;b.tt0=-1e9;b.cs=b.clip?'done':null;if(b.up<1){b.upT0=-1;setUp(b,1)}snapCameraToBoard(n);ojGo(n,true);return}
   let st='walk',dur=1.5,hgt=.35,bank=.05,fov=0;
   if(LIGHT){dur=.75;hgt=.1;bank=0}
   else if(far){st='far';dur=2.1;hgt=2.4;bank=0}
@@ -88652,7 +88665,7 @@ function go(n,instant){
 }
 Deck.go=n=>go(n);
 Deck.next=()=>{if(clipSkip())return;go(cur+1)};Deck.replay=()=>clipReplay();
-function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();fitDist();if(!mv){cam.position.copy(C[cur]);cam.lookAt(lookNow)}}
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();fitDist();if(!mv)placeCameraFrontal(cur)}
 cam.aspect=innerWidth/innerHeight;fitDist();buildPath();buildGates();
 const side=(i,s,o=2.65,bk=.7)=>{const q=P[i].clone().addScaledVector(LX(i),s*o).addScaledVector(NV(i),-bk);return tower(q.x,q.z,1.1)};
 const TOWER_W=new Set();   // シャンパンタワーを置く世界（お祝いの場に合う所だけ）
@@ -88666,10 +88679,10 @@ function step(dt,now){
     if(mv.lm){if(u<.3)lookNow.lerpVectors(mv.l0,mv.lm,sm(0,.28,u));else if(u<.5)lookNow.copy(mv.lm);else lookNow.lerpVectors(mv.lm,mv.l1,sm(.5,.92,u));
       if(!mv.fired&&u>.16){mv.fired=true;const p=new V(0,3.55,(P[mv.i0].z+P[mv.i1].z)/2);confettiBurst(p.clone().setX(-1.9),LIGHT?20:60,1);confettiBurst(p.clone().setX(1.9),LIGHT?20:60,-1)}}
     else lookNow.lerpVectors(mv.l0,mv.l1,sm(.05,.8,u));
-    roll=mv.bank*Math.sin(Math.PI*u);fovNow=FOV0+mv.fov*Math.sin(Math.PI*u);if(u>=1){mv=null;roll=0;fovNow=FOV0;cam.up.set(0,1,0);cam.rotateZ(0);const _yaw=YAW[cur],_d=DIST*DM(cur);cam.position.set(P[cur].x+Math.sin(_yaw)*_d,EYE+0.06,P[cur].z+Math.cos(_yaw)*_d);cam.lookAt(P[cur].x,P[cur].y,P[cur].z);lookNow.copy(P[cur])}}
+    fovNow=FOV0+mv.fov*Math.sin(Math.PI*u);if(u>=1){mv=null;roll=0;fovNow=FOV0;snapCameraToBoard(cur)}}
   else if(!SHOT&&!LIGHT){idleT+=dt;const c=C[cur];cam.position.set(c.x,c.y,c.z)}
   if(shake>0){if(!LIGHT){cam.position.x+=(Math.random()-.5)*shake*.1;cam.position.y+=(Math.random()-.5)*shake*.08}shake=Math.max(0,shake-dt*2.4)}
-  if(mv)cam.lookAt(lookNow);else cam.lookAt(P[cur]);if(roll)cam.rotateZ(roll);
+  cam.up.set(0,1,0);cam.lookAt(lookNow);
   if(Math.abs(cam.fov-fovNow)>.01){cam.fov=fovNow;cam.updateProjectionMatrix()}
   for(const gt of gates){const f=gt.userData.f;let want=0,big=1;if(mv){const lo=Math.min(mv.i0,mv.i1),hi=Math.max(mv.i0,mv.i1);if(lo<f&&f<=hi){want=1;if(mv.st==='fly')big=1.75}}
     const k=LERP(3,dt);gt.userData.o+=(want-gt.userData.o)*k;gt.userData.s+=(big-gt.userData.s)*LERP(4,dt);
@@ -88688,6 +88701,7 @@ function step(dt,now){
   robotsUpdate(dt);festUpdate(dt,now);runUpdate(dt,now);
   COIN.update(dt);CONF.update(dt);HEART.update(dt);fwUpdate(dt);
   if(!SHOT||PEEK){const n=LIGHT?700:BUB;bubG.setDrawRange(0,n);for(let k=0;k<n;k++){let y=bub[k*3+1]+bsp[k]*dt*(LIGHT?.5:1);if(y>7.2)y=0;bub[k*3+1]=y}bubG.attributes.position.needsUpdate=true}
+  if(!SHOT&&!mv)placeCameraFrontal(cur)
 }
 
 // 始まり：撮る時はその板の前にすぐ立つ。ふだんは上から道を見下ろして、最初の板が立ち上がる所へ降りる。
