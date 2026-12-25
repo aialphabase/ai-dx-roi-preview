@@ -88634,7 +88634,7 @@ function go(n,instant){
   keepNear(n);hud(n);boards.forEach((b,k)=>{b.glow.material.opacity=k===n?.34:.14;b.live=false});LATER.length=0;
   for(let k=0;k<n;k++)if(boards[k].up<1){boards[k].upT0=-1;setUp(boards[k],1)}
   const b=boards[n];
-  if(instant){cam.position.copy(C[n]);lookNow.copy(P[n]);cam.lookAt(lookNow);mv=null;roll=0;fovNow=FOV0;b.t0=-1e9;b.tt0=-1e9;b.cs=b.clip?'done':null;if(b.up<1){b.upT0=-1;setUp(b,1)}ojGo(n,true);return}
+  if(instant){cam.up.set(0,1,0);cam.rotateZ(0);const _yaw=YAW[n],_d=DIST*DM(n);cam.position.set(P[n].x+Math.sin(_yaw)*_d,EYE+0.06,P[n].z+Math.cos(_yaw)*_d);lookNow.copy(P[n]);cam.lookAt(lookNow);mv=null;roll=0;fovNow=FOV0;b.t0=-1e9;b.tt0=-1e9;b.cs=b.clip?'done':null;if(b.up<1){b.upT0=-1;setUp(b,1)}ojGo(n,true);return}
   let st='walk',dur=1.5,hgt=.35,bank=.05,fov=0;
   if(LIGHT){dur=.75;hgt=.1;bank=0}
   else if(far){st='far';dur=2.1;hgt=2.4;bank=0}
@@ -88666,7 +88666,7 @@ function step(dt,now){
     if(mv.lm){if(u<.3)lookNow.lerpVectors(mv.l0,mv.lm,sm(0,.28,u));else if(u<.5)lookNow.copy(mv.lm);else lookNow.lerpVectors(mv.lm,mv.l1,sm(.5,.92,u));
       if(!mv.fired&&u>.16){mv.fired=true;const p=new V(0,3.55,(P[mv.i0].z+P[mv.i1].z)/2);confettiBurst(p.clone().setX(-1.9),LIGHT?20:60,1);confettiBurst(p.clone().setX(1.9),LIGHT?20:60,-1)}}
     else lookNow.lerpVectors(mv.l0,mv.l1,sm(.05,.8,u));
-    roll=mv.bank*Math.sin(Math.PI*u);fovNow=FOV0+mv.fov*Math.sin(Math.PI*u);if(u>=1){mv=null;roll=0;fovNow=FOV0}}
+    roll=mv.bank*Math.sin(Math.PI*u);fovNow=FOV0+mv.fov*Math.sin(Math.PI*u);if(u>=1){mv=null;roll=0;fovNow=FOV0;cam.up.set(0,1,0);cam.rotateZ(0);const _yaw=YAW[cur],_d=DIST*DM(cur);cam.position.set(P[cur].x+Math.sin(_yaw)*_d,EYE+0.06,P[cur].z+Math.cos(_yaw)*_d);cam.lookAt(P[cur].x,P[cur].y,P[cur].z);lookNow.copy(P[cur])}}
   else if(!SHOT&&!LIGHT){idleT+=dt;const c=C[cur];cam.position.set(c.x,c.y,c.z)}
   if(shake>0){if(!LIGHT){cam.position.x+=(Math.random()-.5)*shake*.1;cam.position.y+=(Math.random()-.5)*shake*.08}shake=Math.max(0,shake-dt*2.4)}
   if(mv)cam.lookAt(lookNow);else cam.lookAt(P[cur]);if(roll)cam.rotateZ(roll);
