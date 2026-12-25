@@ -3,10 +3,10 @@
 (function(){
   var VIEWS = [
     {id:'news',   s:'ニュース', t:'ニュース'},
-    {id:'market', s:'市場',     t:'市場モニター'},
+    {id:'market', s:'市場分析', t:'市場分析'},
     {id:'fanda',  s:'指標',     t:'今週の指標'},
     {id:'map',    s:'マップ',   t:'強弱マップと見立て', badge:'poll'},
-    {id:'words',  s:'言葉',     t:'言葉の意味'}
+    {id:'words',  s:'用語集',   t:'用語集'}
   ];
   var ICON = {
     news:'<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h8M8 16h5"/>',

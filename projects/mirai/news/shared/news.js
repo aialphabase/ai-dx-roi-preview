@@ -46,7 +46,7 @@
   setInterval(function(){ if(!document.hidden) loadMonitor(); }, 10*60*1000);
 
   /* ② 今日のニュース */
-  function renderDay(d, isLatest){
+  function dayHtml(d){
     var h = '';
     h += '<a class="figure" href="' + esc(N + d.image) + '" target="_blank" rel="noopener"><img src="' + esc(N + d.image) + '" alt="' + esc(d.label) + 'のまとめ画像" width="1600" height="893"></a>';
     h += '<p class="figcap">画像をタップすると大きく見られます</p>';
@@ -66,7 +66,10 @@
     if(d.advice){
       h += '<div class="card advice" style="margin-top:12px"><div class="who">今日のおすすめアドバイス</div><p style="margin:0">' + tx(d.advice) + '</p></div>';
     }
-    el('todayBody').innerHTML = h;
+    return h;
+  }
+  function renderDay(d, isLatest){
+    el('todayBody').innerHTML = dayHtml(d);
     if(isLatest) fire('day', d);
     el('todayHead').textContent = isLatest ? '今日のニュース' : d.label + 'のニュース';
     el('todayWhen').textContent = d.label + ' 配信';
@@ -243,7 +246,29 @@
   }
 
   /* ⑧ バックナンバー */
+  /* 最新版: これまでの日を1日ずつ積み、押すとその場で中身が開く */
+  var STACK = document.body.hasAttribute('data-v2');
+  function renderStack(idx){
+    var days = (idx.days||[]).filter(function(d){ return d.date !== idx.latest; }).reverse();
+    el('backList').innerHTML = days.map(function(d){
+      return '<details class="fold day" data-date="' + esc(d.date) + '"><summary>'
+        + '<img class="th" loading="lazy" src="' + esc(N + 'img/' + d.date + '-daily.jpg') + '" alt="" width="160" height="89">'
+        + '<span class="tx"><span class="d">' + esc(d.label) + '</span><span class="h">' + esc(d.headline) + '</span></span></summary>'
+        + '<div class="in"></div></details>';
+    }).join('') || '<p class="small">まだありません。</p>';
+    Array.prototype.forEach.call(document.querySelectorAll('#backList details.day'), function(dt){
+      dt.addEventListener('toggle', function(){
+        var box = dt.querySelector('.in');
+        if(!dt.open || box.getAttribute('data-done')) return;
+        box.setAttribute('data-done', '1');
+        box.innerHTML = '<p class="err">読み込み中…</p>';
+        getJson(N + 'data/' + dt.getAttribute('data-date') + '.json').then(function(d){ box.innerHTML = dayHtml(d); })
+          .catch(function(){ box.removeAttribute('data-done'); box.innerHTML = '<p class="err">この日のニュースを読み込めませんでした。時間をおいて開き直してください。</p>'; });
+      });
+    });
+  }
   function renderBack(idx){
+    if(STACK) return renderStack(idx);
     el('backList').innerHTML = (idx.days||[]).slice().reverse().map(function(d){
       return '<button type="button" data-date="' + esc(d.date) + '"><span class="d">' + esc(d.label) + (d.date === idx.latest ? '　最新' : '') + '</span><span class="h">' + esc(d.headline) + '</span></button>';
     }).join('');
@@ -258,6 +283,11 @@
     renderBack(idx);
     var want = qs.get('d');
     var ok = (idx.days||[]).some(function(d){ return d.date === want; });
+    if(STACK){
+      loadDay(LATEST, false);
+      var dt = ok && want !== LATEST ? document.querySelector('#backList details.day[data-date="' + want + '"]') : null;
+      if(dt){ dt.open = true; setTimeout(function(){ dt.scrollIntoView(); }, 300); }
+    } else
     loadDay(ok ? want : LATEST, false);
     if(idx.fandaLatest) getJson(N + 'data/fanda-' + idx.fandaLatest + '.json').then(renderFanda)
       .catch(function(){ el('fandaBody').innerHTML = '<p class="err">読み込めませんでした。</p>'; });

@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../../shared/news.css?v=1">
 <link rel="stylesheet" href="../../shared/ui.css?v=1">
 <link rel="stylesheet" href="../../shared/motion.css?v=2">
-<link rel="stylesheet" href="../../shared/v2.css?v=1">
+<link rel="stylesheet" href="../../shared/v2.css?v=2">
 </head>
 <body data-ui="a" data-v2="1" data-weekly="full" data-base="../../" data-motion="1">
 <!-- 最新版（12/25 の画面構成）ディスコード版：下のボタン5つ／ニュースの中にデイリーとウィークリー／市場モニターは流れる帯。今までの版は a・b・c・m・t に残してある -->
@@ -29,7 +29,7 @@
     <a class="homelink" data-home href="../../../">会員トップ →</a>
   </div>
 
-  <button type="button" class="ticker" data-go="market" aria-label="市場モニターを開く">
+  <button type="button" class="ticker" data-go="market" aria-label="市場分析を開く">
     <span class="tk-label">市場</span>
     <span class="tk-win"><span class="tk-track" id="tkTrack"></span></span>
     <span class="tk-go">くわしく ›</span>
@@ -47,7 +47,7 @@
     <div id="todayBody"><p class="err">読み込み中…</p></div>
   </section>
   <section id="s-back">
-    <h2 class="sec"><span>これまでのニュース</span><span class="when">日付を選ぶ</span></h2>
+    <h2 class="sec"><span>これまでのニュース</span><span class="when">押すと開きます</span></h2>
     <div class="back" id="backList"></div>
   </section>
     </div>
@@ -59,8 +59,11 @@
     </div>
   </div>
   <div class="view" data-view="market" hidden>
+  <section>
+    <h2 class="sec"><span>市場分析</span><span class="when" id="marketWhen"></span></h2>
+  </section>
   <div class="monitor" id="s-monitor" aria-label="市場モニター">
-    <div class="mon-head"><b>市場モニター<span class="tag-sample" id="monSample" hidden>見本</span></b><span class="mon-time" id="monTime">読み込み中…</span></div>
+    <div class="mon-head"><b>いまの数字<span class="tag-sample" id="monSample" hidden>見本</span></b><span class="mon-time" id="monTime">読み込み中…</span></div>
     <div class="mon-grid" id="monGrid"></div>
     <p class="mon-note" id="monNote"><span class="ph">30分ごとに更新。</span><span class="ph">先物の値のため、</span><span class="ph">ニュース本文の数字とは</span><span class="ph">少しずれます。</span></p>
   </div>
@@ -92,7 +95,7 @@
   </div>
   <div class="view" data-view="words" hidden>
   <section id="s-words">
-    <h2 class="sec"><span>言葉の意味</span><span class="when">前提知識ガイド</span></h2>
+    <h2 class="sec"><span>用語集</span><span class="when">前提知識ガイド</span></h2>
     <p class="small" style="margin-bottom:4px"><span class="ph">「この言葉なんだっけ？」と思ったら、</span><span class="ph">ここに戻ってきてください。</span><span class="ph">7つの箱にまとめています。</span></p>
     <div id="wordsBody"><p class="err">読み込み中…</p></div>
   </section>
@@ -106,8 +109,8 @@
 </div>
 <nav class="bottombar" aria-label="メニュー"></nav>
 
-<script src="../../shared/ui2.js?v=1"></script>
-<script src="../../shared/news.js?v=2"></script>
+<script src="../../shared/ui2.js?v=2"></script>
+<script src="../../shared/news.js?v=3"></script>
 <script src="../../shared/motion.js?v=3"></script>
 <script src="https://aihukugyou.info/17/track-mirai/t.js" defer></script>
 </body>
