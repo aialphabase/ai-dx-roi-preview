@@ -88147,7 +88147,7 @@ const bw=(i,x,y,z,o=new V())=>o.copy(P[i]).addScaledVector(LX(i),x).addScaledVec
 const cam=new THREE.PerspectiveCamera(FOV0,1,.1,600);
 let DIST=3;const C=[];
 const DM=i=>1;
-function camPos(i){const a=YAW[i],d=DIST*DM(i);return new V(P[i].x+Math.sin(a)*d,EYE+.06,P[i].z+Math.cos(a)*d)}
+function camPos(i){const d=DIST*DM(i);return new V(P[i].x,EYE,P[i].z+d)}
 function fitDist(){const tv=Math.tan(THREE.MathUtils.degToRad(FOV0/2)),th=tv*cam.aspect;DIST=Math.max((W/2)/(th*.88),(H/2)/(tv*.88));C.length=0;for(let i=0;i<N;i++)C.push(camPos(i))}
 const chOf=i=>STEPS[i].ch;
 const zoneOf=c=>{const ix=STEPS.map((s,k)=>s.ch===c?k:-1).filter(k=>k>=0);return {i0:ix[0],i1:ix[ix.length-1],z0:P[ix[0]].z+4,z1:P[ix[ix.length-1]].z-4}};
@@ -88628,10 +88628,12 @@ function ojUpdate(dt,now){}
 let mv=null,lookNow=new V(),idleT=0,shake=0,roll=0,fovNow=FOV0;
 function bez(a,b,c,d,t){const s=1-t;return new V().addScaledVector(a,s*s*s).addScaledVector(b,3*s*s*t).addScaledVector(c,3*s*t*t).addScaledVector(d,t*t*t)}
 function placeCameraFrontal(i){
+  // 停止時は、板の yaw を世界座標の正面に戻し、板の中心の真横・真上から見ない。
+  // カメラは板の中心と同じ x/y、正面方向へ DIST だけ離した位置に固定する。
+  const b=boards[i];b.g.rotation.set(0,0,0);b.pivot.rotation.set(0,0,0);b.face.rotation.set(0,0,0);
   scene.updateMatrixWorld(true);
-  const board=boards[i].face,worldPos=board.getWorldPosition(new THREE.Vector3());
-  const normal=new THREE.Vector3(0,0,1).applyQuaternion(board.getWorldQuaternion(new THREE.Quaternion()));
-  cam.position.copy(worldPos).addScaledVector(normal,DIST);
+  const worldPos=b.face.getWorldPosition(new THREE.Vector3());
+  cam.position.set(worldPos.x,worldPos.y,worldPos.z+DIST);
   cam.up.set(0,1,0);cam.lookAt(worldPos);cam.updateMatrixWorld(true);lookNow.copy(worldPos);
   return worldPos;
 }
@@ -88654,7 +88656,12 @@ function go(n,instant){
   else if(chg&&fwd){st='fly';dur=3.3}
   else{const v=n%3;if(v===1){st='swoop';dur=1.6;hgt=1.05;bank=.1;fov=7}else if(v===2){st='glide';dur=1.5;hgt=.08;bank=.15;fov=3}}
   const from=cam.position.clone(),to=C[n],up=new V(0,1,0),d=new V().subVectors(to,from);
-  mv={a:from,b:from.clone().addScaledVector(d,.3).addScaledVector(up,hgt),c:to.clone().addScaledVector(d,-.3).addScaledVector(up,hgt*.6),d:to.clone(),l0:lookNow.clone(),l1:P[n].clone(),t0:now,dur,i0,i1:n,st,bank:bank*Math.sign(to.x-from.x||1),fov,fired:false};
+  // 移動の終点も、板の正面中心を注視点とする。P[n] は板の台座の高さなので、
+  // 停止時に板の中心へ視線が残らないよう、到着点の注視点を board center にする。
+  const targetCenter=boards[n].face.getWorldPosition(new V());
+  // 到着直前も、次の板の正面中心へ視線を合わせる。
+  const arriveLook=targetCenter.clone();
+  mv={a:from,b:from.clone().addScaledVector(d,.3).addScaledVector(up,hgt),c:to.clone().addScaledVector(d,-.3).addScaledVector(up,hgt*.6),d:to.clone(),l0:lookNow.clone(),l1:arriveLook,t0:now,dur,i0,i1:n,st,bank:0,fov,fired:false};
   if(st==='fly'){mv.b=new V(from.x*.4,4.0,from.z+1.2);mv.c=new V(to.x*.6,3.6,to.z+2.6);mv.lm=new V(0,3.55,(P[i0].z+P[n].z)/2)}
   const arrive=now+dur*(st==='fly'?.93:.82);
   if(b.up<1){b.upT0=arrive-.55;b.t0=b.upT0+.75+.05}else b.t0=arrive;
@@ -88678,9 +88685,9 @@ function step(dt,now){
   if(mv){const u=clamp01((now-mv.t0)/mv.dur),e=ease(u);cam.position.copy(bez(mv.a,mv.b,mv.c,mv.d,e));
     if(mv.lm){if(u<.3)lookNow.lerpVectors(mv.l0,mv.lm,sm(0,.28,u));else if(u<.5)lookNow.copy(mv.lm);else lookNow.lerpVectors(mv.lm,mv.l1,sm(.5,.92,u));
       if(!mv.fired&&u>.16){mv.fired=true;const p=new V(0,3.55,(P[mv.i0].z+P[mv.i1].z)/2);confettiBurst(p.clone().setX(-1.9),LIGHT?20:60,1);confettiBurst(p.clone().setX(1.9),LIGHT?20:60,-1)}}
-    else lookNow.lerpVectors(mv.l0,mv.l1,sm(.05,.8,u));
+    else lookNow.lerpVectors(mv.l0,mv.l1,sm(.05,.96,u));
     fovNow=FOV0+mv.fov*Math.sin(Math.PI*u);if(u>=1){mv=null;roll=0;fovNow=FOV0;snapCameraToBoard(cur)}}
-  else if(!SHOT&&!LIGHT){idleT+=dt;const c=C[cur];cam.position.set(c.x,c.y,c.z)}
+  else if(!SHOT&&!LIGHT){idleT+=dt;const c=C[cur];cam.position.set(c.x,c.y,c.z);lookNow.copy(boards[cur].face.getWorldPosition(new V()))}
   if(shake>0){if(!LIGHT){cam.position.x+=(Math.random()-.5)*shake*.1;cam.position.y+=(Math.random()-.5)*shake*.08}shake=Math.max(0,shake-dt*2.4)}
   cam.up.set(0,1,0);cam.lookAt(lookNow);
   if(Math.abs(cam.fov-fovNow)>.01){cam.fov=fovNow;cam.updateProjectionMatrix()}
