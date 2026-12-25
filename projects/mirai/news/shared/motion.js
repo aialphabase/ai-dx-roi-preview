@@ -39,7 +39,7 @@
   function badge(){
     var voted = true;
     try{ voted = !pollKey || !!localStorage.getItem(pollKey); }catch(e){}
-    q('[data-go="story"], .jump a[href="#s-story"]').forEach(function(b){ b.classList.toggle('has-badge', !voted); });
+    q('[data-go="story"], [data-badge="poll"], .jump a[href="#s-story"]').forEach(function(b){ b.classList.toggle('has-badge', !voted); });
   }
   document.addEventListener('mn:data', function(e){
     if(e.detail.kind === 'weekly' && e.detail.data.poll){

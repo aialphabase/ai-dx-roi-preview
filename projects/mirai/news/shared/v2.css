@@ -1,0 +1,57 @@
+/* 最新版（12/25 の画面構成）だけが読み込む見た目。今までの版には当たらない */
+body[data-v2][data-ui="a"] .bottombar{grid-template-columns:repeat(5,1fr)}
+body[data-v2] .bottombar .mn-btn{font-size:13px}
+body[data-v2][data-ui] .view .monitor{display:block;margin-top:18px}
+body[data-v2] .mon-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+body[data-v2] .mon-cell{padding:11px 6px 10px}
+body[data-v2] .mon-name{font-size:13px}
+body[data-v2] .mon-val{font-size:21px}
+body[data-v2] .mon-val small{font-size:11.5px}
+body[data-v2] .mon-pct{font-size:14.5px}
+body[data-v2] .mon-note{font-size:12.5px}
+@media(min-width:700px){body[data-v2] .mon-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* 市場モニターの帯（横に流れる。押すと「市場」が開く） */
+.ticker{display:flex;align-items:stretch;width:calc(100% + 32px);margin:12px -16px 0;padding:0;height:42px;border:0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#141922;color:var(--ink);
+  font:inherit;text-align:left;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent}
+body[data-view="market"] .ticker{display:none}
+.tk-label{flex:none;display:flex;align-items:center;padding:0 10px 0 14px;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--gold);border-right:1px solid var(--line)}
+.tk-win{flex:1;min-width:0;overflow:hidden;display:flex;align-items:center}
+.tk-track{display:inline-flex;white-space:nowrap;will-change:transform}
+.tk-track.on{animation:tk-run 30s linear infinite}
+.ticker:hover .tk-track{animation-play-state:paused}
+.tk-set{display:inline-flex}
+.tk-item{display:inline-flex;align-items:baseline;gap:7px;padding:0 15px;border-right:1px solid var(--line)}
+.tk-name{font-size:12.5px;color:var(--sub);font-weight:700}
+.tk-val{font-family:"IBM Plex Mono",monospace;font-size:14.5px}
+.tk-pct{font-family:"IBM Plex Mono",monospace;font-size:12.5px}
+.tk-go{flex:none;display:flex;align-items:center;gap:2px;padding:0 12px 0 10px;font-size:12px;font-weight:700;color:var(--gold);border-left:1px solid var(--line);white-space:nowrap}
+@keyframes tk-run{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.tk-track.on{animation:none}.tk-win{overflow-x:auto}}
+
+/* ニュースの中の切り替え（デイリー／ウィークリー） */
+.subseg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0}
+.subseg button{font:inherit;color:var(--sub);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 6px 9px;cursor:pointer;text-align:center;line-height:1.4;-webkit-tap-highlight-color:transparent}
+.subseg b{display:block;font-size:16px}
+.subseg span{display:block;font-size:12px;margin-top:1px}
+.subseg button[aria-pressed="true"]{color:var(--ink);border-color:var(--gold);box-shadow:inset 0 -3px 0 var(--gold)}
+[data-pane][hidden]{display:none}
+[data-pane] > section:first-child{margin-top:20px}
+
+/* ウィークリー：完全版のサムネイル */
+.wk-poster{display:block;position:relative;margin-top:10px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#000}
+.wk-poster img{display:block;width:100%;height:auto}
+.wk-poster .play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(15,18,22,.72);border:2px solid #fff}
+.wk-poster .play::after{content:"";position:absolute;left:25px;top:18px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent #fff}
+
+@media(min-width:900px){
+  .ticker{width:100%;margin:0 0 4px;border:1px solid var(--line);border-radius:10px}
+}
+
+/* ミラテラ版 */
+body[data-theme="mirai"] .ticker{background:#fffdf7;border-color:var(--line)}
+body[data-theme="mirai"] .tk-label,body[data-theme="mirai"] .tk-go{color:#8a6417}
+body[data-theme="mirai"] .subseg button{background:#fffdf7;border-radius:100px}
+body[data-theme="mirai"] .subseg button[aria-pressed="true"]{background:#fff8e6;border-color:var(--gold-line);box-shadow:none;color:#142b4b}
+body[data-theme="mirai"] .wk-poster{border-radius:14px;border-color:#d8cfbe}

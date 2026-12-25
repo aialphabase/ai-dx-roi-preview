@@ -39,6 +39,7 @@
       el('monTime').textContent = isNaN(t) ? '' :
         (t.getMonth()+1) + '/' + t.getDate() + ' ' + t.getHours() + ':' + ('0'+t.getMinutes()).slice(-2) + ' 時点';
       el('monSample').hidden = !m.sample;
+      fire('monitor', m);
     }).catch(function(){ el('monTime').textContent = '読み込めませんでした'; });
   }
   loadMonitor();
@@ -134,8 +135,25 @@
   }
 
   /* ④ 今週の動画 ＋ ⑤ アンケート */
+  var FULL_ONLY = document.body.getAttribute('data-weekly') === 'full';   /* 最新版: 会員だけが見るので完全版だけ出す */
+  var weeklyDone = false;
+  function renderWeeklyFull(w){
+    var go = M + 'go/?src=' + encodeURIComponent(w.full.goSrc);
+    var img = '<img src="' + esc(N + w.free.poster) + '" alt="' + esc(w.label) + '" width="1280" height="720">';
+    var h = '<div class="chip">' + esc(w.label) + '</div>';
+    h += hasKey ? '<a class="wk-poster" href="' + go + '" target="_blank" rel="noopener" aria-label="完全版を見る">' + img + '<span class="play" aria-hidden="true"></span></a>'
+                : '<div class="wk-poster">' + img + '</div>';
+    h += '<p class="small" style="margin:6px 0 0">完全版・チャート解説（' + esc(w.full.length) + '）</p>';
+    if(hasKey) h += '<a class="btn" href="' + go + '" target="_blank" rel="noopener">完全版を見る →</a>';
+    else h += '<p class="small" style="margin:10px 0 0">完全版は会員限定です。会員向けの案内リンクからこのページを開くと、ここにボタンが出ます。</p>';
+    h += '<p style="margin-top:14px">' + tx(w.full.note) + '</p>';
+    h += '<div class="h4">この回の主なトピック</div><ul class="topics">' + (w.topics||[]).map(function(t){ return '<li>' + tx(t) + '</li>'; }).join('') + '</ul>';
+    h += '<p>' + tx(w.summary) + '</p>';
+    return h;
+  }
   function renderWeekly(w){
     var h = '<div class="chip">' + esc(w.label) + '</div>';
+    if(FULL_ONLY) h = renderWeeklyFull(w); else {
     h += '<video controls preload="none" playsinline poster="' + esc(N + w.free.poster) + '" src="' + esc(w.free.video) + '" style="margin-top:10px"></video>';
     h += '<p class="small" style="margin:6px 0 12px">無料版（' + esc(w.free.length) + '）</p>';
     h += '<ul class="topics">' + (w.topics||[]).map(function(t){ return '<li>' + tx(t) + '</li>'; }).join('') + '</ul>';
@@ -144,7 +162,8 @@
     if(hasKey) h += '<a class="btn" href="' + M + 'go/?src=' + encodeURIComponent(w.full.goSrc) + '" target="_blank" rel="noopener">完全版を見る →</a>';
     else h += '<p class="small" style="margin:10px 0 0">完全版は会員限定です。会員向けの案内リンクからこのページを開くと、ここにボタンが出ます。</p>';
     h += '</div>';
-    el('videoBody').innerHTML = h;
+    }
+    el('videoBody').innerHTML = h; weeklyDone = true;
     fire('weekly', w);
     el('videoWhen').textContent = md(w.published) + ' 公開';
 
@@ -252,7 +271,7 @@
     renderWeekly(w);
     return getJson(M + 'brief/data/' + w.storyboard.week + '.json').then(function(s){ renderStory(w, s); });
   }).catch(function(){
-    if(!el('videoBody').querySelector('video')) el('videoBody').innerHTML = '<p class="err">読み込めませんでした。</p>';
+    if(!weeklyDone) el('videoBody').innerHTML = '<p class="err">読み込めませんでした。</p>';
     el('storyBody').innerHTML = '<p class="err">最新号を読み込めませんでした。</p>';
   });
 
