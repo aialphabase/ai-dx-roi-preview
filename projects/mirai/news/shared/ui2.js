@@ -4,7 +4,7 @@
   var VIEWS = [
     {id:'news',   s:'ニュース', t:'ニュース'},
     {id:'market', s:'市場分析', t:'市場分析'},
-    {id:'fanda',  s:'指標',     t:'今週の指標'},
+    {id:'fanda',  s:'経済指標', t:'今週の経済指標'},
     {id:'map',    s:'マップ',   t:'強弱マップと見立て', badge:'poll'},
     {id:'words',  s:'用語集',   t:'用語集'}
   ];
