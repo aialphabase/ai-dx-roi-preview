@@ -88148,7 +88148,7 @@ const cam=new THREE.PerspectiveCamera(FOV0,1,.1,600);
 let DIST=3;const C=[];
 const DM=i=>1;
 function camPos(i){const d=DIST*DM(i);return new V(P[i].x,EYE,P[i].z+d)}
-function fitDist(){const tv=Math.tan(THREE.MathUtils.degToRad(FOV0/2)),th=tv*cam.aspect;DIST=Math.max((W/2)/(th*.96),(H/2)/(tv*.96));C.length=0;for(let i=0;i<N;i++)C.push(camPos(i))}
+function fitDist(){const tv=Math.tan(THREE.MathUtils.degToRad(FOV0/2)),th=tv*cam.aspect;DIST=Math.max((W/2)/(th*1),(H/2)/(tv*1));C.length=0;for(let i=0;i<N;i++)C.push(camPos(i))}
 const chOf=i=>STEPS[i].ch;
 const zoneOf=c=>{const ix=STEPS.map((s,k)=>s.ch===c?k:-1).filter(k=>k>=0);return {i0:ix[0],i1:ix[ix.length-1],z0:P[ix[0]].z+4,z1:P[ix[ix.length-1]].z-4}};
 
