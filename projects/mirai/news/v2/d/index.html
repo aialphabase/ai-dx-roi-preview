@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../../shared/news.css?v=1">
 <link rel="stylesheet" href="../../shared/ui.css?v=1">
 <link rel="stylesheet" href="../../shared/motion.css?v=2">
-<link rel="stylesheet" href="../../shared/v2.css?v=2">
+<link rel="stylesheet" href="../../shared/v2.css?v=3">
 </head>
 <body data-ui="a" data-v2="1" data-weekly="full" data-base="../../" data-motion="1">
 <!-- 最新版（12/25 の画面構成）ディスコード版：下のボタン5つ／ニュースの中にデイリーとウィークリー／市場モニターは流れる帯。今までの版は a・b・c・m・t に残してある -->
@@ -61,6 +61,7 @@
   <div class="view" data-view="market" hidden>
   <section>
     <h2 class="sec"><span>市場分析</span><span class="when" id="marketWhen"></span></h2>
+    <div id="anBox"><p class="an-note">読み込み中…</p></div>
   </section>
   <div class="monitor" id="s-monitor" aria-label="市場モニター">
     <div class="mon-head"><b>いまの数字<span class="tag-sample" id="monSample" hidden>見本</span></b><span class="mon-time" id="monTime">読み込み中…</span></div>
@@ -112,6 +113,7 @@
 <script src="../../shared/ui2.js?v=2"></script>
 <script src="../../shared/news.js?v=3"></script>
 <script src="../../shared/motion.js?v=3"></script>
+<script src="../../shared/analysis.js?v=1"></script>
 <script src="https://aihukugyou.info/17/track-mirai/t.js" defer></script>
 </body>
 </html>
