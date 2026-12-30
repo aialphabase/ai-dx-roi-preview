@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Piano PC Demo</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1c1c1e;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    touch-action: none;
+    overscroll-behavior: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #device {
+    position: relative;
+    width: min(92vw, 1100px);
+    max-height: 90vh;
+    aspect-ratio: 2.16 / 1;
+    padding: 10px;
+    background: #050505;
+    border: 3px solid #2c2c2e;
+    border-radius: 38px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .55), inset 0 0 0 2px #000;
+  }
+  #screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #111;
+    border-radius: 27px;
+  }
+  #piano {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #222;
+  }
+  .key {
+    position: relative;
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .white {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 100%;
+    z-index: 1;
+    background: linear-gradient(to bottom, #fff 0%, #f7f7f7 82%, #e8e8e8 100%);
+    border-right: 1px solid #a8a8a8;
+    border-bottom: 3px solid #c8c8c8;
+    border-radius: 0 0 5px 5px;
+    box-shadow: inset 0 -5px 8px rgba(0, 0, 0, .08);
+  }
+  .white:last-of-type { border-right: 0; }
+  .black {
+    position: absolute;
+    top: 0;
+    height: 62%;
+    z-index: 2;
+    transform: translateX(-50%);
+    background: linear-gradient(to bottom, #252525 0%, #050505 82%, #000 100%);
+    border: 1px solid #000;
+    border-top: 0;
+    border-radius: 0 0 5px 5px;
+    box-shadow: 0 4px 5px rgba(0, 0, 0, .45), inset 0 -4px 5px rgba(255, 255, 255, .08);
+  }
+  .white.pressed {
+    background: linear-gradient(to bottom, #ffe082 0%, #ffd54f 100%);
+    box-shadow: inset 0 0 0 2px #f9a825, inset 0 -5px 8px rgba(0, 0, 0, .12);
+  }
+  .black.pressed {
+    background: linear-gradient(to bottom, #ff8a65 0%, #e64a19 100%);
+    box-shadow: 0 0 0 2px #ffab91, 0 4px 5px rgba(0, 0, 0, .35);
+  }
+  @media (max-width: 700px), (max-height: 500px) {
+    #device { width: 96vw; padding: 6px; border-radius: 24px; }
+    #screen { border-radius: 18px; }
+  }
+</style>
+</head>
+<body>
+<div id="device">
+  <div id="screen">
+    <div id="piano" aria-label="Voice Piano"></div>
+  </div>
+</div>
+<script>
+(function () {
+  'use strict';
+
+  // C4 through C6: 15 white keys and 10 black keys.
+  // A4 (MIDI 69) is exactly 440 Hz; all other frequencies use equal temperament.
+  var whiteNotes = [
+    { name: 'C4', midi: 60 }, { name: 'D4', midi: 62 }, { name: 'E4', midi: 64 },
+    { name: 'F4', midi: 65 }, { name: 'G4', midi: 67 }, { name: 'A4', midi: 69 },
+    { name: 'B4', midi: 71 }, { name: 'C5', midi: 72 }, { name: 'D5', midi: 74 },
+    { name: 'E5', midi: 76 }, { name: 'F5', midi: 77 }, { name: 'G5', midi: 79 },
+    { name: 'A5', midi: 81 }, { name: 'B5', midi: 83 }, { name: 'C6', midi: 84 }
+  ];
+  // after is the number of white keys to the left of the black key.
+  var blackNotes = [
+    { name: 'C#4', midi: 61, after: 1 }, { name: 'D#4', midi: 63, after: 2 },
+    { name: 'F#4', midi: 66, after: 4 }, { name: 'G#4', midi: 68, after: 5 },
+    { name: 'A#4', midi: 70, after: 6 }, { name: 'C#5', midi: 73, after: 8 },
+    { name: 'D#5', midi: 75, after: 9 }, { name: 'F#5', midi: 78, after: 11 },
+    { name: 'G#5', midi: 80, after: 12 }, { name: 'A#5', midi: 82, after: 13 }
+  ];
+  var notes = new Map();
+  var keyElements = new Map();
+  var piano = document.getElementById('piano');
+
+  function frequency(midi) {
+    return 440 * Math.pow(2, (midi - 69) / 12);
+  }
+
+  function makeNote(spec) {
+    var note = {
+      name: spec.name,
+      midi: spec.midi,
+      frequency: frequency(spec.midi),
+      after: spec.after || 0
+    };
+    notes.set(note.name, note);
+    return note;
+  }
+
+  function makeKey(note, black) {
+    var element = document.createElement('div');
+    element.className = 'key ' + (black ? 'black' : 'white');
+    element.dataset.note = note.name;
+    element.dataset.midi = String(note.midi);
+    element.dataset.frequency = String(note.frequency);
+    element.setAttribute('role', 'button');
+    element.setAttribute('aria-label', note.name);
+    if (black) {
+      element.style.left = (note.after / whiteNotes.length * 100) + '%';
+      element.style.width = (100 / whiteNotes.length * 0.62) + '%';
+    }
+    keyElements.set(note.name, element);
+    piano.appendChild(element);
+  }
+
+  whiteNotes.forEach(function (spec) { makeKey(makeNote(spec), false); });
+  blackNotes.forEach(function (spec) { makeKey(makeNote(spec), true); });
+
+  var audioContext = null;
+  var masterGain = null;
+  var activePresses = new Map();
+  var touchPresses = new Map();
+  var keyboardPresses = new Map();
+  var mousePressId = null;
+  var lastTouchAt = 0;
+
+  function getAudioContext() {
+    var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return null;
+    if (!audioContext) {
+      audioContext = new AudioContextClass();
+      masterGain = audioContext.createGain();
+      masterGain.gain.value = 0.65;
+      masterGain.connect(audioContext.destination);
+    }
+    if (audioContext.state === 'suspended') {
+      audioContext.resume().catch(function () {});
+    }
+    return audioContext;
+  }
+
+  function startNote(note, pressId) {
+    if (!note || activePresses.has(pressId)) return;
+    var element = keyElements.get(note.name);
+    if (element) element.classList.add('pressed');
+    var context = getAudioContext();
+    if (!context) {
+      activePresses.set(pressId, { note: note, element: element, voice: null });
+      return;
+    }
+    var oscillator = context.createOscillator();
+    var gain = context.createGain();
+    var now = context.currentTime;
+    oscillator.type = 'triangle';
+    oscillator.frequency.setValueAtTime(note.frequency, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.18, now + 0.02);
+    oscillator.connect(gain);
+    gain.connect(masterGain);
+    oscillator.start(now);
+    var voice = { oscillator: oscillator, gain: gain, context: context };
+    oscillator.onended = function () {
+      oscillator.disconnect();
+      gain.disconnect();
+    };
+    activePresses.set(pressId, { note: note, element: element, voice: voice });
+  }
+
+  function stopNote(pressId) {
+    var press = activePresses.get(pressId);
+    if (!press) return;
+    activePresses.delete(pressId);
+    if (press.element) press.element.classList.remove('pressed');
+    if (!press.voice) return;
+    var voice = press.voice;
+    var now = voice.context.currentTime;
+    voice.gain.gain.cancelScheduledValues(now);
+    voice.gain.gain.setValueAtTime(Math.max(voice.gain.gain.value, 0.0001), now);
+    voice.gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+    voice.oscillator.stop(now + 0.08);
+  }
+
+  function stopAll() {
+    Array.from(activePresses.keys()).forEach(stopNote);
+    touchPresses.clear();
+    keyboardPresses.clear();
+    mousePressId = null;
+  }
+
+  function keyAtPoint(x, y) {
+    var element = document.elementFromPoint(x, y);
+    return element && element.closest ? element.closest('.key') : null;
+  }
+
+  function noteForElement(element) {
+    return element ? notes.get(element.dataset.note) : null;
+  }
+
+  function onTouchStart(event) {
+    lastTouchAt = Date.now();
+    for (var i = 0; i < event.changedTouches.length; i += 1) {
+      var touch = event.changedTouches[i];
+      var element = keyAtPoint(touch.clientX, touch.clientY);
+      var note = noteForElement(element);
+      if (!note) continue;
+      event.preventDefault();
+      var pressId = 'touch-' + touch.identifier;
+      if (touchPresses.has(touch.identifier)) stopNote(touchPresses.get(touch.identifier).pressId);
+      startNote(note, pressId);
+      touchPresses.set(touch.identifier, { pressId: pressId, element: element });
+    }
+  }
+
+  function onTouchMove(event) {
+    lastTouchAt = Date.now();
+    for (var i = 0; i < event.changedTouches.length; i += 1) {
+      var touch = event.changedTouches[i];
+      var state = touchPresses.get(touch.identifier);
+      if (!state) continue;
+      event.preventDefault();
+      var element = keyAtPoint(touch.clientX, touch.clientY);
+      if (element === state.element) continue;
+      stopNote(state.pressId);
+      state.element = element;
+      if (element) {
+        startNote(noteForElement(element), state.pressId);
+      }
+    }
+  }
+
+  function onTouchEnd(event) {
+    lastTouchAt = Date.now();
+    for (var i = 0; i < event.changedTouches.length; i += 1) {
+      var touch = event.changedTouches[i];
+      var state = touchPresses.get(touch.identifier);
+      if (!state) continue;
+      event.preventDefault();
+      stopNote(state.pressId);
+      touchPresses.delete(touch.identifier);
+    }
+  }
+
+  function onMouseDown(event) {
+    if (event.button !== 0 || Date.now() - lastTouchAt < 700) return;
+    var element = event.target.closest ? event.target.closest('.key') : null;
+    var note = noteForElement(element);
+    if (!note) return;
+    event.preventDefault();
+    if (mousePressId) stopNote(mousePressId);
+    mousePressId = 'mouse';
+    startNote(note, mousePressId);
+  }
+
+  function onMouseUp() {
+    if (!mousePressId) return;
+    stopNote(mousePressId);
+    mousePressId = null;
+  }
+
+  // Standard piano keyboard mapping: A W S E D F T G Y H U J K = C4 through C5.
+  var keyboardMap = {
+    a: 'C4', w: 'C#4', s: 'D4', e: 'D#4', d: 'E4', f: 'F4', t: 'F#4',
+    g: 'G4', y: 'G#4', h: 'A4', u: 'A#4', j: 'B4', k: 'C5'
+  };
+
+  function onKeyDown(event) {
+    if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+    var noteName = keyboardMap[event.key.toLowerCase()];
+    if (!noteName) return;
+    event.preventDefault();
+    var pressId = 'keyboard-' + (event.code || event.key);
+    if (keyboardPresses.has(pressId)) return;
+    keyboardPresses.set(pressId, pressId);
+    startNote(notes.get(noteName), pressId);
+  }
+
+  function onKeyUp(event) {
+    var pressId = 'keyboard-' + (event.code || event.key);
+    if (!keyboardPresses.has(pressId)) return;
+    event.preventDefault();
+    stopNote(pressId);
+    keyboardPresses.delete(pressId);
+  }
+
+  document.addEventListener('touchstart', onTouchStart, { passive: false });
+  document.addEventListener('touchmove', onTouchMove, { passive: false });
+  document.addEventListener('touchend', onTouchEnd, { passive: false });
+  document.addEventListener('touchcancel', onTouchEnd, { passive: false });
+  document.addEventListener('mousedown', onMouseDown);
+  window.addEventListener('mouseup', onMouseUp);
+  window.addEventListener('keydown', onKeyDown);
+  window.addEventListener('keyup', onKeyUp);
+  window.addEventListener('blur', stopAll);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stopAll();
+  });
+}());
+</script>
+</body>
+</html>
